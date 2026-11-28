@@ -248,3 +248,6 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.14.0
 - Mâncare: apa din Activitate nu mai apare în meniu; băuturile se trec doar din „＋ Băutură” (inclusiv apa) și apar în meniu. Mementoul de apă ține cont de ambele.
 - 8 aspecte noi: Cireșe, Cafea cu lapte, Gheață, Grafit, Roz pastel, Oliv, Albastru regal, Terminal retro.
+
+## V7.14.1
+- „🌙 Ce e bine să mănânci diseară” (pe Acasă în cardul Mâncare și în Mâncare, după ora 15, până treci cina): ce e bine / ce să eviți, adaptat la tensiune, analize (trigliceride, colesterol, glicemie), apnee și la ce ai mâncat deja azi.
