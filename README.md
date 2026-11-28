@@ -230,3 +230,8 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.12.1
 - „Pe conturi”: fiecare rând (Cheltuieli, Transferuri, Împrumuturi…) se atinge și se desface: pe categorii, unde/cui s-au dus banii (magazin/persoană), lista operațiunilor cu ✎ și totalul.
 - „De verificat”: categoriile aproape identice (ex. Mâncare/Mancare) se unesc cu un tap (cu Anulează).
+
+## V7.13.0
+- Sănătate → Mâncare (iconiță nouă + în meniul ＋ „Masă”): jurnal pe zi (ora, tip masă, ce ai mâncat, produse cu cantitate, etichete sărat/dulce/gras/ușor/alcool/cafea/suc/târziu, cum te-ai simțit), pastilele din jurul mesei, tensiunea zilei.
+- Săptămâna: zile colorate, mese sărate, cine târzii, zile cu alcool, cafea/zi; tensiunea medie în zile sărate / ușoare / cu alcool (30 zile); legătura cu analizele (colesterol, trigliceride, glicemie).
+- Sugestii: mesele obișnuite + produsele din Buget. Datele intră în backup.
