@@ -235,3 +235,12 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Sănătate → Mâncare (iconiță nouă + în meniul ＋ „Masă”): jurnal pe zi (ora, tip masă, ce ai mâncat, produse cu cantitate, etichete sărat/dulce/gras/ușor/alcool/cafea/suc/târziu, cum te-ai simțit), pastilele din jurul mesei, tensiunea zilei.
 - Săptămâna: zile colorate, mese sărate, cine târzii, zile cu alcool, cafea/zi; tensiunea medie în zile sărate / ușoare / cu alcool (30 zile); legătura cu analizele (colesterol, trigliceride, glicemie).
 - Sugestii: mesele obișnuite + produsele din Buget. Datele intră în backup.
+
+## V7.13.1
+- Mâncare: „＋ Băutură” separat (apă, cafea, ceai, suc, lapte, bere, vin… + cantitate; apa intră la obiectivul de apă); total lichide pe zi.
+- Produsele trecute apar sub fiecare masă; atingi masa → tabel cu produse/cantități, Modifică, „↻ Din nou acum”, Șterge.
+- „Rapid” completează și produsele/etichetele de data trecută.
+- Acasă: card „🍽 Mâncare azi” (mese cu ora, produse, băuturi, mese sărate) cu ＋ Masă / ＋ Băutură.
+
+## V7.13.2
+- Mâncare: ⭐ mese preferate (din masa deschisă → „Preferată”; un tap = trecută acum; ține apăsat ca s-o ștergi), memento de apă (ziua și pe Acasă, +250 ml cu un tap), poză opțională la masă, secțiune Mâncare în Raportul lunar PDF.
