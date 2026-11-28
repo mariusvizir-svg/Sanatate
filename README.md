@@ -244,3 +244,7 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 
 ## V7.13.2
 - Mâncare: ⭐ mese preferate (din masa deschisă → „Preferată”; un tap = trecută acum; ține apăsat ca s-o ștergi), memento de apă (ziua și pe Acasă, +250 ml cu un tap), poză opțională la masă, secțiune Mâncare în Raportul lunar PDF.
+
+## V7.14.0
+- Mâncare: apa din Activitate nu mai apare în meniu; băuturile se trec doar din „＋ Băutură” (inclusiv apa) și apar în meniu. Mementoul de apă ține cont de ambele.
+- 8 aspecte noi: Cireșe, Cafea cu lapte, Gheață, Grafit, Roz pastel, Oliv, Albastru regal, Terminal retro.
