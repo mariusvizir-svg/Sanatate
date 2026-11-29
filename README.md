@@ -258,3 +258,7 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 
 ## V7.14.3
 - Setări: „💾 Spațiu folosit” (procent, MB, câte poze la mese), avertizare la 80% și buton „Șterge pozele meselor mai vechi de 30 zile” (mesele rămân).
+
+## V7.14.4
+- Mâncare: băuturile se trec în aceeași masă, într-o secțiune separată „🥤 Băuturi la masă” (butoane rapide Apă 250, Cafea 100, Ceai 250, Suc 330, Lapte 200, Bere 500, Vin 150 sau altă băutură + ml). La masa deschisă: „Produse” și „Băuturi” separat; totalul ml pe zi.
+- Băuturile trecute separat înainte se mută automat în masa de la aceeași oră (±45 min). Scos cardul separat de băuturi și butonul „Băutură” din ＋.
