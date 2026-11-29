@@ -321,3 +321,4 @@ html.emb header{-webkit-backdrop-filter:none!important;backdrop-filter:none!impo
 .fab2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .fph{display:block;max-width:100%;border-radius:12px;margin:6px 0}.fphw{margin-top:5px}.fwr{font-weight:500}.fwr .btn{margin-left:6px}
 .ftc{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 8px}.ftc>div{background:color-mix(in srgb,var(--tx) 4%,transparent);border-radius:12px;padding:8px 10px}.ftc b{display:block;margin-bottom:4px}.ftc span{display:block;font-size:13.5px;padding:3px 0}.ftc .ok{color:#15803d}.ftc .er{color:#b91c1c}.ftst{background:#fff8e6;color:#5c4308;border-radius:10px;padding:7px 10px;font-size:13.5px;margin:4px 0}
+.fqd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fdrc .fm{--fc:#0ea5e9}

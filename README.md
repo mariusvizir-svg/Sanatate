@@ -251,3 +251,10 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 
 ## V7.14.1
 - „🌙 Ce e bine să mănânci diseară” (pe Acasă în cardul Mâncare și în Mâncare, după ora 15, până treci cina): ce e bine / ce să eviți, adaptat la tensiune, analize (trigliceride, colesterol, glicemie), apnee și la ce ai mâncat deja azi.
+
+## V7.14.2
+- Mâncare: băuturile au card separat „🥤 Băuturi” (total ml, listă, butoane rapide Apă 250 / Cafea 100 / Ceai 250 / Suc 330, „＋ Adaugă băutură”); mesele au cardul lor cu „＋ Adaugă masă”.
+- Meniul ＋: buton separat „Băutură”.
+
+## V7.14.3
+- Setări: „💾 Spațiu folosit” (procent, MB, câte poze la mese), avertizare la 80% și buton „Șterge pozele meselor mai vechi de 30 zile” (mesele rămân).
