@@ -262,3 +262,15 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.14.4
 - Mâncare: băuturile se trec în aceeași masă, într-o secțiune separată „🥤 Băuturi la masă” (butoane rapide Apă 250, Cafea 100, Ceai 250, Suc 330, Lapte 200, Bere 500, Vin 150 sau altă băutură + ml). La masa deschisă: „Produse” și „Băuturi” separat; totalul ml pe zi.
 - Băuturile trecute separat înainte se mută automat în masa de la aceeași oră (±45 min). Scos cardul separat de băuturi și butonul „Băutură” din ＋.
+
+## V7.15.0 — Meniu
+- Sănătate → Meniu (iconiță nouă, și „📋 Meniu” pe Acasă) cu 4 părți:
+  - Plan: săptămâna (‹ ›), mic dejun/prânz/cină propuse automat după analize, tensiune, diagnostice, cămară și repetări; ce gătești tu (ex. Fasole cu cârnați, „greu/sărat”, pe 1–3 zile) rămâne fixat și echilibrează restul; atingi o masă: rețetă, „Am mâncat asta”, „Repetă și mâine”, Fixează, Golește, alegi altă rețetă; zile de post, câte persoane; zilele trecute se pot edita și arată ce ai mâncat.
+  - Rețete: 42 incluse + ale tale (adaugi, modifici, ștergi, „Copiază și modifică”); filtre (poți găti acum, ușoare, post, pește, sub 20 min, mic dejun, cină); ingrediente cu bifă „am acasă”, lipsurile pe listă, pași, „Pune în plan”, „Am gătit-o”.
+  - Cumpărături: listă automată din plan minus cămară, pe raioane, cantități adunate, bifare, produse proprii, scoatere; „Am cumpărat” → produsele intră în Cămară și deschid o cheltuială în Buget cu „Detalii produse” completate.
+  - Cămară: ce ai acasă, sugestii din Buget, „Poți găti acum”.
+- Acasă: „📋 Plan azi” în cardul Mâncare.
+
+## V7.15.1
+- Backup programat: în Setări alegi frecvența (zilnic/săptămânal) și ora (8, 12, 18, 21, 22). După ora aleasă, la deschiderea aplicației apare „E ora backup-ului” → un tap → Salvează în Fișiere; „Mai târziu” amână 2 ore.
+- Corecție internă: funcțiile adăugate recent pe Acasă/Setări (raport lunar, spațiu, curățare poze) rulează în același context (reîmprospătarea Setărilor după curățare funcționează).
