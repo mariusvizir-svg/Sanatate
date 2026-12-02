@@ -162,3 +162,5 @@ html[data-fm] .hd.hh small{color:#fff;opacity:.85}html[data-fm] .hd.hh h1{color:
 .atb{background:var(--card,#fff);color:var(--tx);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .atb b{font-size:19px}.atb small{color:var(--mu)}.atb input{font:700 28px inherit;font-family:inherit;padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);width:100%;box-sizing:border-box;-webkit-appearance:none}
 .atq,.ata{display:flex;gap:8px}.atq button,.ata button{flex:1;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:13px;padding:11px 4px;font:700 13px inherit;font-family:inherit}.ata .p{background:var(--ac);color:#fff;border-color:var(--ac)}
+/* V7.20.0 */
+.hwa{display:flex!important;gap:5px;flex-wrap:wrap;padding-right:52px!important}.hwab{border:0;background:#ffffff2e;color:#fff;border-radius:9px;padding:3px 7px;font:700 11.5px inherit;font-family:inherit;cursor:pointer}.hwab em{font-style:normal}

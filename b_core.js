@@ -12,8 +12,8 @@ const BASE=['Garsonieră și utilități','Internet și telefon','Mâncare','Tra
 uniq=a=>[...new Set(a.filter(Boolean))],
 expCats=()=>uniq([...BASE,...(data.customCategories?.expense||[]),...Object.keys(data.budgets||{}),...data.transactions.filter(t=>t.type==='expense').map(t=>t.category)]),
 incCats=()=>uniq(['Salariu card','Venit cash','Alte venituri',...(data.customCategories?.income||[]),...data.transactions.filter(t=>t.type==='income').map(t=>t.category)]);
-const TYPES={expense:'Cheltuială',income:'Încasare',debt:'Rambursare',transfer:'Transfer',loan_lent:'Împrumut acordat',loan_received:'Împrumut primit',loan_repay:'Rambursare împrumut',loan_collect:'Recuperare împrumut'},
-CREDIT=['income','loan_received','loan_collect'];
+const TYPES={expense:'Cheltuială',income:'Încasare',debt:'Rambursare',transfer:'Transfer',loan_lent:'Împrumut acordat',loan_received:'Împrumut primit',loan_repay:'Rambursare împrumut',loan_collect:'Recuperare împrumut',adj_in:'Ajustare sold (+)',adj_out:'Ajustare sold (−)'},
+CREDIT=['income','loan_received','loan_collect','adj_in'];
 let tab='home',kind='all',q='',entry='expense',month=today().slice(0,7);
 const save=()=>{Store.save(data).catch(()=>alert('Nu s-au putut salva datele! Fă imediat un backup din Setări.'));render()},
 tx=(m=month)=>data.transactions.filter(t=>t.date?.slice(0,7)===m),by=(m,t)=>tx(m).filter(x=>x.type===t),

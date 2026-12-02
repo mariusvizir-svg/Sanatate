@@ -305,3 +305,8 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Istoric: filtrele magazin/persoană merg și pentru încasări.
 - Câmpul Data nu mai iese din chenar.
 - Mese: planul de azi nu mai are ore fixe (apare la „Din planul de azi”); la „✓ Am mâncat” alegi ora (Acum / acum 30 min / acum 1 oră / oră aleasă), atât pe Acasă cât și în Mâncare.
+
+## V7.20.0 – actualizare sold oricând
+- Atingi cardul 💳 Card / 💵 Numerar (Buget) sau 💳/💵 de pe cardul de bani (Acasă) → „Actualizează soldul”.
+- Scrii suma reală; vezi diferența; alegi: ⚖️ doar corectez soldul (nu intră la cheltuieli/venituri), 💸 cheltuială neînregistrată sau 💰 venit neînregistrat.
+- Tip nou în Istoric: „Ajustare sold (+/−)”, editabil/ștergibil. Cardul arată „actualizat azi HH:MM”.
