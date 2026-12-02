@@ -151,3 +151,8 @@ html .hd.hh,html[data-fm] .hd.hh{background:linear-gradient(150deg,var(--a1,#0e7
 html[data-fm] .hd.hh small{color:#fff;opacity:.85}html[data-fm] .hd.hh h1{color:#fff;font-size:25px;font-weight:800;margin:2px 0 10px;letter-spacing:-.01em}
 .hal{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.hal::-webkit-scrollbar{display:none}.hal button{flex:none;max-width:78vw}
 .hw>span.hring{padding:0}
+/* V7.18.0 */
+.hck{flex:none;margin-left:auto;border:0;border-radius:11px;padding:7px 11px;font:800 12.5px inherit;font-family:inherit;background:#30a46c;color:#fff;cursor:pointer}.hck.o{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+.hev.gh .hck{opacity:1}.hev.gh{opacity:1}.hev.gh .tt,.hev.gh .ei,.hev.gh .et{opacity:.6}
+.hwq{position:absolute;right:9px;top:9px;border:1px solid #ffffff70;background:#ffffff30;color:#fff;border-radius:11px;padding:4px 9px;font:800 12.5px inherit;font-family:inherit;cursor:pointer;z-index:2}
+.htom{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden}.htom button{display:flex;gap:10px;width:100%;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font:500 14px inherit;font-family:inherit;padding:11px 13px;text-align:left;cursor:pointer}.htom button:first-child{border-top:0}.htom i{font-style:normal}

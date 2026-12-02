@@ -289,3 +289,12 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Scoase de pe Acasă: statisticile duble, „Ultimele 7 zile”, „Ultimele bonuri”.
 - Buget: card principal colorat cu procent + carduri Card/Numerar (roșu la sold negativ).
 - Sănătate: cardurile Tensiune/Tratament colorate.
+
+## V7.18.0 – acțiuni direct din Acasă
+- Pastile azi: „luate / total” azi, cerc cu progresul zilei.
+- Pastilele de la aceeași oră grupate pe un rând, cu „✓ Luate” direct pe Acasă.
+- „✓ Am mâncat” pe mesele din plan, direct pe Acasă (scade și din frigider, ca în Meniu).
+- Buton „＋250” apă pe cardul Mâncare; apa arată „x / 2.000 ml”.
+- Card „Mâine”: programări, pastile, plăți.
+- Sănătate: antet cu scor și alerte, 4 carduri colorate, scurtături Dosar/Rapoarte/Programări/Urgență, apoi pastilele de azi; dale vechi, scor mare și tensiunea dublă scoase.
+- Buget: scos textul „Setează bugete…”.
