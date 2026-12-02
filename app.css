@@ -384,3 +384,4 @@ html.emb header{-webkit-backdrop-filter:none!important;backdrop-filter:none!impo
 .shw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.shw .tile{width:100%!important;min-width:0!important;margin:0!important;grid-column:auto!important}
 .shq{grid-template-columns:repeat(4,minmax(0,1fr))!important}.shq>*{width:100%!important;min-width:0!important;margin:0!important;grid-column:auto!important}
 .shw .tile>span.shr{padding:0!important}
+input[type=date]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none}

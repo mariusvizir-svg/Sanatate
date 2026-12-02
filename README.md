@@ -298,3 +298,10 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Card „Mâine”: programări, pastile, plăți.
 - Sănătate: antet cu scor și alerte, 4 carduri colorate, scurtături Dosar/Rapoarte/Programări/Urgență, apoi pastilele de azi; dale vechi, scor mare și tensiunea dublă scoase.
 - Buget: scos textul „Setează bugete…”.
+
+## V7.19.0 – sursa încasărilor + mese fără ore fixe
+- Încasare: „De la cine ai primit banii” — 🏢 Firmă/instituție sau 👤 Persoană, cu butoane rapide; se poate completa și la editare.
+- Raport „Magazine și persoane” → tab nou 💰 Încasări: pe firme/instituții, pe persoane, „Fără sursă” (atinge ca să completezi).
+- Istoric: filtrele magazin/persoană merg și pentru încasări.
+- Câmpul Data nu mai iese din chenar.
+- Mese: planul de azi nu mai are ore fixe (apare la „Din planul de azi”); la „✓ Am mâncat” alegi ora (Acum / acum 30 min / acum 1 oră / oră aleasă), atât pe Acasă cât și în Mâncare.
