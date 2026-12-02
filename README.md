@@ -274,3 +274,9 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.15.1
 - Backup programat: în Setări alegi frecvența (zilnic/săptămânal) și ora (8, 12, 18, 21, 22). După ora aleasă, la deschiderea aplicației apare „E ora backup-ului” → un tap → Salvează în Fișiere; „Mai târziu” amână 2 ore.
 - Corecție internă: funcțiile adăugate recent pe Acasă/Setări (raport lunar, spațiu, curățare poze) rulează în același context (reîmprospătarea Setărilor după curățare funcționează).
+
+## V7.16.0 — Mâncare și meniu (unite)
+- Un singur loc „Mâncare și meniu”, cu file Azi · Săptămâna · Frigider · Rețete · 🛒 (stil listă iPhone + cronologie cu farfurii).
+- Azi: săptămâna sus (buline colorate), rezumat (mese, lichide, sărate, tensiune), cronologia zilei cu mesele mâncate și cele din plan (punctate, cu „✓ Am mâncat”, „Rețeta”, „Altceva”); masa deschisă: produse, băuturi, acțiuni.
+- Frigider: rafturi pe categorii, termen de consum (estimat automat, modificabil), „S-a terminat”, rețete posibile ordonate după ce expiră, „✨ Fă-mi meniul pe 3 zile din frigider”; la gătit, ingredientele se scot din frigider (cu Anulează).
+- Săptămâna arată ce ai mâncat în fiecare zi (verde) și ce era în plan.
