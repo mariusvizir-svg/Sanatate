@@ -280,3 +280,12 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Azi: săptămâna sus (buline colorate), rezumat (mese, lichide, sărate, tensiune), cronologia zilei cu mesele mâncate și cele din plan (punctate, cu „✓ Am mâncat”, „Rețeta”, „Altceva”); masa deschisă: produse, băuturi, acțiuni.
 - Frigider: rafturi pe categorii, termen de consum (estimat automat, modificabil), „S-a terminat”, rețete posibile ordonate după ce expiră, „✨ Fă-mi meniul pe 3 zile din frigider”; la gătit, ingredientele se scot din frigider (cu Anulează).
 - Săptămâna arată ce ai mâncat în fiecare zi (verde) și ce era în plan.
+
+## V7.17.0 – Acasă nouă (B+C)
+- Antet colorat cu alertele (De verificat, pastile întârziate) și butoane rapide: Adaugă, Cheltuială, Pastile, Masă.
+- 4 carduri: Bani (cu Card/Numerar), Tensiune (ultimele 7), Pastile azi, Mâncare + apă.
+- „Azi” pe linie de timp: mese, pastile, programări, tensiunea, planul de masă, cu linia ACUM.
+- „De urmărit” doar cu ce nu se repetă; conturi, grafic tensiune, raport PDF și card de urgență în „Mai mult”.
+- Scoase de pe Acasă: statisticile duble, „Ultimele 7 zile”, „Ultimele bonuri”.
+- Buget: card principal colorat cu procent + carduri Card/Numerar (roșu la sold negativ).
+- Sănătate: cardurile Tensiune/Tratament colorate.

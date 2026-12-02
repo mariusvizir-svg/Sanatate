@@ -266,3 +266,9 @@ html[data-m=dark] .chkc{background:#3a3217!important}html[data-m=dark] .chkh,htm
 .adx{background:var(--card);border-radius:12px;padding:8px 10px;margin:2px 0 8px;box-shadow:inset 0 0 0 1px var(--ln)}.adx h4{margin:6px 0 3px;font-size:12.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
 .adr2{display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:4px 0;font-size:13.5px}.adr2 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adr2 i{grid-column:1/-1;height:5px;border-radius:3px;opacity:.7}
 .adr3{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln);font-size:13.5px}.adr3 span{flex:1;min-width:0}.adr3 small{display:block;color:var(--mu);font-size:11.5px}.adr3 .btn{padding:4px 9px;min-height:0}
+
+/* V7.17.0: Buget în stil B+C */
+.dha .dr1{background:linear-gradient(140deg,var(--a1,#b87a2a),var(--a3,#7a4a12));color:#fff;border-radius:20px;padding:15px 14px;margin:-4px -4px 0;position:relative}
+.dha .dr1 small.mu{color:#fff!important;opacity:.88}.dha .dr1 .dbig2{color:#fff;margin:2px 0 4px}.dha .dr1 .dhs{color:#fff;opacity:.9;font-size:12.5px}
+.dhr{flex:none;width:64px;height:64px;border-radius:50%;background:conic-gradient(#fff var(--p),#ffffff40 0);display:grid;place-items:center}.dhr b{width:50px;height:50px;border-radius:50%;background:var(--a3,#7a4a12);display:grid;place-items:center;font-size:13px;color:#fff}
+.bacw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px -4px 0}.bacx{border-radius:18px;padding:11px 13px;color:#fff;display:flex;flex-direction:column;gap:1px}.bacx small{font-size:12px;font-weight:700;opacity:.92}.bacx b{font-size:21px;font-weight:800;letter-spacing:-.02em}.bacx span{font-size:11.5px;opacity:.88}
