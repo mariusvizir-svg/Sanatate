@@ -323,3 +323,14 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Butoane: Am mâncat o porție (intră în jurnal, cu ora), Am pus-o în frigider, Congelez, Am scos la decongelat, ✎, 🗑 (cu Anulează).
 - După „Am mâncat” din plan întreabă dacă au rămas porții.
 - Acasă: alerte în antet, card „Gătit acasă”, „✓ Am mâncat” pentru ce expiră. Ideile încep cu mâncarea gătită.
+
+## V7.23.0 – Buget combinat (A–L)
+- 🤖 Pe scurt: rezumat ca într-o conversație (disponibil, azi, următoarea rată, categoria care a crescut, estimare) cu butoane rapide.
+- 📊 Luna în cifre corectă: plățile fixe (chirie, utilități, rate…) o singură dată + restul pe zi; estimarea apare după 7 zile.
+- 🗓 Calendarul lunii: zile colorate după cât ai cheltuit, ratele cu chenar albastru; atingi o zi → Istoric pe ziua aceea.
+- 🛒 Pe categorii: comparație cu luna trecută la aceeași dată (+/−%), „plicuri” dacă ai bugete.
+- 🧾 Ultimele operațiuni grupate pe zile (Azi, Ieri…), doar ultimele 6.
+- ▶ Luna în cartonașe: 5 cartonașe pe tot ecranul (povești).
+- 📆 Ratele lunare: suma + ziua pentru toate datoriile pe un singur ecran.
+- De verificat: doar cheltuieli fără niciun detaliu; fără alertă de rată înainte de scadență. Scos rândul de 4 butoane.
+- Istoric: numele lunii, filtrele active ca butoane cu ✕.
