@@ -310,3 +310,9 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Atingi cardul 💳 Card / 💵 Numerar (Buget) sau 💳/💵 de pe cardul de bani (Acasă) → „Actualizează soldul”.
 - Scrii suma reală; vezi diferența; alegi: ⚖️ doar corectez soldul (nu intră la cheltuieli/venituri), 💸 cheltuială neînregistrată sau 💰 venit neînregistrat.
 - Tip nou în Istoric: „Ajustare sold (+/−)”, editabil/ștergibil. Cardul arată „actualizat azi HH:MM”.
+
+## V7.21.0 – meniul nu mai pune mese singur
+- Planul conține doar ce adaugi tu; la deschidere nu se mai completează automat săptămâna.
+- Curățare unică: mesele puse automat (nefixate, nemâncate) sunt scoase; ce ai pus/mâncat rămâne.
+- „💡 Propune-mi ce să gătesc”: 3 idei din frigider, intră în plan doar cu „＋ În plan”; „🔄 Alte idei”.
+- „💡 Propune săptămâna” doar la cerere; ordinea pe zi corectă: mic dejun, prânz, cină.

@@ -213,7 +213,7 @@ NAV=[['home','Acasă'],['add','Tensiune'],['meds','Pastile'],['life','Activitate
 IC=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
 ICON={menu:IC('<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'),food:IC('<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M16 3c-2 2-2 7 0 9v9"/>'),life:IC('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),dosar:IC('<path d="M4 4h10l6 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v6h6"/><path d="M9 15h6M12 12v6"/>'),home:IC('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),add:IC('<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5H17"/>'),hist:IC('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'),meds:IC('<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.2l5 7.6" transform="rotate(0)"/>'),rep:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),set:IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 let histMode='bp',histDays=30,planDate=today(),snaps=[],snapsKey='',stor=null,healthRes=null;
-const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.20.0',
+const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.21.0',
 CRISIS='Valoare foarte mare (≥ 180/120 mmHg). Stai jos, liniștit, și măsoară din nou după 5 minute. Dacă valoarea se menține sau ai dureri în piept, lipsă de aer, slăbiciune, tulburări de vorbire sau de vedere, sună la 112. Anunță medicul.';
 const onboard=()=>`<div class="card"><h2>Bun venit 👋</h2><p class="mu" style="margin-top:0">Adaugă primul pacient (tu sau o rudă). Poți avea mai mulți pacienți, fiecare cu propriile măsurători, pastile și rapoarte. Datele rămân doar pe acest telefon.</p><form id="pf" class="form"><label>Prenume<input name="first" required placeholder="ex. Maria"></label><label>Nume<input name="last" placeholder="ex. Popescu"></label><label>Sex<select name="sex"><option value="">—</option><option value="M">Masculin</option><option value="F">Feminin</option></select></label><label>Data nașterii<input name="born" type="date"></label><label>Înălțime (cm)<input name="height" type="number" inputmode="numeric"></label><label>Greutate (kg)<input name="weight" type="number" step="0.1" inputmode="decimal"></label><label>Țintă sistolică<input name="sys" type="number" value="130" min="90" max="180" inputmode="numeric"></label><label>Țintă diastolică<input name="dia" type="number" value="80" min="50" max="110" inputmode="numeric"></label><div class="w"><button class="btn">Începe</button></div></form><small class="mu" style="display:block;margin-top:10px">${DISC}</small></div>`;
 const doseRows=(sl,d)=>sl.length?sl.map(s=>{const st=state(s),[lb,cl]=ST[st],k=`${s.m.id}|${s.t}|${s.d}`,i=intakeOf(s);
@@ -1437,7 +1437,7 @@ function mnHealth(){const L={};data.labs.filter(x=>x.pid===pid).forEach(x=>{if(!
  return{htn:/hipertens/.test(dx)||data.bp.filter(x=>x.pid===pid).slice(-10).some(x=>x.sys>=140||x.dia>=90),lip:hi(/triglic|colesterol|ldl/),gl:hi(/glicemie|hba1c|glucoz/)}}
 function mnRand(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%1000)/1000}
 function mnHeavy(e){if(!e)return false;if(e.heavy)return true;const r=e.rid&&mnGet(e.rid);return!!(r&&r.tg.includes('greu'))}
-function mnFill(force){const m=MN(),H=mnHealth(),t=today(),days=mnDays(),used={};let fish=0;
+function mnFill(force){if(!force)return;const m=MN(),H=mnHealth(),t=today(),days=mnDays(),used={};let fish=0;
  days.forEach(d=>MSL.forEach(([s])=>{const e=(m.plan[d]||{})[s];if(e&&e.rid){used[e.rid]=used[e.rid]||[];used[e.rid].push(d);const r=mnGet(e.rid);if(r&&r.tg.includes('peste'))fish++}}));
  days.forEach((d,di)=>{if(d<t)return;const P=m.plan[d]=m.plan[d]||{},post=(m.set.post||[]).includes(di),dayHeavy=MSL.some(([s])=>P[s]&&P[s].fixed&&mnHeavy(P[s]));
   MSL.forEach(([s])=>{const e=P[s];if(e&&(e.fixed||!force))return;if(e&&e.rid&&used[e.rid])used[e.rid]=used[e.rid].filter(x=>x!==d);
@@ -1459,7 +1459,7 @@ function mnPlanV(){const m=MN(),t=today();if(!mnW)mnW=mnWk(t);mnFill(false);save
  <div class="card">${days.map((d,di)=>{const P=m.plan[d]||{},past=d<t,hv=MSL.filter(([s])=>mnHeavy(P[s])).length,post=(m.set.post||[]).includes(di);
   return`<div class="mnd${d===t?' today':''}${past?' past':''}"><div class="mndh"><span>${WDN[di]} ${dl(d)}${d===t?' · azi':''}${post?' · post':''}</span>${hv?`<span class="mb y">${hv} ${hv===1?'masă grea':'mese grele'}</span>`:Object.keys(P).length?'<span class="mb g">echilibrat</span>':''}</div>
   ${MSL.map(([s,n])=>{const e=P[s],lg=mnLog(d,s);const ate=lg.map(x=>x.txt).join(', '),same=e&&lg.length&&e.rid&&lg.some(x=>x.rid===e.rid);return`<button class="mnr${e&&e.fixed?' fx':''}${lg.length?' ate':''}" data-mns="${d}|${s}"><small>${n}</small><span>${lg.length?`<b class="mnok2">✓ ${esc(ate)}</b>${e&&!same?`<em class="mnpl">plan: ${esc(mnEntryName(e))}</em>`:''}`:e?esc(mnEntryName(e)):past?'<i class="mu">nimic trecut</i>':'<i class="mu">alege</i>'}${e&&e.left&&!lg.length?' <small class="mu">(rămas)</small>':''}</span>${lg.length?'<span class="mb g">mâncat</span>':mnBadge(e)}</button>`}).join('')}</div>`}).join('')}</div>
- <button class="btn s w" data-mnregen>↻ Propune alt plan (păstrează ce ai fixat tu)</button>
+ <button class="btn s w" data-mnregen>💡 Propune săptămâna (doar zilele goale, păstrează ce ai pus tu)</button>
  <div class="card"><h2>⚙️ Setări plan</h2><div class="mnset"><span>Gătesc pentru</span>${[1,2,3,4].map(n=>`<button class="${m.set.pers===n?'on':''}" data-mnpers="${n}">${n} ${n===1?'pers.':'pers.'}</button>`).join('')}</div><div class="mnset"><span>Zile de post</span>${['L','Ma','Mi','J','V','S','D'].map((n,i)=>`<button class="${(m.set.post||[]).includes(i)?'on':''}" data-mnpost="${i}">${n}</button>`).join('')}</div><small class="mu">Planul ține cont de ${why.length?why.join(', ')+' (din Dosar), ':''}ce ai acasă (Cămara) și evită repetarea. Atinge o masă ca s-o schimbi, s-o fixezi sau s-o treci ca mâncată.</small></div>`}
 const save0=()=>{try{Store.save(data)}catch(e){}};
 function mnSlotV(){const[d,s]=mnSlot,m=MN(),P=m.plan[d]=m.plan[d]||{},e=P[s],q=mnN(mnQ),L=mnAll().filter(r=>r.sl.includes(s)&&(!q||mnN(r.n).includes(q))).sort((a,b)=>mnCov(b)[0]/mnCov(b)[1]-mnCov(a)[0]/mnCov(a)[1]);
@@ -1506,8 +1506,8 @@ function mnCook(r,d,s){const t=d===today()?nowT():({mic:'08:00',pranz:'13:00',ci
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mnv],[data-mnw],[data-mns],[data-mnregen],[data-mnpers],[data-mnpost],[data-mnrec],[data-mnate],[data-mnnext],[data-mnfix],[data-mnclr],[data-mnown],[data-mnpick],[data-mnf],[data-mnnew],[data-mnback],[data-mnpan],[data-mnmiss],[data-mnaddp],[data-mncook],[data-mncopy],[data-mnedit],[data-mndel],[data-mesl],[data-metg],[data-mera],[data-merx],[data-mesave],[data-mnsd],[data-mnsx],[data-mnsh],[data-mnsa],[data-mnbuy],[data-mnunh],[data-mnpa],[data-mnpclr]');if(!b||tab!=='menu')return;const d=b.dataset,m=MN();
  const go=v=>{mnV=v;render();scrollTo(0,0)};
  if(d.mnv){mnQ='';go(d.mnv);return}if(d.mnw){mnW=addD(mnW,+d.mnw);render();return}if(d.mns){mnSlot=d.mns.split('|');mnQ='';go('slot');return}
- if('mnregen'in d){m.seed++;mnFill(true);save();toast('Plan nou propus. Ce ai fixat a rămas.');return}
- if(d.mnpers){m.set.pers=+d.mnpers;save();return}if(d.mnpost!=null){const i=+d.mnpost,p=m.set.post=m.set.post||[];p.includes(i)?p.splice(p.indexOf(i),1):p.push(i);mnFill(true);save();return}
+ if('mnregen'in d){m.seed++;mnFill(true);mnDays().forEach(x=>{const P=m.plan[x];if(P)MSL.forEach(([s])=>{if(P[s]&&!P[s].fixed)P[s].fixed=1})});save();toast('Săptămână propusă. O poți schimba oricând.');return}
+ if(d.mnpers){m.set.pers=+d.mnpers;save();return}if(d.mnpost!=null){const i=+d.mnpost,p=m.set.post=m.set.post||[];p.includes(i)?p.splice(p.indexOf(i),1):p.push(i);save();return}
  if(d.mnrec){mnR=d.mnrec;mnBack=mnV;go('rec');return}if('mnback'in d){go(mnBack&&mnBack!=='rec'&&mnBack!=='redit'?mnBack:'ret');return}
  if(d.mnf!=null){mnF=d.mnf;render();return}
  if(mnSlot&&mnV==='slot'){const[dd,s]=mnSlot,PP=m.plan[dd]=m.plan[dd]||{};
@@ -1567,7 +1567,7 @@ function fzPlanRow(d,s,e){const r=e.rid&&mnGet(e.rid),em=r?r.e:'✏️',nm=r?r.n
 function fzWeek(d){const w=mnWk(d),t=today(),WD=['L','Ma','Mi','J','V','S','D'];return`<div class="fzwk"><button class="fzwn" data-fday="${addD(d,-7)}">‹</button>${[...Array(7)].map((_,i)=>{const x=addD(w,i),M=fMeals(x).filter(m=>m.mt!=='bau'),n=M.reduce((s,m)=>s+fBad(m),0);return`<button class="${x===d?'on':''}${x===t?' tdy':''}" data-fday="${x}" ${x>addD(t,6)?'disabled':''}>${WD[i]}<b>${+x.slice(8)}</b><i style="background:${M.length?fCol(Math.min(2,n)):'transparent'}"></i></button>`}).join('')}<button class="fzwn" data-fday="${addD(d,7)}">›</button></div>`}
 function fDayV2(){const d=fDay||today(),t=today(),M=fMeals(d).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),ME=M.filter(m=>m.mt!=='bau'),ml=M.reduce((s,m)=>s+fMl(m),0)+fDrinks(d).reduce((s,m)=>s+m.ml,0),salt=ME.filter(m=>(m.tags||[]).includes('sare')).length;
  let P={};try{if(!mnW||mnWk(d)!==mnW)mnW=mnWk(d);mnFill(false);P=MN().plan[d]||{}}catch(e){}
- const items=[...ME.map(m=>({t:m.time||'',h:fzMealRow(m)}))];if(d>=t)MSL.forEach(([s])=>{const e=P[s];if(!e)return;if(ME.some(m=>m.mt===s))return;items.push({t:'99:'+s,h:fzPlanRow(d,s,e)})});items.sort((a,b)=>a.t.localeCompare(b.t));
+ const items=[...ME.map(m=>({t:m.time||'',h:fzMealRow(m)}))];if(d>=t)MSL.forEach(([s])=>{const e=P[s];if(!e)return;if(ME.some(m=>m.mt===s))return;items.push({t:'99:'+MSL.findIndex(x=>x[0]===s),h:fzPlanRow(d,s,e)})});items.sort((a,b)=>a.t.localeCompare(b.t));
  const bp=data.bp.filter(x=>x.pid===pid&&x.date===d).slice(-1)[0],hr=+nowT().slice(0,2),wr=d===t&&hr>=13&&ml<(hr>=19?1500:hr>=16?1200:800);
  const T=fTpl(),fav=T.length?`<div class="fzg"><div class="fzgh">⭐ Mese preferate</div><div class="ftg" style="padding:10px 12px">${T.map((x,i)=>`<button data-ftpl="${i}">${esc(x.name||x.txt)}</button>`).join('')}</div></div>`:'';
  const sn=fzSoon(),sh=fzShopN(),wkN=Object.keys(MN().plan).filter(x=>x>=mnWk(t)&&x<=addD(mnWk(t),6)&&Object.keys(MN().plan[x]).length).length;
@@ -1577,7 +1577,8 @@ function fDayV2(){const d=fDay||today(),t=today(),M=fMeals(d).sort((a,b)=>(a.tim
  ${wr?`<div class="warn fwr">💧 Ai băut doar <b>${ml.toLocaleString('ro-RO')} ml</b> azi. <button class="btn s m" data-fwq="250">+250 ml apă</button></div>`:''}
  <div class="fzgt">${d===t?'Ziua mea':fmtD(d)} <span>mâncat și din plan</span></div>
  ${items.length?`<div class="fztl">${items.map(x=>x.h).join('')}</div>`:`<div class="card"><div class="empty">Nimic trecut${d===t?' azi':''}.</div></div>`}
- <button class="btn w fzadd" data-fadd>＋ Adaugă masă</button>
+ ${d>=t&&!items.some(x=>x.t.startsWith('99:'))?`<div class="card fzemp"><b>Nimic planificat${d===t?' pentru restul zilei':''}</b><small class="mu">Aplicația nu pune singură mese în plan — doar ce alegi tu.</small></div>`:''}
+ <button class="btn w fzadd" data-fadd>＋ Adaugă masă</button>${d>=t?fzIdeasV(d):''}
  ${d===t&&hr>=15&&!ME.some(m=>m.mt==='cina')?fTipsCard():''}${fav}
  <div class="fzgt">Meniu și frigider</div><div class="fzg">${lnk.map(([i,c,n,s,k])=>`<button class="fzr" data-fz="${k}"><span class="fzic" style="background:${c}">${i}</span><span><b>${n}</b><small>${esc(s)}</small></span><i>›</i></button>`).join('')}</div>`}
 V.food=()=>{if(!P())return onboard();if(!fDay)fDay=today();return fView==='drink'&&fDr?fDrinkV():fView==='add'&&fF?fAddV():fView==='week'?fzSeg('azi')+fWeekV():fDayV2()};
@@ -1597,7 +1598,7 @@ mnPanV=function(){const m=MN(),P=m.pantry,sel=fzSel,sug=[];try{const b=JSON.pars
 function fz3(){const m=MN(),H=mnHealth(),t=today(),soon=fzSoon(),days=[t,addD(t,1),addD(t,2)],used={};let n=0;
  days.forEach(d=>{const P=m.plan[d]=m.plan[d]||{},post=(m.set.post||[]).includes((new Date(d+'T12:00').getDay()+6)%7);MSL.forEach(([s])=>{if(P[s]&&P[s].fixed)return;if(d===t&&fMeals(d).some(x=>x.mt===s))return;
   let best=null,bs=-1e9;mnAll().forEach(r=>{if(!r.sl.includes(s)||(post&&!r.tg.includes('post')))return;const[h,c]=mnCov(r),ex=r.ing.filter(i=>soon.some(x=>mnN(x)===mnN(i.n))).length;let sc=h/c*6+ex*4+mnRand(r.id+d+s+m.seed);if(r.tg.includes('greu'))sc-=H.htn||H.lip?10:6;if(used[r.id])sc-=8;if(s==='cina'&&r.tg.includes('usor'))sc+=1.5;if(sc>bs){bs=sc;best=r}});
-  if(best){P[s]={rid:best.id};used[best.id]=1;n++}})});m.seed++;save();return n}
+  if(best){P[s]={rid:best.id,fixed:1};used[best.id]=1;n++}})});m.seed++;save();return n}
 /* ---- folosește ingredientele la gătit ---- */
 function fzUse(r){if(!r)return;const m=MN(),old=[...m.pantry],ex={...fzExp()},rm=r.ing.filter(i=>['carne','lact','leg'].includes(i.r)&&mnHas(i.n)).map(i=>i.n);if(!rm.length)return;
  m.pantry=m.pantry.filter(p=>!rm.some(x=>{const a=mnN(x),b=mnN(p);return a===b||a.includes(b)&&b.length>3||b.includes(a)&&a.length>3}));save();toast('Scos din frigider: '+rm.slice(0,4).join(', ')+(rm.length>4?'…':''),()=>{m.pantry=old;m.exp=ex;save()})}
@@ -1639,11 +1640,24 @@ window.AGENDA_DO=(k,v)=>{try{if(!P())return false;
  <button class="tile s4" data-go="food"><small>🍽 Mâncare</small><b>${ml} ${ml===1?'masă':'mese'}</b><span>${pl.length?'plan: '+esc(pl.join(', ')):'azi'}</span></button></div>
  <div class="shq"><button class="tile" data-go="dosar"><i>📁</i>Dosar</button><button class="tile" data-go="rep"><i>📊</i>Rapoarte</button><button data-go="dosar" data-dt="prog"><i>🗓</i>Programări</button><button data-emerg="1"><i>🆘</i>Urgență</button></div>`;
  return top+tdh+D.innerHTML}catch(e){console.error(e);return h}}}
-/* V7.20.0: mesele nu au ore fixe — la „Am mâncat” alegi tu ora */
+/* V7.19.0: mesele nu au ore fixe — la „Am mâncat” alegi tu ora */
 function fzAte(dd,s,tm){const x=(MN().plan[dd]||{})[s];if(!x)return false;const r=x.rid&&mnGet(x.rid);mnCook(r||null,dd,s);const l=data.life[data.life.length-1];if(l&&l.k==='food'){if(tm)l.time=tm;if(!r){l.txt=x.txt;l.tags=[x.heavy&&'gras',x.salt&&'sare'].filter(Boolean)}}save();if(r&&!x.left&&typeof fzUse==='function')try{fzUse(r)}catch(e){}return true}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fzate]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const[dd,s]=b.dataset.fzate.split('|');
  ask('Când ai mâncat?',[{n:'time',l:'Ora',t:'time',v:dd===today()?nowT():''}],v=>{if(fzAte(dd,s,v.time||nowT())){toast('✓ Trecut ca mâncat'+(v.time?' la '+v.time:''));render()}},'Salvează')},true);
 {const _d=window.AGENDA_DO;window.AGENDA_DO=(k,v)=>{if(k==='ate'){try{const[dd,s,tm]=String(v).split('|');const ok=fzAte(dd,s,tm);if(ok)render();return ok}catch(e){console.error(e);return false}}return _d(k,v)}}
+/* V7.21.0: fără plan automat — doar idei la cerere */
+let fzIdea=0;
+function fzIdeasV(d){if(!fzIdea)return`<button class="btn s w fzidb" data-fzidea="1">💡 Propune-mi ce să gătesc</button>`;
+ const P=MN().plan[d]||{},R=mnAll().filter(r=>r.sl.some(s=>!P[s])).map(r=>{const[h,n]=mnCov(r);return{r,h,n,sc:5*h/Math.max(1,n)+mnRand(r.id+d+fzIdea)*3}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ return`<div class="fzgt">Idei${d===today()?' pentru azi':' pentru '+fmtD(d)} <span>din ce ai în frigider · doar idei</span></div><div class="fzid">${R.map(({r,h,n})=>`<div class="fzidr"><span class="fzide">${r.e}</span><span class="fzidt"><b>${esc(r.n)}</b><small>${h===n?'ai tot acasă':'lipsesc '+(n-h)}${' · '+r.t+' min'}</small></span><button class="btn s m" data-fzrec="${r.id}">📖</button><button class="btn m fzidp" data-fzidp="${r.id}|${d}">＋ În plan</button></div>`).join('')||'<div class="empty">Nicio idee — toate mesele zilei sunt deja în plan.</div>'}</div>
+ <div class="fzidbb"><button class="btn s m" data-fzidea="${fzIdea+1}">🔄 Alte idei</button><button class="btn s m" data-fzidea="0">Ascunde</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fzidea],[data-fzidp]');if(!b)return;e.stopImmediatePropagation();
+ if(b.dataset.fzidea!=null){fzIdea=+b.dataset.fzidea;render();return}
+ const[rid,d]=b.dataset.fzidp.split('|'),r=mnGet(rid);if(!r)return;const m=MN(),P=m.plan[d]=m.plan[d]||{},hr=d===today()?+nowT().slice(0,2):0,pref=hr>=16?['cina','pranz','mic']:hr>=11?['pranz','cina','mic']:['mic','pranz','cina'],s=pref.find(x=>r.sl.includes(x)&&!P[x])||pref.find(x=>!P[x]);
+ if(!s){toast('Toate mesele zilei sunt deja în plan');return}P[s]={rid,fixed:1};fzIdea=0;save();toast('＋ '+r.n+' · '+fName(s)+' (o poți schimba)');render()},true);
+/* curățare o singură dată: scoate mesele puse automat (nefixate, nemâncate) */
+let mnCl=0;function mnClean(){if(mnCl||typeof data==='undefined'||!data||!data.settings||!data.life||!pid)return;mnCl=1;try{if(data.settings.mnNoAuto)return;let n=0;Object.entries(data.menu||{}).forEach(([p,m])=>{if(!m||!m.plan)return;Object.entries(m.plan).forEach(([d,P])=>{Object.keys(P).forEach(s=>{const e=P[s];if(e&&!e.fixed&&!data.life.some(x=>x.pid===p&&x.k==='food'&&x.date===d&&x.mt===s)){delete P[s];n++}});if(!Object.keys(P).length)delete m.plan[d]})});data.settings.mnNoAuto=1;save()}catch(e){console.error(e)}}
+MN=(_m=>()=>{mnClean();return _m()})(MN);
 
 /* ===== src/main.js ===== */
 /* Tensiunea Mea · evenimente, formulare, export, pornire */

@@ -385,3 +385,8 @@ html.emb header{-webkit-backdrop-filter:none!important;backdrop-filter:none!impo
 .shq{grid-template-columns:repeat(4,minmax(0,1fr))!important}.shq>*{width:100%!important;min-width:0!important;margin:0!important;grid-column:auto!important}
 .shw .tile>span.shr{padding:0!important}
 input[type=date]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+/* V7.21.0: idei de meniu */
+.fzemp{display:flex;flex-direction:column;gap:3px}.fzidb{margin-top:8px}
+.fzid{display:flex;flex-direction:column;gap:7px}.fzidr{display:flex;align-items:center;gap:9px;border:1.5px dashed var(--ln,#c9d6e6);border-radius:14px;padding:9px 10px;background:var(--card,#fff)}
+.fzide{font-size:24px}.fzidt{flex:1;min-width:0}.fzidt b{display:block;font-size:14.5px}.fzidt small{color:var(--mu)}.fzidp{white-space:nowrap}
+.fzidbb{display:flex;gap:8px;margin-top:8px}.fzidbb button{flex:1}
