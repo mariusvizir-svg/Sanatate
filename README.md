@@ -334,3 +334,8 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - 📆 Ratele lunare: suma + ziua pentru toate datoriile pe un singur ecran.
 - De verificat: doar cheltuieli fără niciun detaliu; fără alertă de rată înainte de scadență. Scos rândul de 4 butoane.
 - Istoric: numele lunii, filtrele active ca butoane cu ✕.
+
+## V7.24.0 – 24 de stiluri + 15 teme albe + Împrumut rapid
+- Setări → Aspect → **Stil** (24): iOS, Material 3, Fluent, Bootstrap, Neo-brutal, Neumorfism, Metro, Editorial, Compact, Sticlă, Cartoon, Windows 95, Caiet, Bauhaus, Admin, Capsule, Zen, Lux, Contur, Gradient, Hârtie, Terminal, Bule, Carduri mari. Se schimbă forma, chenarele, umbrele, fonturile, antetul și bara de jos — separat de culoare. Fișier nou: stiluri.css.
+- **Temă (culori)**: +15 teme albe (Alb iOS, Mentă, Hârtie crem, Lavandă, Piersică, Cer senin, Roz pudră, Salvie, Nisip, Perlă gri, Turcoaz, Coral, Bleumarin, Lămâie, Minimal alb).
+- Buget → Adaugă: tab **🤝 Împrumut** (Am dat / Am primit, persoană, sumă, cont, termen) + listă împrumuturi deschise cu „Mi-a dat / I-am dat”. ＋ are acum Împrumut (Buget) și Am gătit (Sănătate). Fișier nou: b_v724.js.

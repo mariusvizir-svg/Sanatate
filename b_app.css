@@ -318,3 +318,6 @@ html.inshell #stv .stn{padding-bottom:110px}
 .ctc h2,.clc h2,.lcf h2{gap:10px}.ctc h2 small,.clc h2 small,.lcf h2 small{text-align:right;font-size:12px}
 #stv .stbig{font-size:clamp(30px,11vw,50px);white-space:nowrap;word-break:normal}
 .lcf .kpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px}.lcf .kpg>div{min-width:0;overflow:hidden}
+/* V7.24.0: împrumut */
+#seg{flex-wrap:wrap}.lnl{display:block;font-size:13px;font-weight:700;color:var(--mu);margin:12px 2px 5px}.lntg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lntg button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 4px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}.lntg button small{display:block;font-weight:500;font-size:11.5px;color:var(--mu)}.lntg button.on{background:var(--a3,#14345e);border-color:var(--a3,#14345e);color:#fff}.lntg button.on small{color:#fffc}
+.lninf{background:color-mix(in srgb,var(--a2) 10%,transparent);border-radius:12px;padding:9px 11px;font-size:12.5px;margin:10px 0 4px}
