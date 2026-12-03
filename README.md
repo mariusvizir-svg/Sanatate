@@ -316,3 +316,10 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Curățare unică: mesele puse automat (nefixate, nemâncate) sunt scoase; ce ai pus/mâncat rămâne.
 - „💡 Propune-mi ce să gătesc”: 3 idei din frigider, intră în plan doar cu „＋ În plan”; „🔄 Alte idei”.
 - „💡 Propune săptămâna” doar la cerere; ordinea pe zi corectă: mic dejun, prânz, cină.
+
+## V7.22.0 – mâncare gătită (aragaz / frigider / congelator)
+- Frigider → secțiunea „🍲 Mâncare gătită”: unde e, când ai gătit, porții, cât mai ține (culori verde/portocaliu/roșu).
+- Reguli (USDA/FSA): la cald max. 2 ore; frigider 3 zile (orez/paste 1 zi); congelat ~3 luni; după decongelare 3 zile.
+- Butoane: Am mâncat o porție (intră în jurnal, cu ora), Am pus-o în frigider, Congelez, Am scos la decongelat, ✎, 🗑 (cu Anulează).
+- După „Am mâncat” din plan întreabă dacă au rămas porții.
+- Acasă: alerte în antet, card „Gătit acasă”, „✓ Am mâncat” pentru ce expiră. Ideile încep cu mâncarea gătită.

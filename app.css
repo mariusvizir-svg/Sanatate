@@ -390,3 +390,11 @@ input[type=date]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:
 .fzid{display:flex;flex-direction:column;gap:7px}.fzidr{display:flex;align-items:center;gap:9px;border:1.5px dashed var(--ln,#c9d6e6);border-radius:14px;padding:9px 10px;background:var(--card,#fff)}
 .fzide{font-size:24px}.fzidt{flex:1;min-width:0}.fzidt b{display:block;font-size:14.5px}.fzidt small{color:var(--mu)}.fzidp{white-space:nowrap}
 .fzidbb{display:flex;gap:8px;margin-top:8px}.fzidbb button{flex:1}
+/* V7.22.0: mâncare gătită */
+.ckc{background:var(--card,#fff);border-radius:16px;padding:11px 12px;margin-bottom:8px;border-left:5px solid var(--c);box-shadow:0 1px 3px #0000000d}
+.ckt{display:flex;gap:10px;align-items:center}.cke{font-size:28px;flex:none}.ckn{flex:1;min-width:0}.ckn b{display:block;font-size:15px}.ckn small{color:var(--mu);font-size:12px}
+.ckb{flex:none;font-size:12px;font-weight:800;border-radius:10px;padding:4px 8px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.ckh{font-size:12.5px;color:var(--c);margin-top:6px;font-weight:600}.ckc .fzbt{margin-top:8px}
+.cka{border:0;background:none;color:var(--ac,#0e7aa0);font:800 13px inherit;font-family:inherit;cursor:pointer;text-transform:none;letter-spacing:0}
+.ckemp{display:flex;flex-direction:column;gap:3px}.ckinf{display:block;margin:2px 4px 12px;font-size:11.5px}.fzidr.ck{border-style:solid;border-color:#f0a43a66;background:#fff7ed}
+html[data-m=dark] .fzidr.ck{background:#2a2012}

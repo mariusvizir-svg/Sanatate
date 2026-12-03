@@ -164,3 +164,6 @@ html[data-fm] .hd.hh small{color:#fff;opacity:.85}html[data-fm] .hd.hh h1{color:
 .atq,.ata{display:flex;gap:8px}.atq button,.ata button{flex:1;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:13px;padding:11px 4px;font:700 13px inherit;font-family:inherit}.ata .p{background:var(--ac);color:#fff;border-color:var(--ac)}
 /* V7.20.0 */
 .hwa{display:flex!important;gap:5px;flex-wrap:wrap;padding-right:52px!important}.hwab{border:0;background:#ffffff2e;color:#fff;border-radius:9px;padding:3px 7px;font:700 11.5px inherit;font-family:inherit;cursor:pointer}.hwab em{font-style:normal}
+/* V7.22.0 */
+.hck2{display:flex;align-items:center;gap:11px;width:calc(100% - 28px);margin:10px 14px 0;border:0;border-radius:18px;padding:11px 13px;background:linear-gradient(140deg,#f0a43a,#c76f0b);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 16px #0000001f}
+.hck2>span:first-child{font-size:24px}.hck2 b{display:block;font-size:15px}.hck2 small{display:block;font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}.hck2 i{margin-left:auto;font-style:normal;font-size:20px}
