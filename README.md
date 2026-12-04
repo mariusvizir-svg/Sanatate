@@ -374,3 +374,7 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Frigider strâns pe zone (se deschid la atingere) + căutare.
 - Butoanele de sus pe coloane: pagina nu mai iese în lateral (navigarea între ferestre merge din nou).
 - „Sare, piper, boia, ulei – le am mereu” (comutator) pentru rețete și lista de cumpărături; scoase butoanele dublate.
+
+## V7.28.1
+- Buget → Cheltuială → Detalii produse: la fiecare produs câte × cât are unul (2 pachete × 375 g), unde îl pun și când expiră.
+- „🧊 Trec produsele și în frigider / cămară” (pornit singur la Mâncare / Cumpărături): produsele intră automat în stoc, cu data cheltuielii ca dată de cumpărare.
