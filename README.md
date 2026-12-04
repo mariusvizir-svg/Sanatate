@@ -354,3 +354,16 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Atingi un produs: modifică, am deschis, am terminat (cu Anulează), mută în altă zonă, am terminat și pune pe listă. Preț opțional → Buget.
 - 📸 „Încarcă ce am văzut în pozele tale”: ~55 de produse din frigider, ușă, sertar, congelator, cămară, blat și băuturi.
 - Acasă: alertă pentru ce a expirat + card „⏳ Expiră curând” cu o idee de rețetă care le folosește.
+
+## V7.26.1 – inventar azi, golește, adaug eu produsele
+- 📋 „Fac inventarul azi”: șterg tot sau păstrez, apoi zonă cu zonă (7 zone) cu rânduri: produs, cât, expiră; cumpărat = azi.
+- ＋ „Adaug eu produsele”: mai multe produse deodată într-o zonă.
+- 🗑 „Golește”: doar expirate / doar frigiderul / doar zona / tot, cu Anulează.
+
+## V7.27.0
+- Frigider: buton „🔄 Actualizează stocul” (debifezi ce s-a terminat, schimbi cantitatea/data).
+- Zona „🍲 Gătit”: mâncarea gătită din frigider, cu cât mai ține.
+- „👩‍🍳 Din ce ai acum”: rețete din ce ai (ai tot / lipsesc 1–2), cu prioritate pentru ce expiră.
+- „🔄 Refă meniul după ce am”: întâi mâncarea gătită (doar porții întregi), apoi rețete fără repetări.
+- „Am cumpărat” din lista de cumpărături: foaie cu data cumpărării, zona și data expirării pentru fiecare produs (goală = estimată „~”); intră în stoc, apoi în Buget.
+- Produsele „congelat(e)” merg automat în Congelator.
