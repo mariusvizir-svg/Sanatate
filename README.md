@@ -367,3 +367,10 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - „🔄 Refă meniul după ce am”: întâi mâncarea gătită (doar porții întregi), apoi rețete fără repetări.
 - „Am cumpărat” din lista de cumpărături: foaie cu data cumpărării, zona și data expirării pentru fiecare produs (goală = estimată „~”); intră în stoc, apoi în Buget.
 - Produsele „congelat(e)” merg automat în Congelator.
+
+## V7.28.0
+- Cantități unice: „câte × cât are unul” (2 × 375 g, 2 borcane × 400 g), cu total. Cantitatea scrisă în nume („Mălai 375 gr”) se mută automat; produsele existente se aranjează singure.
+- 🔒 sigilat / 🔓 desfăcut pe fiecare produs (o atingere), cu termen scurtat după desfacere; „−” = am folosit un pachet.
+- Frigider strâns pe zone (se deschid la atingere) + căutare.
+- Butoanele de sus pe coloane: pagina nu mai iese în lateral (navigarea între ferestre merge din nou).
+- „Sare, piper, boia, ulei – le am mereu” (comutator) pentru rețete și lista de cumpărături; scoase butoanele dublate.
