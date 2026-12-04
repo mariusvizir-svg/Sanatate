@@ -339,3 +339,11 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Setări → Aspect → **Stil** (24): iOS, Material 3, Fluent, Bootstrap, Neo-brutal, Neumorfism, Metro, Editorial, Compact, Sticlă, Cartoon, Windows 95, Caiet, Bauhaus, Admin, Capsule, Zen, Lux, Contur, Gradient, Hârtie, Terminal, Bule, Carduri mari. Se schimbă forma, chenarele, umbrele, fonturile, antetul și bara de jos — separat de culoare. Fișier nou: stiluri.css.
 - **Temă (culori)**: +15 teme albe (Alb iOS, Mentă, Hârtie crem, Lavandă, Piersică, Cer senin, Roz pudră, Salvie, Nisip, Perlă gri, Turcoaz, Coral, Bleumarin, Lămâie, Minimal alb).
 - Buget → Adaugă: tab **🤝 Împrumut** (Am dat / Am primit, persoană, sumă, cont, termen) + listă împrumuturi deschise cu „Mi-a dat / I-am dat”. ＋ are acum Împrumut (Buget) și Am gătit (Sănătate). Fișier nou: b_v724.js.
+
+## V7.25.0 – bucătării + listă de cumpărături automată
+- Rețete → bucătării: Tradițională, Italiană, De post, Grecească, Asiatică, Mexicană, Franțuzească, Rapid, Pentru tensiune, Preferatele mele, Rețetele mele. Număr verde = poți face acum.
+- 73 de rețete noi (115 total): sarmale (porc-vită, curcan, foi de viță de post), salată de boeuf (și de post), 20 de rețete italiene cu multe paste (carbonara, bolognese, aglio e olio, arrabbiata, pesto, cacio e pepe, amatriciana, lasagna, puttanesca, alfredo…).
+- ❤️ Preferate (pornite cu sarmale, salată de boeuf, paste); rețete ordonate după ce ai în frigider; filtre Paste / Ciorbe / Feluri principale / Salate / Mic dejun / Desert.
+- Rețeta: 1 sau 2 persoane (cantitățile se recalculează); „🛒 Gătesc asta” = în plan (zi + masă) și ce lipsește intră automat pe listă.
+- Lista: pe următoarele 7 zile, fără ce ai în frigider, cantități adunate, cu rețeta pentru care e fiecare produs.
+- Acasă: card „🛒 Lista de cumpărături” cu primele produse.

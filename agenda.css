@@ -180,3 +180,7 @@ html[data-fm] .hd.hh small{color:#fff;opacity:.85}html[data-fm] .hd.hh h1{color:
 .st-hartie i{border-radius:1px;box-shadow:0 2px 3px #0004}.st-hartie i:first-child{background:#009688}.st-terminal{background:#0d1117}.st-terminal i{background:none!important;border:1px solid #2ea043;border-radius:0}.st-bule i{border-radius:8px 8px 8px 2px;background:#e9e9eb}.st-bule i:first-child{background:#0b84ff;border-radius:8px 8px 2px 8px}
 .st-mari i:first-child{grid-column:span 2;border-radius:10px}.st-mari i:nth-child(2){display:none}.st-mari i:nth-child(3){border-radius:10px}
 .stb{height:auto!important;min-height:54px;line-height:1.2!important;white-space:normal!important;overflow:visible!important}
+/* V7.25.0 */
+.hsh{display:block;width:calc(100% - 28px);margin:10px 14px 0;border:0;border-radius:20px;padding:12px 14px;background:linear-gradient(140deg,#22c55e,#15803d);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 16px #0000001f}
+.hshh{display:flex;justify-content:space-between;align-items:center}.hshh b{font-size:16px}.hshh i{font-style:normal;font-size:20px}.hsh small{display:block;font-size:12px;opacity:.9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hshi{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.hshi em{font-style:normal;background:#ffffff2e;border-radius:10px;padding:4px 8px;font-size:12px;font-weight:700}
