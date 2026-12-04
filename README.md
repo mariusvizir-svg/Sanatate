@@ -347,3 +347,10 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Rețeta: 1 sau 2 persoane (cantitățile se recalculează); „🛒 Gătesc asta” = în plan (zi + masă) și ce lipsește intră automat pe listă.
 - Lista: pe următoarele 7 zile, fără ce ai în frigider, cantități adunate, cu rețeta pentru care e fiecare produs.
 - Acasă: card „🛒 Lista de cumpărături” cu primele produse.
+
+## V7.26.0 – frigider, congelator și cămară cu date
+- Mâncare → Frigider: zone (raft, sertar, ușă, congelator, cămară, pe blat, băuturi), sus Expirate / În 3 zile / OK, „De folosit primul”.
+- Fiecare produs: cantitate, 📅 cumpărat, ⏳ expiră, 🔓 cât ține după deschidere + „Am deschis azi”; „~” = dată estimată după tip.
+- Atingi un produs: modifică, am deschis, am terminat (cu Anulează), mută în altă zonă, am terminat și pune pe listă. Preț opțional → Buget.
+- 📸 „Încarcă ce am văzut în pozele tale”: ~55 de produse din frigider, ușă, sertar, congelator, cămară, blat și băuturi.
+- Acasă: alertă pentru ce a expirat + card „⏳ Expiră curând” cu o idee de rețetă care le folosește.
