@@ -340,3 +340,19 @@ html.inshell #stv .stn{padding-bottom:110px}
 .pdokl{text-align:left;margin-bottom:12px}.pdokl div{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--ln);font-size:14px}.pdokl div:last-child{border:0}.pdokb .btn{width:100%}
 .pdsg,.pdokb{background:#fff!important}html[data-m=dark] .pdsg,html[data-m=dark] .pdokb{background:#1c1c1e!important}
 dialog,.sheet,.lnsh,.rsb{background-color:var(--bg,#fff)!important;background-image:linear-gradient(var(--card,#fff),var(--card,#fff))!important}
+/* V7.36: încape și la „Mărime mare” (ecran mai îngust) */
+.acg2,.wgg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.acg2 .btn{white-space:normal!important;min-width:0;line-height:1.2}
+.wgt{min-width:0}
+.wgt span,.wgt b,.wgt small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bacw{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.bacx{min-width:0}
+.bacx b{overflow-wrap:anywhere}
+.dst2{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.dst2>*{min-width:0}
+@media (max-width:372px){
+ .bacx b{font-size:19px!important}
+ .bacx{padding:10px 10px!important}
+ .dst2 b{font-size:13px!important;white-space:normal!important;overflow-wrap:normal}
+ .dst2 .hbt{padding:8px 7px!important}
+}

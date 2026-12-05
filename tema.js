@@ -60,7 +60,7 @@
     'html[data-m=dark] .c,html[data-m=dark] .card,html[data-m=dark] .tile{transition:transform .18s,box-shadow .18s}html[data-m=dark] .tile:active{transform:translateY(-2px) scale(.99)}' +
     'html[data-m=dark] .chip,html[data-m=dark] .chs button,html[data-m=dark] .sg{background:rgba(255,255,255,.06)}html[data-m=dark] .sg button.on{background:var(--a2)!important;color:#fff!important}';
   function inject(d) { try { var q = d.getElementById('am-th'); if (!q) { q = d.createElement('style'); q.id = 'am-th'; d.head.appendChild(q); } q.textContent = IOSC + THC + NEW; } catch (x) { } try { var e = d.getElementById('am-dk'); if (!e) { e = d.createElement('style'); e.id = 'am-dk'; d.head.appendChild(e); } e.textContent = DK; } catch (x) { } }
-  function stl(d) { try { if (d.getElementById('am-st')) return; var l = d.createElement('link'); l.id = 'am-st'; l.rel = 'stylesheet'; l.href = 'stiluri.css?v=7.35.0'; (d.head || d.documentElement).appendChild(l); } catch (x) { } }
+  function stl(d) { try { if (d.getElementById('am-st')) return; var l = d.createElement('link'); l.id = 'am-st'; l.rel = 'stylesheet'; l.href = 'stiluri.css?v=7.36.0'; (d.head || d.documentElement).appendChild(l); } catch (x) { } }
   function apply(doc) {
     try {
       var t = get(), r = (doc || document).documentElement, st = r.style;
@@ -86,4 +86,25 @@
   apply(document);
   if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { apply(document); }); } catch (e) { } }
   addEventListener('storage', function (e) { if (e.key === K) apply(document); });
+})();
+/* V7.36: mărime text și butoane (toată aplicația) + fără „Copiați / Traducere” la apăsare lungă */
+(function () {
+  var KB = 'am-big', KS = 'am-nosel', F = { n: 1, l: 1.08, xl: 1.16 };
+  function g(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function css(doc) { if (doc.getElementById('am36css')) return; var s = doc.createElement('style'); s.id = 'am36css';
+    s.textContent = 'html.nosel body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.nosel input,html.nosel textarea,html.nosel select,html.nosel [contenteditable],html.nosel .selok,html.nosel .selok *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
+    (doc.head || doc.documentElement).appendChild(s); }
+  function vp(b) { var m = document.querySelector('meta[name=viewport]'); if (!m) return; if (!m.getAttribute('data-o')) m.setAttribute('data-o', m.getAttribute('content') || '');
+    var f = F[b] || 1; if (f === 1) { m.setAttribute('content', m.getAttribute('data-o')); return; }
+    var dw = Math.min(screen.width || 390, screen.height || 844), w = Math.round(dw / f);
+    m.setAttribute('content', 'width=' + w + ',initial-scale=' + f + ',maximum-scale=' + f + ',user-scalable=no,viewport-fit=cover'); }
+  function ap(doc) { doc = doc || document; var r = doc.documentElement, b = g(KB, 'n'); if (!F[b]) b = 'n'; r.setAttribute('data-amsz', b); if (g(KS, '1') !== '0') r.classList.add('nosel'); else r.classList.remove('nosel'); css(doc);
+    if (doc === document && window === window.top) vp(b); }
+  function all() { ap(document); ['fs', 'bud'].forEach(function (id) { try { var f = document.getElementById(id); if (f && f.contentDocument && f.contentDocument.documentElement) ap(f.contentDocument); } catch (e) { } }); }
+  window.AMBig = { get: function () { var b = g(KB, 'n'); return F[b] ? b : 'n'; }, sel: function () { return g(KS, '1') !== '0'; },
+    set: function (b) { try { localStorage.setItem(KB, F[b] ? b : 'n'); } catch (e) { } all(); },
+    setSel: function (on) { try { localStorage.setItem(KS, on ? '1' : '0'); } catch (e) { } all(); }, apply: ap };
+  ap(document);
+  if (window === window.top) addEventListener('DOMContentLoaded', function () { ['fs', 'bud'].forEach(function (id) { var f = document.getElementById(id); if (f) f.addEventListener('load', function () { try { ap(f.contentDocument); } catch (e) { } }); }); });
+  addEventListener('storage', function (e) { if (e.key === KB || e.key === KS) ap(document); });
 })();

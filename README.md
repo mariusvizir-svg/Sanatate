@@ -444,3 +444,12 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - „📋 Meniu nou”: alegi zilele (azi / 3 / 5 / săptămâna), mesele, câți mănâncă, bucătăria (tradițională, de post, italiană, rapid, pentru birou), întâi ce expiră, ce ai gătit, doar preferate. Propune meniul pe zile cu „ai tot ✓” / „lipsește: …”, ↻ pe fiecare masă, „Altă variantă”, „✓ Păstrez” → lista de cumpărături se face singură.
 - 🛒 devine „Ce am · Ce iau”: 📦 În stoc (tot, pe zone, cu căutare), 🛒 De luat (cu preț estimat din bonuri și 📤 Trimite), 🍽 Pentru meniu (cât folosești din fiecare produs din stoc).
 - „🔄 Refă meniul după ce am” din Frigider deschide noul „Meniu nou”.
+
+## V7.36.0
+- Butoane mari peste tot unde se apasă des (cel puțin 44–56 px).
+- „📦 Ce ai folosit”: atingi produsul și e ales; apar butoane mari − / ＋ sau Puțin / Jumătate / Tot / ✏️ Altă. Cartofii, ceapa etc. se aleg pe bucăți (4 buc ≈ 600 g). Borcanul început arată „Tot ce a rămas”. Zonele (Frigider, Cămară…) nu mai sunt tăiate, „⭐ Folosești des” e primul, lista nu mai sare sus, jos vezi ce ai ales și „Gata · N produse”.
+- „🍲 Am gătit” pe pași 1-2-3: sugestii cu ce ai gătit înainte, buton mare „📦 Alege din ce am acasă”, „＋ Ceva ce nu e pe stoc”, comutator „Am mâncat și acum”, ✕ mare.
+- Stoc: rânduri mari fără butoane mici; atingi produsul → Cât a rămas (¼ ½ ¾ Plin), Am folosit din el, S-a terminat, Pune pe listă, Desfăcut, Mută, Modifică. Toate intră în 📜 Istoric.
+- Mâncare: la masă rămân Modifică / Din nou / ⋯ (⭐ și 🗑 sub ⋯). Mâncarea gătită pusă în plan apare o singură dată, la „De mâncat”, cu „📅 la cină”.
+- Setări → Aspect: „🔠 Mărime text și butoane” (Normal / Mare / Foarte mare) pentru toată aplicația și „✋ Fără Copiați / Traducere la apăsare lungă” (pornit).
+- Meniul nou nu mai pune mâncarea gătită la o masă pentru care nu ajung porțiile.

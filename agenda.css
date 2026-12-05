@@ -228,3 +228,17 @@ body.kbo nav#nv,body.kbo #fab,body.kbo #dial{display:none!important}
 .wkc{display:flex;align-items:flex-end;gap:6px;height:90px;margin:12px 0 4px;padding:0 2px}.wkb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}.wkb u{display:block;width:100%;background:color-mix(in srgb,var(--ac) 45%,transparent);border-radius:5px 5px 0 0;text-decoration:none}.wkb u.hi{background:#ef4444}.wkb small{font-size:10.5px;color:var(--mu);font-weight:700}
 .wkl{margin-top:10px}.wkl>b{display:block;font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;margin-bottom:4px}.wkl div{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln,#e5e7eb);font-size:13.5px}.wkl div:last-child{border:0}.wkl i{font-style:normal}.wkl span{flex:1}.wkl em{font-style:normal;font-weight:800;color:#b42318;font-size:13px}
 body.shh #fab,body.shh #dial{display:none!important}
+
+/* V7.36 mărime */
+.bgz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bgz button{border:2px solid var(--ln,#e2e8f0);background:var(--card,#fff);color:var(--tx);border-radius:16px;padding:10px 4px;min-height:72px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bgz button b{line-height:1}
+.bgz button small{font-size:12.5px;font-weight:700;color:var(--mu)}
+.bgz button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card,#fff));color:var(--ac)}
+.bgz button.on small{color:var(--ac)}
+.bgt{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:16px;background:var(--bg)}
+.bgt span{flex:1;font-weight:700;font-size:15px}
+.bgt small{display:block;font-weight:500;font-size:12.5px;color:var(--mu);margin-top:3px}
+.bgt .pinsw{width:54px;height:32px;border-radius:16px}
+.bgt .pinsw:after{width:26px;height:26px}
+.bgt .pinsw.on:after{left:25px}
