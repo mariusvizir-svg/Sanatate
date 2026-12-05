@@ -452,3 +452,7 @@ html[data-m=dark] .fzidr.ck{background:#2a2012}
 .ippk{display:flex;flex-wrap:wrap;gap:5px}.ippk i{font-style:normal;background:var(--ac,#0b3954);color:#fff;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700}
 .ihd{font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;margin:10px 0 2px}.ihr{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.ihr .ivn{flex:1;min-width:0;font-weight:700;font-size:14px}.ihr .ivn small{display:block;color:var(--mu);font-weight:500;font-size:12px;margin-top:2px}.iht{font-weight:800;width:42px;flex:none}
 .ihu{border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;font-size:17px;color:var(--ac,#0b6e99);cursor:pointer;flex:none}.ihr.un{opacity:.5}.ihr em{font-style:normal;font-size:12px;color:var(--mu)}
+/* V7.31.1 mâncare gătită: meniu */
+.fzidr.ck{cursor:pointer}.ckdots{min-width:38px;padding-left:8px!important;padding-right:8px!important;margin-left:4px}
+.ckpp{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:12px 0 10px;font-weight:700;font-size:14px}.ckpp .ipst b{min-width:84px}
+.ckma{display:grid;gap:8px}.ckma .btn{width:100%;justify-content:center;text-align:center}

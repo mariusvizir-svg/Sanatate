@@ -399,3 +399,7 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.31.0
 - 5 aspecte noi: Portofel (Apple Wallet), Jurnalul zilei (timeline cu filtre Tot / Sănătate / Bani), Revistă (Apple News), Neon (cyberpunk), Sport (Strava / Nike). Acum sunt 15 stiluri.
 - Portofel, Jurnalul zilei și Revistă schimbă și așezarea ecranului Acasă.
+
+## V7.31.1
+- Mâncare gătită: atingi cardul (sau ⋯) → câte porții au rămas (− / +), Am mâncat (alegi câte porții), S-a terminat, Congelez, Modifică, Am aruncat-o.
+- „Ai deja gătit” apare mereu la ziua de azi, nu doar când ceri idei.
