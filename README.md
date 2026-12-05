@@ -391,3 +391,7 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - 10 stiluri noi (în loc de 24): Sticlă iOS 26, Material 3 Expressive, Curat, Card întunecat, Sănătate, Minimal, Hârtie, Jucăuș, Neo-brutal, Compact. Stilurile vechi trec automat la cel mai apropiat.
 - Culoarea se alege separat (12 + orice culoare), mod Luminos / Întunecat / Automat.
 - Butonul ＋ fără „cutie”, diferit pe fiecare stil; nu mai sare la derulare; pagina nu mai „arcuiește” sus-jos.
+
+## V7.30.1
+- Bara de jos: butonul ＋ nu mai acoperă butonul activ (Sticlă, Card întunecat, Minimal, Compact) – iconițe la distanțe egale, ＋ exact la mijloc.
+- Tema se reaplică la fiecare schimbare de ecran (Buget/Sănătate nu mai rămân pe stilul vechi).
