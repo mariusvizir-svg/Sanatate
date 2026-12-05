@@ -1,1 +1,36 @@
-
+# Agenda Mea – curăță repository-ul: șterge fișierele care NU mai fac parte din aplicație.
+# Rulează din GitHub: Actions → „Curăță fișiere vechi” → Run workflow.
+# „doar_lista” = da  → doar arată ce s-ar șterge (nu șterge nimic).
+# „doar_lista” = nu  → le șterge (se pot recupera oricând din istoricul GitHub).
+name: Curăță fișiere vechi
+on:
+  workflow_dispatch:
+    inputs:
+      doar_lista:
+        description: 'Doar arată ce s-ar șterge? (da / nu)'
+        default: 'da'
+        required: true
+permissions:
+  contents: write
+jobs:
+  curata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Caută fișierele în plus
+        run: |
+          KEEP="GHID.md README.md agenda.css agenda.js app.css app.js b-core-simd.js b-core.js b-tesseract.min.js b-worker.min.js b_api.js b_app.css b_bon-parser.js b_core.js b_crud.js b_dashboard.js b_dat.js b_features.js b_hub.js b_main.js b_rap.js b_reports.js b_reset.js b_scanner.js b_security-ui.js b_store.js b_sum.js b_v28.js b_v74.js buget.html fx.js icon-180.png icon-192.png icon-512.png index.html jspdf.min.js manifest.webmanifest pdf.min.js pdf.worker.min.js pdffont.js ron.traineddata ron.traineddata.gz sanatate.html store.js sw.js tema.js tesseract-core-lstm.wasm.js tesseract-core-simd-lstm.wasm.js tesseract.min.js worker.min.js b_v723.js stiluri.css b_v724.js  CNAME .nojekyll"
+          : > sterg.txt
+          git ls-files | while read f; do
+            case "$f" in .github/*) continue;; esac
+            keep=0; for k in $KEEP; do [ "$f" = "$k" ] && keep=1 && break; done
+            [ $keep = 0 ] && echo "$f" >> sterg.txt
+          done
+          echo "Fișiere în plus: $(wc -l < sterg.txt)"; cat sterg.txt
+      - name: Șterge
+        if: ${{ github.event.inputs.doar_lista == 'nu' }}
+        run: |
+          [ -s sterg.txt ] || { echo "Nimic de șters"; exit 0; }
+          xargs -a sterg.txt git rm -q --
+          git config user.name "Agenda Mea"; git config user.email "agenda@users.noreply.github.com"
+          git commit -m "Curățenie: șterse $(wc -l < sterg.txt) fișiere vechi" && git push
