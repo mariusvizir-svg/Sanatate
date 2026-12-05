@@ -60,7 +60,7 @@
     'html[data-m=dark] .c,html[data-m=dark] .card,html[data-m=dark] .tile{transition:transform .18s,box-shadow .18s}html[data-m=dark] .tile:active{transform:translateY(-2px) scale(.99)}' +
     'html[data-m=dark] .chip,html[data-m=dark] .chs button,html[data-m=dark] .sg{background:rgba(255,255,255,.06)}html[data-m=dark] .sg button.on{background:var(--a2)!important;color:#fff!important}';
   function inject(d) { try { var q = d.getElementById('am-th'); if (!q) { q = d.createElement('style'); q.id = 'am-th'; d.head.appendChild(q); } q.textContent = IOSC + THC + NEW; } catch (x) { } try { var e = d.getElementById('am-dk'); if (!e) { e = d.createElement('style'); e.id = 'am-dk'; d.head.appendChild(e); } e.textContent = DK; } catch (x) { } }
-  function stl(d) { try { if (d.getElementById('am-st')) return; var l = d.createElement('link'); l.id = 'am-st'; l.rel = 'stylesheet'; l.href = 'stiluri.css?v=7.34.1'; (d.head || d.documentElement).appendChild(l); } catch (x) { } }
+  function stl(d) { try { if (d.getElementById('am-st')) return; var l = d.createElement('link'); l.id = 'am-st'; l.rel = 'stylesheet'; l.href = 'stiluri.css?v=7.35.0'; (d.head || d.documentElement).appendChild(l); } catch (x) { } }
   function apply(doc) {
     try {
       var t = get(), r = (doc || document).documentElement, st = r.style;

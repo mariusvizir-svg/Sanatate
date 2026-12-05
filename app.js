@@ -213,7 +213,7 @@ NAV=[['home','Acasă'],['add','Tensiune'],['meds','Pastile'],['life','Activitate
 IC=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
 ICON={menu:IC('<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'),food:IC('<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M16 3c-2 2-2 7 0 9v9"/>'),life:IC('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),dosar:IC('<path d="M4 4h10l6 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v6h6"/><path d="M9 15h6M12 12v6"/>'),home:IC('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),add:IC('<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5H17"/>'),hist:IC('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'),meds:IC('<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.2l5 7.6" transform="rotate(0)"/>'),rep:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),set:IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 let histMode='bp',histDays=30,planDate=today(),snaps=[],snapsKey='',stor=null,healthRes=null;
-const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.34.1',
+const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.35.0',
 CRISIS='Valoare foarte mare (≥ 180/120 mmHg). Stai jos, liniștit, și măsoară din nou după 5 minute. Dacă valoarea se menține sau ai dureri în piept, lipsă de aer, slăbiciune, tulburări de vorbire sau de vedere, sună la 112. Anunță medicul.';
 const onboard=()=>`<div class="card"><h2>Bun venit 👋</h2><p class="mu" style="margin-top:0">Adaugă primul pacient (tu sau o rudă). Poți avea mai mulți pacienți, fiecare cu propriile măsurători, pastile și rapoarte. Datele rămân doar pe acest telefon.</p><form id="pf" class="form"><label>Prenume<input name="first" required placeholder="ex. Maria"></label><label>Nume<input name="last" placeholder="ex. Popescu"></label><label>Sex<select name="sex"><option value="">—</option><option value="M">Masculin</option><option value="F">Feminin</option></select></label><label>Data nașterii<input name="born" type="date"></label><label>Înălțime (cm)<input name="height" type="number" inputmode="numeric"></label><label>Greutate (kg)<input name="weight" type="number" step="0.1" inputmode="decimal"></label><label>Țintă sistolică<input name="sys" type="number" value="130" min="90" max="180" inputmode="numeric"></label><label>Țintă diastolică<input name="dia" type="number" value="80" min="50" max="110" inputmode="numeric"></label><div class="w"><button class="btn">Începe</button></div></form><small class="mu" style="display:block;margin-top:10px">${DISC}</small></div>`;
 const doseRows=(sl,d)=>sl.length?sl.map(s=>{const st=state(s),[lb,cl]=ST[st],k=`${s.m.id}|${s.t}|${s.d}`,i=intakeOf(s);
@@ -1525,8 +1525,11 @@ const MSL=[['mic','Mic dejun'],['pranz','Prânz'],['cina','Cină']],RAI=[['leg',
  PDEF=['Ouă','Lapte','Iaurt simplu','Brânză de vaci','Fulgi de ovăz','Orez','Paste integrale','Mălai','Fasole boabe','Linte','Pâine integrală','Cartofi','Ceapă','Usturoi','Morcovi','Roșii','Castravete','Ardei gras','Varză albă','Mere','Banană','Lămâie','Ulei de măsline','Ulei','Roșii (bulion)','Roșii (pasată)','Nuci','Piept de pui','Pește','Ton în suc propriu','Boia dulce','Cimbru','Foi de dafin','Rozmarin','Mărar','Pătrunjel'];
 const mnN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function MN(){data.menu=data.menu||{};const m=data.menu[pid]=data.menu[pid]||{};m.plan=m.plan||{};m.pantry=m.pantry||PDEF.slice(0,14);m.shopX=m.shopX||[];m.shopDone=m.shopDone||{};m.shopHide=m.shopHide||{};m.my=m.my||[];m.set=m.set||{pers:1,post:[]};m.seed=m.seed||0;return m}
+/* V7.35.0: același produs, nume diferite */
+const MNSYN=[['bulion','pasta de tomate','paste de tomate','pasta de rosii','concentrat de tomate','pasta tomate'],['sos de rosii','sos de tomate','passata','rosii decojite','rosii in suc','pulpa de rosii'],['smantana','smantana de gatit','smantana pentru gatit','smantana lichida'],['ulei','ulei de floarea soarelui','ulei vegetal','ulei floarea soarelui'],['telemea','branza telemea','telemea de vaca','telemea de oaie'],['oua','ou','oua de gaina'],['cartofi','cartofi albi','cartofi noi','cartof'],['ceapa','ceapa alba','ceapa galbena','ceapa uscata'],['usturoi','catei de usturoi','catel de usturoi'],['patrunjel','patrunjel verde','legatura patrunjel'],['marar','marar verde'],['lapte','lapte de vaca','lapte integral'],['unt','unt de vaca'],['faina','faina alba','faina 000'],['zahar','zahar alb','zahar tos'],['mazare','mazare congelata','mazare verde'],['piept de pui','file de pui','piept pui'],['carne tocata','tocatura','carne tocata mixta'],['iaurt','iaurt simplu','iaurt natural'],['branza de vaci','branza vaci'],['orez','orez cu bob lung','orez alb'],['malai','malai de porumb','malai mamaliga']];
+const mnSyn=k=>{const n=mnN(k);for(const g of MNSYN)if(g.includes(n))return g.filter(x=>x!==n);return[]};
 const mnAll=()=>[...MN().my,...RCP],mnGet=id=>mnAll().find(r=>r.id===id),
- mnHas=n=>{if((MN().set||{}).basic!==0&&/^(sare|sare de mare|piper|piper negru|boia|boia dulce|ulei|ulei vegetal|ulei de floarea soarelui|zahar|apa|otet)$/.test(mnN(n)))return true;const P=MN().pantry.map(mnN),alt=[mnN(n),...((String(n).match(/\(([^)]*)\)/)||[,''])[1].split(/,| sau /).map(mnN).filter(x=>x.length>2))];return alt.some(k=>k&&P.some(p=>p&&(p===k||k.startsWith(p+' ')||p.startsWith(k+' ')||k.includes(p)&&p.length>3||p.includes(k)&&k.length>3)))},
+ mnHas=n=>{if((MN().set||{}).basic!==0&&/^(sare|sare de mare|piper|piper negru|boia|boia dulce|ulei|ulei vegetal|ulei de floarea soarelui|zahar|apa|otet)$/.test(mnN(n)))return true;const P=MN().pantry.map(mnN),alt=[mnN(n),...((String(n).match(/\(([^)]*)\)/)||[,''])[1].split(/,| sau /).map(mnN).filter(x=>x.length>2))];alt.slice().forEach(k=>mnSyn(k).forEach(x=>alt.push(x)));return alt.some(k=>k&&P.some(p=>p&&(p===k||k.startsWith(p+' ')||p.startsWith(k+' ')||k.includes(p)&&p.length>3||p.includes(k)&&k.length>3)))},
  mnCov=r=>{const h=r.ing.filter(i=>mnHas(i.n)).length;return[h,r.ing.length]},
  mnWk=d=>{const x=new Date(d+'T12:00'),w=(x.getDay()+6)%7;return addD(d,-w)},
  mnDays=()=>[...Array(7)].map((_,i)=>addD(mnW,i)),
@@ -1676,7 +1679,7 @@ function fDayV2(){const d=fDay||today(),t=today(),M=fMeals(d).sort((a,b)=>(a.tim
  ${d===t&&typeof ck34Sec==='function'?ck34Sec():''}
  <div class="fzgt">${d===t?'Azi':fmtD(d)} <span>${ME.length?ME.length+(ME.length===1?' masă':' mese'):''}</span></div>
  ${items.length?`<div class="fztl f34tl">${items.map(x=>x.h).join('')}</div>`:`<div class="f34emp">Nimic trecut${d===t?' azi':''} încă.</div>`}
- <div class="f34qa"><button data-fadd><i>🍽</i>Am mâncat</button><button data-ckadd><i>🍲</i>Am gătit</button><button data-fwq="250"><i>💧</i>＋250 ml</button></div>${d>=t?fzIdeasV(d):''}
+ <div class="f34qa"><button data-fadd><i>🍽</i>Am mâncat</button><button data-ckadd><i>🍲</i>Am gătit</button><button data-fwq="250"><i>💧</i>＋250 ml</button></div><button class="btn s w cs-new" data-mgo>📋 Meniu pe 3 zile · listă automată</button>${d>=t?fzIdeasV(d):''}
  ${d===t&&hr>=15&&!ME.some(m=>m.mt==='cina')?fTipsCard():''}${fav}
  <div class="fzgt">Meniu și frigider</div><div class="fzg">${lnk.map(([i,c,n,s,k])=>`<button class="fzr" data-fz="${k}"><span class="fzic" style="background:${c}">${i}</span><span><b>${n}</b><small>${esc(s)}</small></span><i>›</i></button>`).join('')}</div>`}
 V.food=()=>{if(!P())return onboard();if(!fDay)fDay=today();return fView==='drink'&&fDr?fDrinkV():fView==='add'&&fF?fAddV():fView==='week'?fzSeg('azi')+fWeekV():fDayV2()};
@@ -2203,7 +2206,7 @@ window.AM_WEEK=function(off){try{if(typeof pid==='undefined'||!pid)return null;o
   pills:{pct:A.pct==null?null:r0(A.pct),exp:A.exp,taken:A.taken,miss},streak:st,meals:{n:F.length,home},water:r0(W/7),thrown,expire:ex.slice(0,3)}}catch(e){console.error(e);return null}};
 
 /* ===== src/meal34.js ===== */
-/* V7.34.1: Rețete → Am gătit → Masă · „📦 Din ce am acasă” (tot inventarul) · bol în loc de porții */
+/* V7.34.0: Rețete → Am gătit → Masă · „📦 Din ce am acasă” (tot inventarul) · bol în loc de porții */
 
 /* ---------- utilitare ---------- */
 const ZN=z=>{const r=IZ.find(x=>x[0]===z)||['','📦','Altele'];return[r[1],r[2].replace('Frigider · ','').replace('Ușa frigiderului','ușă')]};
@@ -2341,6 +2344,86 @@ function cfDone(made,used,lg,S0,eat){const c=made[0],x=ckExp(c);let el=document.
 /* din rețetă: „👩‍🍳 Am gătit-o acum” */
 {const _r=mnRecV;mnRecV=function(){const h=_r.apply(this,arguments),r=mnGet(mnR);if(!r)return h;return h.replace('<div class="czgo">',`<div class="czgo"><button class="btn w" data-ckrec="${r.id}">👩‍🍳 Am gătit-o acum</button>`)}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ckrec]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();ck34Open({rid:b.dataset.ckrec})},true);
+
+/* sinonime și la scăderea din stoc (bulion = pastă de tomate) */
+{const _m=iMatch;iMatch=function(n){const r=_m(n);if(r)return r;for(const x of mnSyn(n)){const y=_m(x);if(y)return y}return null}}
+{const _c=cfMatch;cfMatch=function(n){for(const x of[mnN(n),...mnSyn(n)]){const y=INV().find(i=>mnN(i.n)===x);if(y)return y}const r=_c(n);if(r)return r;for(const x of mnSyn(n)){const y=_c(x);if(y)return y}return null}}
+
+/* ===== src/menu35.js ===== */
+/* V7.35.0: „📋 Meniu nou” (3 zile) cu listă automată + „📦 Ce am · 🛒 Ce iau” */
+const MGC=[['','Oricare'],['trad','Tradițională'],['post','De post'],['ital','Italiană'],['rapid','Rapid (≤30 min)'],['birou','Pentru birou']];
+const MGS=[['mic','Mic dejun'],['pranz','Prânz'],['cina','Cină']];
+const MGDN=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+let MG=null;
+const mgSum=Q=>{const G={},o=[];Q.forEach(q=>{const m=String(q||'').trim().match(/^([\d.,]+|½|¼|¾)\s*(.*)$/);if(!m){if(q&&!o.includes(q))o.push(q);return}const v={'½':.5,'¼':.25,'¾':.75}[m[1]]??parseFloat(m[1].replace(',','.')),u=m[2].replace(/^(bucăți|bucati)$/,'buc');G[u]=(G[u]||0)+v});return[...Object.entries(G).map(([u,v])=>(Math.round(v*100)/100+'').replace('.',',')+(u?' '+u:'')),...o].join(' + ')};
+const mgDayL=d=>d===today()?'Azi · '+MGDN[new Date(d+'T12:00').getDay()]:d===addD(today(),1)?'Mâine · '+MGDN[new Date(d+'T12:00').getDay()]:MGDN[new Date(d+'T12:00').getDay()]+' '+(+d.slice(8));
+const mgOk=(r,o)=>{if(o.fav&&!(MN().fav||[]).includes(r.id))return false;const tg=r.tg||[];if(!o.cz)return true;if(o.cz==='rapid')return(r.t||60)<=30;if(o.cz==='birou')return r.sl.includes('pranz')&&!tg.some(t=>/ciorba|supa/.test(t))&&!/ciorb|sup[aă]|bor[sș]/i.test(r.n)&&(r.t||60)<=60;return tg.includes(o.cz)};
+function mgOpen(){try{iSync()}catch(e){}MG={o:{d:3,s:['pranz','cina'],p:czPers(),cz:'',ex:1,ck:1,fav:0},seed:0,P:null};mgR()}
+function mgScore(r,o,soon){const[h,n]=mnCov(r),ms=n-h,ex=o.ex?r.ing.filter(g=>soon.some(s=>s===mnN(g.n)||(s.length>3&&(s.includes(mnN(g.n))||mnN(g.n).includes(s))))).length:0;return{ms,sc:(ms===0?10:ms===1?6:ms===2?3:ms<=4?0:-4)+ex*3+((MN().fav||[]).includes(r.id)?2:0)+mnRand(r.id+'|'+MG.seed)*3}}
+function mgGen(){const o=MG.o,m=MN(),t=today(),hr=+nowT().slice(0,2),days=[...Array(o.d)].map((_,i)=>addD(t,i)),soon=INV().filter(i=>{const d=iDays(i);return d!=null&&d<=3}).map(i=>mnN(i.n));
+ const pool=o.ck?ckList().filter(c=>c.loc!=='freezer'&&ckExp(c).lvl<3).map(c=>({c,left:ckPor(c)})):[],used={},P=[];
+ const cand=s=>mnAll().filter(r=>r.sl.includes(s)&&mgOk(r,o)).map(r=>({r,...mgScore(r,o,soon)})).sort((a,b)=>b.sc-a.sc);
+ days.forEach(d=>{o.s.forEach(s=>{if(d===t&&((s==='mic'&&hr>=11)||(s==='pranz'&&hr>=16)||(s==='cina'&&hr>=22)))return;if(data.life.some(x=>x.pid===pid&&x.k==='food'&&x.date===d&&x.mt===s))return;
+  const e=(m.plan[d]||{})[s];if(e&&e.fixed&&!e.auto){P.push({d,s,keep:1,e});if(e.rid)used[e.rid]=1;return}
+  const pc=s!=='mic'&&pool.find(x=>x.left>0);if(pc){P.push({d,s,ck:pc.c.id});pc.left-=Math.max(1,o.p);return}
+  const c=cand(s).find(x=>!used[x.r.id]);if(c){P.push({d,s,rid:c.r.id,ms:c.ms});used[c.r.id]=1}else P.push({d,s,none:1})})});
+ MG.P=P;MG.days=days}
+/* ce trebuie pentru meniu: din stoc / de cumpărat */
+function mgNeed(rows){const m=MN(),buy={},use={},f0=MG?MG.o.p:czPers();rows.forEach(x=>{if(!x.rid||x.left)return;const r=mnGet(x.rid);if(!r)return;const f=f0/(r.p||1);r.ing.forEach(i=>{const k=mnN(i.n),q=scQ(i.q,f),lbl=mgDayL(x.d).split(' · ')[0];if(mnHas(i.n)){const it=cfMatch(i.n);if(!it)return;const u=use[it.id]=use[it.id]||{it,q:[],src:new Set()};u.q.push(q);u.src.add(r.n.split(' ').slice(0,3).join(' ')+' ('+lbl+')')}else{if(m.shopHide[k])return;const b=buy[k]=buy[k]||{n:i.n,q:[],src:new Set(),r:i.r||'alt'};b.q.push(q);b.src.add(r.n.split(' ').slice(0,3).join(' ')+' ('+lbl+')')}})});return{buy:Object.values(buy),use:Object.values(use)}}
+let mgPM=null;
+function mgPrice(n){if(!mgPM)mgPM=cfPrices();const A=SHN(n);if(!A.length)return null;let p=null;for(const[k,v]of mgPM){const B=SHN(k);if(B[0]&&(B[0]===A[0]||iLev(B[0],A[0])<=1))p=v}return p?p.s:null}
+function mgR(){let el=document.getElementById('mgm');if(!el){el=document.createElement('div');el.id='mgm';el.className='ivpm';document.body.appendChild(el)}const o=MG.o;mgPM=null;
+ if(!MG.P){el.innerHTML=`<div class="ivpb cf-b mg-b"><div class="cf-h"><h2>📋 Meniu nou</h2><button type="button" data-mgx>Închide</button></div><small class="mu">Îl fac din ce ai acasă. Ce lipsește intră singur pe listă.</small>
+ <div class="cf-c"><div class="m34l">Pe câte zile</div><div class="cf-ch">${[[1,'Azi'],[3,'3 zile'],[5,'5 zile'],[7,'Săptămâna']].map(([v,l])=>`<button type="button" class="${o.d===v?'on':''}" data-mgd="${v}">${l}</button>`).join('')}</div></div>
+ <div class="cf-c"><div class="m34l">Ce mese</div><div class="cf-ch">${MGS.map(([k,l])=>`<button type="button" class="${o.s.includes(k)?'on':''}" data-mgs="${k}">${l}</button>`).join('')}</div><div class="m34l" style="margin-top:10px">Câți mănâncă</div><div class="cf-ch">${[[1,'1 persoană'],[2,'2 persoane']].map(([v,l])=>`<button type="button" class="${o.p===v?'on':''}" data-mgp="${v}">${l}</button>`).join('')}</div></div>
+ <div class="cf-c"><div class="m34l">Bucătărie</div><div class="cf-ch">${MGC.map(([k,l])=>`<button type="button" class="${o.cz===k?'on':''}" data-mgc="${k}">${l}</button>`).join('')}</div></div>
+ <div class="cf-c">${[['ex','🧊 Întâi ce expiră'+(()=>{const S=INV().filter(i=>{const d=iDays(i);return d!=null&&d<=3}).map(i=>i.n.split(' ')[0].toLowerCase()).slice(0,2);return S.length?' ('+S.join(', ')+')':''})()],['ck','🍲 Folosesc și ce am gătit'],['fav','❤️ Doar ce-mi place (preferate)']].map(([k,l])=>`<button type="button" class="mg-tg" data-mgt="${k}"><span>${esc(l)}</span><i class="pinsw${o[k]?' on':''}"></i></button>`).join('')}</div>
+ <div class="sba"><button type="button" class="p" data-mggo>✨ Fă-mi meniul</button></div></div>`;return}
+ const P=MG.P,N=mgNeed(P.filter(x=>x.rid)),pr=N.buy.map(b=>mgPrice(b.n)).filter(x=>x!=null),tot=pr.reduce((a,b)=>a+b,0),G={};P.forEach(x=>(G[x.d]=G[x.d]||[]).push(x));
+ const row=(x,ix)=>{const sl=(MGS.find(s=>s[0]===x.s)||['',''])[1];if(x.keep){const e=x.e,r=e.rid&&mnGet(e.rid);return`<div class="mg-r"><span class="e">${r?r.e:'✏️'}</span><span class="n">${sl} · ${esc(r?r.n:e.txt||'')}<small>pus de tine · rămâne</small></span><span class="mg-lock">🔒</span></div>`}
+  if(x.ck){const c=ckList().find(z=>z.id===x.ck);return c?`<div class="mg-r"><span class="e">${(CKK[c.kind]||CKK.mancare)[0]}</span><span class="n">${sl} · ${esc(c.n)}<small>ai gătit-o · ${esc(ckQ(c))}</small></span><b class="mg-ok">din Gătit</b><button type="button" class="mg-rr" data-mgr="${ix}" aria-label="Altceva">↻</button></div>`:''}
+  if(x.none)return`<div class="mg-r"><span class="e">🤷</span><span class="n">${sl}<small>nicio rețetă potrivită – schimbă bucătăria</small></span></div>`;
+  const r=mnGet(x.rid);if(!r)return'';const miss=r.ing.filter(i=>!mnHas(i.n)).map(i=>i.n.toLowerCase());return`<div class="mg-r"><span class="e">${r.e}</span><span class="n">${sl} · ${esc(r.n)}<small class="${miss.length?'ms':'ok'}">${miss.length?'lipsește: '+esc(miss.slice(0,3).join(', '))+(miss.length>3?' +'+(miss.length-3):''):'ai tot ✓'} · ${r.t} min</small></span><button type="button" class="mg-rr" data-mgr="${ix}" aria-label="Altă rețetă">↻</button></div>`};
+ const d0=MG.days[0],d1=MG.days[MG.days.length-1],sd=d=>MGDN[new Date(d+'T12:00').getDay()].slice(0,2)+' '+(+d.slice(8));
+ el.innerHTML=`<div class="ivpb cf-b mg-b"><div class="cf-h"><h2>📋 ${MG.days.length===1?'Azi':sd(d0)+' – '+sd(d1)}</h2><button type="button" data-mgbk>‹ Opțiuni</button></div>
+ <div class="mg-sum"><div><b>${N.use.length} ✓</b><small>produse din stoc</small></div><div><b class="${N.buy.length?'ms':'ok'}">${N.buy.length}</b><small>de cumpărat${tot?' · ~'+Math.round(tot)+' lei':''}</small></div></div>
+ ${Object.entries(G).map(([d,L])=>`<div class="cf-c mg-d"><div class="m34l">${esc(mgDayL(d))}</div>${L.map(x=>row(x,P.indexOf(x))).join('')}</div>`).join('')||'<p class="mu">Nimic de planificat (mesele de azi au trecut).</p>'}
+ ${N.buy.length?`<div class="cf-c"><div class="m34l">🛒 Ar intra pe listă</div><div class="mg-bl">${N.buy.map(b=>`<span>${esc(b.n)}</span>`).join('')}</div></div>`:''}
+ <div class="sba mg-ac"><button type="button" data-mgre>🔄 Altă variantă</button><button type="button" class="p" data-mgok>✓ Păstrez${N.buy.length?' · '+N.buy.length+' pe listă':''}</button></div></div>`}
+function mgSave(){const m=MN(),o=MG.o,t=today();let n=0;MG.days.forEach(d=>{const P=m.plan[d]=m.plan[d]||{};o.s.forEach(s=>{const e=P[s];if(e&&e.fixed&&!e.auto)return;if(data.life.some(x=>x.pid===pid&&x.k==='food'&&x.date===d&&x.mt===s))return;delete P[s]})});
+ MG.P.forEach(x=>{const P=m.plan[x.d]=m.plan[x.d]||{};if(x.keep||x.none)return;if(x.ck){const c=ckList().find(z=>z.id===x.ck);if(c){P[x.s]={txt:c.n+' (gătit)',fixed:1,auto:1,ck:c.id};n++}return}if(x.rid){P[x.s]={rid:x.rid,fixed:1,auto:1};n++}});
+ if(m.set){m.set.pers=o.p}m.shopX=m.shopX.filter(x=>!mnHas(x.n));save();const I=mnShopItems().filter(i=>!m.shopDone[i.k]);document.getElementById('mgm').remove();MG=null;toast('📋 Meniu salvat: '+n+(n===1?' masă':' mese')+(I.length?' · '+I.length+' pe listă':' · ai tot'));csT='luat';tab='menu';mnV='shop';render();scrollTo(0,0)}
+document.addEventListener('click',e=>{const el=document.getElementById('mgm');if(!el||!MG)return;if(e.target===el){el.remove();MG=null;return}if(!el.contains(e.target))return;const b=e.target.closest('button');if(!b)return;e.stopImmediatePropagation();const d=b.dataset,o=MG.o;
+ if('mgx'in d){el.remove();MG=null;return}
+ if(d.mgd){o.d=+d.mgd;mgR();return}if(d.mgs){const i=o.s.indexOf(d.mgs);if(i<0)o.s.push(d.mgs);else if(o.s.length>1)o.s.splice(i,1);o.s.sort((a,b)=>MGS.findIndex(x=>x[0]===a)-MGS.findIndex(x=>x[0]===b));mgR();return}
+ if(d.mgp){o.p=+d.mgp;mgR();return}if(d.mgc!=null){o.cz=d.mgc;mgR();return}if(d.mgt){o[d.mgt]=o[d.mgt]?0:1;mgR();return}
+ if('mggo'in d){mgGen();mgR();el.querySelector('.ivpb').scrollTop=0;return}
+ if('mgbk'in d){MG.P=null;mgR();return}
+ if('mgre'in d){MG.seed++;mgGen();mgR();return}
+ if(d.mgr){const x=MG.P[+d.mgr];if(!x)return;const soon=INV().filter(i=>{const dd=iDays(i);return dd!=null&&dd<=3}).map(i=>mnN(i.n)),used=new Set(MG.P.filter(y=>y.rid).map(y=>y.rid));x.alt=(x.alt||0)+1;const C=mnAll().filter(r=>r.sl.includes(x.s)&&mgOk(r,o)&&!used.has(r.id)).map(r=>({r,...mgScore(r,o,soon)})).sort((a,b)=>b.sc-a.sc);const c=C[(x.alt-1)%Math.max(1,C.length)];if(c){delete x.ck;x.rid=c.r.id;x.ms=c.ms}mgR();return}
+ if('mgok'in d)mgSave()},true);
+
+/* ---------- C · „📦 Ce am · 🛒 Ce iau” (în 🛒) ---------- */
+let csT='luat',csQ='';
+function csStocV(){const L=INV(),q=mnN(csQ);const Z=IZ.filter(([z])=>L.some(i=>i.z===z));const F=i=>!q||mnN(i.n).includes(q);
+ return`<input class="ivsrch" data-csq type="search" placeholder="🔍 Caut în stoc…" value="${esc(csQ)}" autocomplete="off"><div class="ivroot cs-st">${Z.map(([z,e,n])=>{const A=L.filter(i=>i.z===z&&F(i)).sort((a,b)=>(iDays(a)??999)-(iDays(b)??999));return A.length?`<div class="ivh">${e} ${esc(n)} · ${A.length}</div><div class="ivl">${A.map(iRow).join('')}</div>`:''}).join('')||'<div class="empty">Nimic în stoc'+(q?' cu „'+esc(csQ)+'”':'')+'.</div>'}</div><button class="btn s w" data-fz="frig" style="margin-top:8px">🧊 Deschide Frigiderul (zone, inventar, istoric)</button>`}
+function csMenuV(){const t=today(),m=MN(),rows=[];for(let i=0;i<8;i++){const d=addD(t,i);MSL.forEach(([s])=>{const e=(m.plan[d]||{})[s];if(e&&e.rid&&!e.left&&!data.life.some(x=>x.pid===pid&&x.k==='food'&&x.date===d&&x.mt===s))rows.push({d,s,rid:e.rid})})}
+ if(!rows.length)return`<div class="empty">Nimic planificat. Apasă „📋 Meniu nou” ca să faci meniul și lista dintr-o dată.</div>`;const N=mgNeed(rows);
+ return`<small class="mu">Din meniul planificat (${rows.length} ${rows.length===1?'masă':'mese'}). Se scad când gătești.</small>${N.use.length?`<div class="cs-ul">${N.use.map(u=>{const[ze,zn]=ZN(u.it.z);return`<div class="pa-r"><span class="pa-e">${iGuess(u.it.n).e}</span><span class="pa-n"><b>${esc(u.it.n)}</b><small><i class="pa-z">${ze} ${esc(zn)}</i>ai ${esc(iQd(u.it))} · ${esc([...u.src].slice(0,2).join(', '))}</small></span><span class="cs-q">${esc(mgSum(u.q))}</span></div>`}).join('')}</div>`:'<div class="empty">Nimic din stoc pentru meniu.</div>'}${N.buy.length?`<button class="btn s w" data-cst="luat" style="margin-top:8px">🛒 ${N.buy.length} lipsesc → vezi lista</button>`:''}`}
+{const _s=mnShopV;mnShopV=function(){const seg=mnSeg(),h=_s.apply(this,arguments).replace(seg,''),I=mnShopItems().filter(i=>!MN().shopDone[i.k]),nS=INV().length;
+ const tabs=`<div class="cs-top"><button class="btn w cs-new" data-mgo>📋 Meniu nou · listă automată</button><div class="cs-tabs"><button class="${csT==='stoc'?'on':''}" data-cst="stoc">📦 În stoc ${nS}</button><button class="${csT==='luat'?'on':''}" data-cst="luat">🛒 De luat ${I.length}</button><button class="${csT==='meniu'?'on':''}" data-cst="meniu">🍽 Pentru meniu</button></div></div>`;
+ if(csT==='stoc')return seg+tabs+csStocV();if(csT==='meniu')return seg+tabs+`<div class="card">${csMenuV()}</div>`;
+ const X=document.createElement('div');X.innerHTML=h;let tot=0,np=0;X.querySelectorAll('.mnck2').forEach(r=>{const b=r.querySelector('[data-mnsd]');if(!b)return;const it=mnShopItems().find(i=>i.k===b.dataset.mnsd);if(!it)return;const p=mgPrice(it.n);if(p!=null){tot+=p;np++;const sp=b.querySelector('span');if(sp)sp.insertAdjacentHTML('afterend',`<em class="cs-pr">~${Math.round(p)} lei</em>`)}});mgPM=null;
+ const h2=X.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',`<div class="cs-sh">${np?`<span>Estimat: <b>~${Math.round(tot)} lei</b> <small>(${np} din ${I.length} cu preț de pe bonuri)</small></span>`:'<span></span>'}${I.length?'<button type="button" class="btn s m" data-csh>📤 Trimite</button>':''}</div>`);
+ return seg+tabs+X.innerHTML}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cst],[data-mgo],[data-csh]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const d=b.dataset;
+ if(d.cst){csT=d.cst;if(tab!=='menu'||mnV!=='shop'){tab='menu';mnV='shop'}render();return}
+ if('mgo'in d){mgOpen();return}
+ if('csh'in d){const m=MN(),I=mnShopItems().filter(i=>!m.shopDone[i.k]),t='🛒 Lista de cumpărături\n'+I.map(i=>'• '+i.n+(i.qs?' – '+i.qs:'')).join('\n');try{if(navigator.share)navigator.share({title:'Lista de cumpărături',text:t});else{navigator.clipboard.writeText(t);toast('Copiat – îl poți lipi unde vrei')}}catch(_){}}},true);
+document.addEventListener('input',e=>{if(!e.target.matches||!e.target.matches('[data-csq]'))return;csQ=e.target.value;const p=e.target.selectionStart;render();const i=document.querySelector('[data-csq]');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(_){}}});
+/* intrări: Frigider „Refă meniul”, Săptămâna, Mâncare */
+iReplanAsk=function(){mgOpen()};
+{const _p=mnPlanV;mnPlanV=function(){const h=_p.apply(this,arguments),seg=mnSeg();return h.indexOf(seg)===0?seg+'<button class="btn w cs-new" data-mgo>📋 Meniu nou · din ce am + listă automată</button>'+h.slice(seg.length):h}}
 
 /* ===== src/main.js ===== */
 /* Tensiunea Mea · evenimente, formulare, export, pornire */

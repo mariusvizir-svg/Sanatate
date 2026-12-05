@@ -436,3 +436,11 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - „📦 Îl am acasă”: treci produsul uitat în stoc (ex. Cartofi 4 kg, Pe blat) și se scade direct cât ai pus (rămân 3,4 kg).
 - „Din ce am”: dacă nu găsești ceva → „＋ Adaug … – nu e în stoc” și îți spune dacă s-a terminat recent (ex. ouăle la Gustare 17:17) și cum anulezi din Istoric.
 - Potrivire mai bună cu rețeta (Măsline nu mai ia „Sos roșii măsline”); orice salată ține 2 zile.
+
+## V7.34.2
+- Același produs cu nume diferite: Bulion = Pastă de tomate (și „Paste de tomate”), Smântână = Smântână de gătit, Telemea = Telemea de vacă, Ulei = Ulei de floarea-soarelui, Cartofi = Cartofi albi etc. Nu mai apar pe lista de cumpărături dacă le ai, iar la gătit se scad din produsul tău.
+
+## V7.35.0
+- „📋 Meniu nou”: alegi zilele (azi / 3 / 5 / săptămâna), mesele, câți mănâncă, bucătăria (tradițională, de post, italiană, rapid, pentru birou), întâi ce expiră, ce ai gătit, doar preferate. Propune meniul pe zile cu „ai tot ✓” / „lipsește: …”, ↻ pe fiecare masă, „Altă variantă”, „✓ Păstrez” → lista de cumpărături se face singură.
+- 🛒 devine „Ce am · Ce iau”: 📦 În stoc (tot, pe zone, cu căutare), 🛒 De luat (cu preț estimat din bonuri și 📤 Trimite), 🍽 Pentru meniu (cât folosești din fiecare produs din stoc).
+- „🔄 Refă meniul după ce am” din Frigider deschide noul „Meniu nou”.
