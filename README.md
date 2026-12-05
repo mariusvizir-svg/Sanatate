@@ -395,3 +395,7 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.30.1
 - Bara de jos: butonul ＋ nu mai acoperă butonul activ (Sticlă, Card întunecat, Minimal, Compact) – iconițe la distanțe egale, ＋ exact la mijloc.
 - Tema se reaplică la fiecare schimbare de ecran (Buget/Sănătate nu mai rămân pe stilul vechi).
+
+## V7.31.0
+- 5 aspecte noi: Portofel (Apple Wallet), Jurnalul zilei (timeline cu filtre Tot / Sănătate / Bani), Revistă (Apple News), Neon (cyberpunk), Sport (Strava / Nike). Acum sunt 15 stiluri.
+- Portofel, Jurnalul zilei și Revistă schimbă și așezarea ecranului Acasă.
