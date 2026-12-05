@@ -430,3 +430,9 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Ecranul Mâncare: inele (mese, apă, tensiune), „🍲 De mâncat” cu bara bolului și Mănânc, carduri curate, butoane Am mâncat / Am gătit / ＋250 ml.
 - Masa nouă pe pași: Când, Ce (🍲 Gătit · 📦 Din ce am · ⭐ Obișnuite), Pe farfurie, De băut, Detalii ascunse, Salvează mereu jos.
 - Fix: ferestrele de jos opace în toate stilurile; „Din ce am” citește cantitățile corecte; mesaje mai late; ＋ se ascunde cât e deschis un formular.
+
+## V7.34.1
+- Am gătit: poți adăuga ce nu e în stoc („＋ Altceva”: ouă, sos făcut de mine) – intră în mâncare, nu se scade nimic. Ingredientele din rețetă care lipsesc apar ca butoane „＋ Cartofi”.
+- „📦 Îl am acasă”: treci produsul uitat în stoc (ex. Cartofi 4 kg, Pe blat) și se scade direct cât ai pus (rămân 3,4 kg).
+- „Din ce am”: dacă nu găsești ceva → „＋ Adaug … – nu e în stoc” și îți spune dacă s-a terminat recent (ex. ouăle la Gustare 17:17) și cum anulezi din Istoric.
+- Potrivire mai bună cu rețeta (Măsline nu mai ia „Sos roșii măsline”); orice salată ține 2 zile.
