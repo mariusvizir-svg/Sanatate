@@ -179,8 +179,8 @@ function saveExp(){const b=S.bon,items=b.items.filter(i=>i.s&&(i.n||'').trim()),
  items.forEach(i=>{if(i.manual)P.invata(data.scanner.learn,i.n,i.cat)});
  const bon={id:id(),total:hasT?t:null,mag:b.mag.trim()},note=b.mag.trim()||'Bon',now=Date.now(),mk=(cat,am,its,k)=>({id:id(),created:now+k,date:b.date,type:'expense',amount:val(am),account:b.account,note,category:cat,debtId:'',to:'',items:its.map(i=>({n:i.n.trim(),s:i.s})),bon,...(bon.mag?{shop:bon.mag}:{})});
  const add=!items.length?[mk(mapCat(b.storeKey||'altele'),t,[],0)]:S.peCat?groups(items).map((g,k)=>mk(g.cat,g.s,items.filter(i=>i.cat===g.cat),k)):[mk(groups(items)[0].cat,s,items,0)];
- data.transactions.push(...add);const ids=new Set(add.map(x=>x.id));month=b.date.slice(0,7);reset();tab='home';document.body.classList.remove('scanning');save();scrollTo(0,0);
- toast(`Bon salvat: ${add.length} ${add.length===1?'operațiune':'operațiuni'}, ${money(sum(add))}`,()=>{data.transactions=data.transactions.filter(x=>!ids.has(x.id));save()})}
+ data.transactions.push(...add);let nFr=0;try{nFr=window.pdToFridge?window.pdToFridge(add,b):0}catch(_){}const ids=new Set(add.map(x=>x.id));month=b.date.slice(0,7);reset();tab='home';document.body.classList.remove('scanning');save();scrollTo(0,0);
+ toast(`Bon salvat: ${add.length} ${add.length===1?'operațiune':'operațiuni'}, ${money(sum(add))}${nFr?' · 🧊 '+nFr+' în frigider':''}`,()=>{data.transactions=data.transactions.filter(x=>!ids.has(x.id));save()})}
 function saveInc(){const v=S.inc,n=val(v.amount);if(!(n>0))return alert('Scrie suma.');if(!v.date)return alert('Alege data.');
  const t=v.kind==='transfer'?{id:id(),created:Date.now(),date:v.date,type:'transfer',amount:n,account:'Numerar',note:(v.note||'').trim()||'Depunere numerar',category:'',debtId:'',to:'Card'}
   :{id:id(),created:Date.now(),date:v.date,type:'income',amount:n,account:v.account||'Card',note:(v.note||'').trim(),category:v.category||incCats()[0],debtId:'',to:''};

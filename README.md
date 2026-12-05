@@ -403,3 +403,30 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.31.1
 - Mâncare gătită: atingi cardul (sau ⋯) → câte porții au rămas (− / +), Am mâncat (alegi câte porții), S-a terminat, Congelez, Modifică, Am aruncat-o.
 - „Ai deja gătit” apare mereu la ziua de azi, nu doar când ceri idei.
+
+## V7.32.0
+- Cheltuială → Detalii produse: „Cumperi des de la <magazin>” (atingi și se adaugă cu ultimul preț), „🛒 Din lista de cumpărături”, „↻ Ca data trecută”.
+- Sugestii când scrii numele produsului (preț, magazin, dată, cantitate) și semnal când s-a scumpit / ieftinit.
+- Bifa „Trec în frigider / cămară” pornește singură la magazinele de mâncare și ține minte alegerea pe magazin.
+- Rezumat după salvare: câte produse intră în frigider, ce s-a scos din listă, ce s-a scumpit.
+- Bonul scanat trimite și el produsele în frigider. Cumpărăturile se adună la ce ai deja (2 ouă + 10 = 12).
+- Când apare tastatura, bara de jos și ＋ se ascund.
+
+## V7.33.0
+- Acasă: „📌 Cel mai important acum” – 6 casete alese de tine (bani/zi, următoarea pastilă, tensiune 7 zile, plată, ce expiră, lista; opțional: gătit, apă, programare, datorii). Ce cere atenție urcă primul, colorat.
+- „✎ alege”: pornești/oprești și schimbi ordinea (max. 6).
+- „📊 Săptămâna ta”: tensiune medie + grafic pe zile, pastile %, cheltuit vs plan, mese, de reținut; săptămânile trecute cu ‹; Trimite. Duminică seara butonul se aprinde.
+
+## V7.33.1
+- Ferestrele de jos („Din frigider”, Istoric, Am scăzut…) și dialogurile sunt opace în toate stilurile – nu se mai vede formularul prin ele.
+- „Din frigider” citește cantitățile corecte chiar dacă n-ai deschis Frigiderul înainte.
+- Mesajele de jos sunt mai late (nu mai sunt înghesuite pe 6 rânduri).
+
+## V7.34.0
+- Rețete → 🍲 Am gătit → 🍽 Masă: ingredientele se scad o singură dată, la gătit; la masă se scade doar din bol / porția.
+- „🍲 Am gătit” nou: recunoaște rețeta după nume și pune ingredientele (potrivite cu ce ai: ceapă albă în loc de roșie), „📦 din ce am”, „🥣 Un bol” sau porții, Pentru (azi / azi + mâine / 2–3 zile / congelez o parte), cât ține după ingrediente (salată cu ouă = 2 zile), cât a costat (din bonuri), ⭐ Salvez ca rețeta mea, 🛒 ce s-a terminat → pe listă, Anulează tot.
+- Rețetă → „👩‍🍳 Am gătit-o acum”.
+- „📦 Din ce am acasă”: tot inventarul (frigider, cămară, congelator, blat, băuturi) – Expiră curând, Folosite des, A–Z, căutare și filtre.
+- Ecranul Mâncare: inele (mese, apă, tensiune), „🍲 De mâncat” cu bara bolului și Mănânc, carduri curate, butoane Am mâncat / Am gătit / ＋250 ml.
+- Masa nouă pe pași: Când, Ce (🍲 Gătit · 📦 Din ce am · ⭐ Obișnuite), Pe farfurie, De băut, Detalii ascunse, Salvează mereu jos.
+- Fix: ferestrele de jos opace în toate stilurile; „Din ce am” citește cantitățile corecte; mesaje mai late; ＋ se ascunde cât e deschis un formular.
