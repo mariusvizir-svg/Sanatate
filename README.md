@@ -378,3 +378,11 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 ## V7.28.1
 - Buget → Cheltuială → Detalii produse: la fiecare produs câte × cât are unul (2 pachete × 375 g), unde îl pun și când expiră.
 - „🧊 Trec produsele și în frigider / cămară” (pornit singur la Mâncare / Cumpărături): produsele intră automat în stoc, cu data cheltuielii ca dată de cumpărare.
+
+## V7.29.0
+- Masa salvată scade singură din frigider („📦 Am scăzut din frigider”): potrivire după nume (și scris diferit), debifezi ce nu vrei, „Anulează tot”.
+- Produse din care mănânci (salate, smântână, unt, sosuri…): 🔓 început + cât a rămas (¾ ½ ¼ gol), cu bară în frigider.
+- „🧊 Din frigider” la Adaugă masă: alegi cantitatea, scade exact fără întrebări.
+- „Am gătit” o rețetă → scad ingredientele (scalat la persoane).
+- 🛒 Aproape terminate → ＋ în listă; 📜 Istoric stoc cu ↩︎ anulare; comutator „Scad automat din stoc”.
+- Actualizează stocul: coloana de cantitate mai lată.

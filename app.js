@@ -213,7 +213,7 @@ NAV=[['home','Acasă'],['add','Tensiune'],['meds','Pastile'],['life','Activitate
 IC=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
 ICON={menu:IC('<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'),food:IC('<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M16 3c-2 2-2 7 0 9v9"/>'),life:IC('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),dosar:IC('<path d="M4 4h10l6 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v6h6"/><path d="M9 15h6M12 12v6"/>'),home:IC('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),add:IC('<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5H17"/>'),hist:IC('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'),meds:IC('<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.2l5 7.6" transform="rotate(0)"/>'),rep:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),set:IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 let histMode='bp',histDays=30,planDate=today(),snaps=[],snapsKey='',stor=null,healthRes=null;
-const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.28.1',
+const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.29.0',
 CRISIS='Valoare foarte mare (≥ 180/120 mmHg). Stai jos, liniștit, și măsoară din nou după 5 minute. Dacă valoarea se menține sau ai dureri în piept, lipsă de aer, slăbiciune, tulburări de vorbire sau de vedere, sună la 112. Anunță medicul.';
 const onboard=()=>`<div class="card"><h2>Bun venit 👋</h2><p class="mu" style="margin-top:0">Adaugă primul pacient (tu sau o rudă). Poți avea mai mulți pacienți, fiecare cu propriile măsurători, pastile și rapoarte. Datele rămân doar pe acest telefon.</p><form id="pf" class="form"><label>Prenume<input name="first" required placeholder="ex. Maria"></label><label>Nume<input name="last" placeholder="ex. Popescu"></label><label>Sex<select name="sex"><option value="">—</option><option value="M">Masculin</option><option value="F">Feminin</option></select></label><label>Data nașterii<input name="born" type="date"></label><label>Înălțime (cm)<input name="height" type="number" inputmode="numeric"></label><label>Greutate (kg)<input name="weight" type="number" step="0.1" inputmode="decimal"></label><label>Țintă sistolică<input name="sys" type="number" value="130" min="90" max="180" inputmode="numeric"></label><label>Țintă diastolică<input name="dia" type="number" value="80" min="50" max="110" inputmode="numeric"></label><div class="w"><button class="btn">Începe</button></div></form><small class="mu" style="display:block;margin-top:10px">${DISC}</small></div>`;
 const doseRows=(sl,d)=>sl.length?sl.map(s=>{const st=state(s),[lb,cl]=ST[st],k=`${s.m.id}|${s.t}|${s.d}`,i=intakeOf(s);
@@ -1995,7 +1995,7 @@ function iBuy(I){const t=today();let el=document.getElementById('ivbym');if(el)e
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mnbuy]');if(!b||iBuyGo)return;const m=MN(),I=mnShopItems().filter(i=>m.shopDone[i.k]);if(!I.length)return;e.stopImmediatePropagation();e.preventDefault();iBuy(I)},true);
 
 /* ===== src/units.js ===== */
-/* V7.28.1: cantități unice (câte × cât are unul), desfăcut / nedesfăcut, zone strânse, căutare */
+/* V7.28.0: cantități unice (câte × cât are unul), desfăcut / nedesfăcut, zone strânse, căutare */
 const IU=[['buc','buc','buc'],['pachet','pachet','pachete'],['borcan','borcan','borcane'],['cutie','cutie','cutii'],['sticlă','sticlă','sticle'],['caserolă','caserolă','caserole'],['pungă','pungă','pungi'],['doză','doză','doze'],['plic','plic','plicuri'],['felie','felie','felii'],['căpățână','căpățână','căpățâni'],['cățel','cățel','căței'],['legătură','legătură','legături']];
 const IUR=[[/^buc/,'buc'],[/^pach/,'pachet'],[/^borc/,'borcan'],[/^cut/,'cutie'],[/^stic/,'sticlă'],[/^caser/,'caserolă'],[/^pung/,'pungă'],[/^doz/,'doză'],[/^plic/,'plic'],[/^feli/,'felie'],[/^capat/,'căpățână'],[/^cat(ei|el)/,'cățel'],[/^legat/,'legătură']];
 const iSU=w=>{w=String(w).toLowerCase();return/^kg/.test(w)?'kg':/^ml/.test(w)?'ml':/^(l|litr)/.test(w)?'l':'g'};
@@ -2060,13 +2060,111 @@ iForm=function(it,z0){const t=today(),nm=[...new Set([...PDEF,...IPH.map(x=>x[0]
 {const _v=mnPanV;mnPanV=function(){const h=_v.apply(this,arguments);if(iCk)return'<div class="ivroot">'+h+'</div>';const bs=(MN().set||{}).basic!==0;
  return'<div class="ivroot">'+h.replace('<div class="ivs">','<input class="ivsrch" data-ivq type="search" placeholder="🔍 Caut produs… (ex. roșii)" autocomplete="off"><div class="ivs">')
   .replace(/(<div class="ivh">[^<]*Din ce ai acum[\s\S]*?<\/div>)/,`$1<label class="ivbas"><input type="checkbox" data-ivbas${bs?' checked':''}> 🧂 Sare, piper, boia, ulei – le am mereu</label>`)+'</div>'}}
-/* V7.28.1: produsele trecute la cheltuieli în Buget intră și în frigider / cămară */
+/* V7.29.0: produsele trecute la cheltuieli în Buget intră și în frigider / cămară */
 function iPendInv(){let P;try{P=JSON.parse(localStorage.getItem('am-pending-inv')||'null')}catch(e){}if(!P||!P.length||typeof pid==='undefined'||!pid)return;localStorage.removeItem('am-pending-inv');let n=0;const t=today();
  P.forEach(g=>{const b=g.b&&g.b<=t?g.b:t;(g.items||[]).forEach(i=>{const p=iParse(i.n,''),nm=p.n||i.n,gg=iGuess(nm),z=i.z||gg.z,s=i.s||p.s,su=i.s?i.su:p.su;
   const o={n:nm,c:i.c||1,u:i.u==='buc'&&!s&&(i.c||1)===1?'':i.u||'',s:s||null,su:s?su:'',qn:'',z,b,x:i.x||addD(b,z==='cg'?90:gg.d),od:gg.od||0,o:'',est:i.x?0:1};o.q=iFmt(o);o._qf=o.q;
   const old=INV().find(x=>mnN(x.n)===mnN(nm));if(old){if(!i.z)o.z=old.z;if(!i.x)o.x=addD(b,o.z==='cg'?90:gg.d);Object.assign(old,o)}else iAdd({id:id(),...o});n++})});
  if(n){iSync();MN().stockAt=t;save();try{render()}catch(e){}toast('🧊 '+n+(n===1?' produs intrat':' produse intrate')+' în frigider / cămară')}}
 window.addEventListener('storage',e=>{if(e.key==='am-pending-inv')setTimeout(iPendInv,100)});setInterval(iPendInv,3000);setTimeout(iPendInv,1500);
+
+/* ===== src/consume.js ===== */
+/* V7.29.0: stocul scade singur când mănânci / gătești · „început” cu nivel · masă din frigider · istoric stoc */
+const ICONT=/salat|icre|zacusc|sm[aâ]nt[aâ]n|\bunt\b|br[aâ]nz|telemea|ca[sș]caval|gem|dulcea|miere|\bsos|pesto|mu[sș]tar|ketchup|maionez|humus|hummus|pate|pat[eé]u|delma|untur|iaurt grec|kefir|lapte|smant|cremă|crema|ulei|o[tț]et|zah[aă]r|f[aă]in[aă]|orez|m[aă]lai|ov[aă]z|paste|spaghet|cafea|ceai|condiment|boia|piper|sare/i;
+const iLvS=l=>l>=.875?'':l>=.625?'¾':l>=.375?'½':l>.05?'¼':'gol';
+const iIsCnt=it=>!ICONT.test(mnN(it.n))&&(!it.s||!/^(ml|l)$/.test(it.su))&&['','buc','felie','cățel','căpățână','legătură','doză','plic'].includes(it.u||'');
+const iSnapI=it=>JSON.parse(JSON.stringify(it));
+const iRem=it=>it.s&&(it.lv??1)<.99?'rămas '+iSz(+(((it.c??1)-1+(it.lv??1))*it.s).toFixed(2),it.su):'';
+const iQd=it=>iRem(it)||(iFmt(it)||'1 buc')+(it.o&&it.lv!=null&&it.lv<.99&&iLvS(it.lv)?' (~'+iLvS(it.lv)+')':'');
+/* potrivire „Cremvurști” ↔ „Crenvurști mici”, „Pâine” ↔ „Pâine feliată Vel Pitar” */
+const iLev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const iTok=s=>mnN(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>=3&&!['din','cu','de','la','si','pe','fara','pentru'].includes(w));
+function iMatch(n){const A=iTok(n);if(!A.length)return null;let best=null,bs=0;INV().forEach(it=>{const B=iTok(it.n);let k=0;A.forEach(a=>{if(B.some(b=>b===a||(a.length>=4&&b.length>=4&&(b.startsWith(a.slice(0,5))||a.startsWith(b.slice(0,5))))||iLev(a,b)<=(a.length>5?2:1)))k++});
+ if(k===A.length){const sc=k*10-B.length+(it.o?3:0)-((iDays(it)??99)/100)+(it.z==='cg'?-5:0);if(sc>bs){bs=sc;best=it}}});return best}
+/* ce înseamnă cantitatea scrisă la masă */
+function iUseOf(q,it){q=String(q||'').trim().toLowerCase();let r;
+ if(/^pu[tț]in/.test(q))return{t:'lv',v:.25};if(/^jum/.test(q))return{t:'lv',v:.5};if(/^tot/.test(q))return{t:'lv',v:1};
+ if(r=q.match(/^([\d.,]+|½|¼)\s*(kg|gr|g|grame|ml|l|litri|litru)\b/))return{t:'amt',v:iNum(r[1])*(/^kg$/.test(r[2])||/^(l|litr)/.test(r[2])?1000:1),u:/^(ml|l|litr)/.test(r[2])?'ml':'g'};
+ if(r=q.match(/^([\d.,]+|½|¼)/)){const n=iNum(r[1]);return iIsCnt(it)?{t:'cnt',v:n}:{t:'lv',v:.25}}
+ return iIsCnt(it)?{t:'cnt',v:1}:{t:'lv',v:.25}}
+/* aplică: întoarce false dacă produsul s-a terminat (se scoate) */
+function iApply(it,u){const c=it.c??1;if(!it.od)it.od=iGuess(it.n).od||3;
+ if(u.t==='cnt'&&iIsCnt(it)){it.c=Math.max(0,+(c-u.v).toFixed(2));if(it.c<=0)return false}
+ else if(u.t==='amt'&&it.s){const base=(it.su==='kg'||it.su==='l')?it.s*1000:it.s,lv=it.lv??1;let rem=(c-1)*base+lv*base-u.v;if(rem<=base*.02)return false;const nc=Math.ceil(rem/base-1e-9);it.c=nc;it.lv=+((rem-(nc-1)*base)/base).toFixed(3);if(it.lv<.99){it.o=it.o||today()}else{it.lv=1;it.o=''}}
+ else{const f=u.t==='lv'?u.v:u.t==='amt'?.25:Math.min(1,.25*(u.v||1));if(!it.o){it.o=today();it.lv=1}let lv=(it.lv??1)-f;if(lv<=.05){it.c=c-1;if(it.c<=0)return false;it.o='';it.lv=1}else it.lv=+lv.toFixed(3)}
+ it.q=iFmt(it);it._qf=it.q;return true}
+function iRestore(sn,idv){const L=INV(),k=L.findIndex(x=>x.id===idv);if(!sn){if(k>=0)L.splice(k,1);return}if(k>=0){Object.keys(L[k]).forEach(x=>delete L[k][x]);Object.assign(L[k],iSnapI(sn))}else L.push(iSnapI(sn));const m=MN();if(!m.pantry.some(p=>mnN(p)===mnN(sn.n)))m.pantry.push(sn.n)}
+function iPost(idv){const it=INV().find(x=>x.id===idv);return it?iSnapI(it):null}
+/* istoric */
+const iLog=()=>{const m=MN();return m.stLog||(m.stLog=[])};
+function iLogAdd(k,title,rows){rows=rows.filter(r=>r.txt);if(!rows.length)return null;const e={id:id(),d:today(),t:nowT(),k,title,rows};iLog().unshift(e);if(iLog().length>150)iLog().length=150;return e}
+function iDiffTxt(a,b){if(!a&&b)return'+ '+(iFmt(b)||'1 buc');if(a&&!b)return'scos';if(!a||!b)return'';const p=[];const qa=iRem(a)?iRem(a).replace('rămas ',''):iFmt(a),qb=iRem(b)?iRem(b).replace('rămas ',''):iFmt(b);if(qa!==qb)p.push((qa||'1 buc')+' → '+(qb||'1 buc'));if(!a.o&&b.o)p.push('🔓 început'+(!b.s&&iLvS(b.lv??1)?' · ~'+iLvS(b.lv??1):''));if(a.o&&!b.o&&qa===qb)p.push('🔒 sigilat');if(a.o&&b.o&&(a.lv??1)!==(b.lv??1)&&!b.s)p.push('~'+(iLvS(a.lv??1)||'plin')+' → ~'+iLvS(b.lv??1));if(a.x!==b.x&&!p.length)p.push('expiră '+iDD(b.x));if(a.z!==b.z&&!p.length)p.push('mutat');if(a.n!==b.n&&!p.length)p.push('redenumit');return p.join(' · ')}
+function iDiff(S0){const A=new Map(S0.map(x=>[x.id,x])),B=new Map(INV().map(x=>[x.id,iSnapI(x)])),rows=[];new Set([...A.keys(),...B.keys()]).forEach(k=>{const a=A.get(k)||null,b=B.get(k)||null;if(JSON.stringify(a)===JSON.stringify(b))return;const txt=iDiffTxt(a,b);if(txt)rows.push({id:k,n:(b||a).n,txt,snap:a,post:b})});return rows}
+/* foaia „Am scăzut din frigider” */
+let iEP=null;
+function iEatSheet(title,R,kind){if(!R.length)return;const auto=R.filter(r=>r.it);R.forEach(r=>{if(r.it){r.snap=iSnapI(r.it);r.on=1;r.alive=iApply(r.it,r.u);if(!r.alive)iDel(r.it.id);r.post=r.alive?iPost(r.it.id):null}});iSync();save();
+ const lg=iLogAdd(kind,title,auto.map(r=>({id:r.it.id,n:r.it.n,txt:iDiffTxt(r.snap,r.post),snap:r.snap,post:r.post})));
+ if(R.every(r=>r.pick)&&auto.length===R.length){toast('📦 Scăzut din stoc: '+auto.map(r=>r.it.n.split(' ')[0]).join(', '),()=>{auto.forEach(r=>iRestore(r.snap,r.it.id));if(lg)lg.undone=1;iSync();save();render()});return}
+ iEP={R,lg};let el=document.getElementById('iesm');if(el)el.remove();el=document.createElement('div');el.id='iesm';el.className='ivpm';const lvs=[['¾',.75],['½',.5],['¼',.25],['gol',0]];
+ const row=(r,k)=>r.it?`<label class="iesr"><input type="checkbox" data-iek="${k}" ${r.on?'checked':''}><span><b>${esc(r.it.n)}</b><small class="iea" data-iea="${k}">${esc(iDiffTxt(r.snap,r.post)||'—')}</small>${!r.alive||iIsCnt(r.it)||r.u.t==='amt'?'':`<span class="ielv">${lvs.map(([l,v])=>`<button type="button" data-iel="${k}|${v}" class="${r.post&&Math.abs((r.post.lv??1)-v)<.13&&v?'on':''}">${l}</button>`).join('')}</span>`}</span></label>`:`<div class="iesr off"><input type="checkbox" disabled><span><b>${esc(r.n)}</b><small>nu e în stoc</small></span></div>`;
+ el.innerHTML=`<div class="ivpb"><h2>📦 ${kind==='cook'?'Am scăzut ingredientele':'Am scăzut din frigider'}</h2><small class="mu">${esc(title)} · debifează ce nu vrei scăzut.</small><div class="ivpl">${R.map(row).join('')}</div>
+ <div class="sba"><button type="button" data-ieu>Anulează tot</button><button type="button" class="p" data-ieok>Gata</button></div></div>`;document.body.appendChild(el)}
+function iEpUpd(k){const r=iEP.R[k],a=document.querySelector(`[data-iea="${k}"]`);if(a)a.textContent=r.on?iDiffTxt(r.snap,r.post)||'—':'nu se scade';if(iEP.lg){iEP.lg.rows=iEP.R.filter(x=>x.it&&x.on).map(x=>({id:x.it.id,n:x.it.n,txt:iDiffTxt(x.snap,x.post),snap:x.snap,post:x.post})).filter(x=>x.txt);if(!iEP.lg.rows.length)iLog().splice(iLog().indexOf(iEP.lg),1)}iSync();save()}
+document.addEventListener('click',e=>{const el=document.getElementById('iesm');if(!el||!el.contains(e.target)||!iEP)return;const b=e.target.closest('button,input');if(e.target===el){el.remove();iEP=null;render();return}if(!b)return;
+ if(b.dataset.iek!=null){const k=+b.dataset.iek,r=iEP.R[k];r.on=b.checked?1:0;if(r.on){const it=INV().find(x=>x.id===r.it.id)||(iRestore(r.snap,r.it.id),INV().find(x=>x.id===r.it.id));Object.assign(it,iSnapI(r.post||r.snap));if(!r.post)iDel(r.it.id)}else iRestore(r.snap,r.it.id);iEpUpd(k);return}
+ if(b.dataset.iel){const[k,v]=b.dataset.iel.split('|'),r=iEP.R[+k];iRestore(r.snap,r.it.id);const it=INV().find(x=>x.id===r.it.id);const lv=+v;if(lv>0){it.o=it.o||today();if(!it.od)it.od=iGuess(it.n).od||3;it.lv=lv;it.q=iFmt(it);it._qf=it.q;r.post=iSnapI(it);r.alive=true}else{it.c=(it.c??1)-1;if(it.c<=0){iDel(it.id);r.post=null;r.alive=false}else{it.o='';it.lv=1;it.q=iFmt(it);it._qf=it.q;r.post=iSnapI(it)}}r.on=1;const cb=el.querySelector(`[data-iek="${k}"]`);if(cb)cb.checked=true;el.querySelectorAll(`[data-iel^="${k}|"]`).forEach(x=>x.classList.toggle('on',x===b&&lv>0));iEpUpd(+k);return}
+ if(b.hasAttribute('data-ieu')){iEP.R.forEach(r=>{if(r.it&&r.on)iRestore(r.snap,r.it.id)});if(iEP.lg){const i=iLog().indexOf(iEP.lg);if(i>=0)iLog().splice(i,1)}iSync();save();el.remove();iEP=null;toast('Nu s-a scăzut nimic');render();return}
+ if(b.hasAttribute('data-ieok')){el.remove();iEP=null;render()}});
+/* scanare: mese și mâncare gătită noi → scad din stoc */
+window.iPick={};let iScT=0,iScOn=0;
+function iScan(){if(iScOn||typeof pid==='undefined'||!pid||!data||!data.life)return;iScOn=1;try{const m=MN();const F=data.life.filter(x=>x.pid===pid&&x.k==='food'&&!x.stk),C=ckList().filter(c=>!c.stk);
+ if(!m.stkV){m.stkV=1;F.forEach(x=>x.stk=1);C.forEach(c=>c.stk=1);if(F.length||C.length)save();return}
+ if(!F.length&&!C.length)return;iSync();F.forEach(x=>x.stk=1);C.forEach(c=>c.stk=1);if((m.set||{}).autoStk===0){save();return}
+ F.filter(x=>x.mt!=='bau'&&((x.items||[]).length||(x.drinks||[]).length)).forEach(x=>{const R=[];[...(x.items||[]),...(x.drinks||[]).filter(d=>iMatch(d.n))].forEach(i=>{const pk=window.iPick[mnN(i.n)+'|'+i.q];let it=pk?INV().find(z=>z.id===pk.sid):null;if(!it)it=iMatch(i.n);if(it&&R.some(r=>r.it===it))return;R.push(it?{it,u:pk?pk.u:iUseOf(i.q,it),pick:!!pk}:{n:i.n})});window.iPick={};if(R.some(r=>r.it))iEatSheet('🍽 '+(FT.find(t=>t[0]===x.mt)||['','Masă'])[1]+' · '+(x.time||''),R,'meal');else save()});
+ C.forEach(c=>{const r=mnAll().find(r=>mnN(r.n)===mnN(c.n));if(!r){save();return}const f=czF(r),R=[];r.ing.forEach(i=>{if((m.set||{}).basic!==0&&mnHas(i.n)&&!iMatch(i.n))return;const it=iMatch(i.n);if(it&&R.some(x=>x.it===it))return;R.push(it?{it,u:iUseOf(scQ(i.q,f),it)}:{n:i.n})});if(R.some(x=>x.it))iEatSheet('👩‍🍳 '+c.n+' · '+czPers()+' pers.',R,'cook');else save()})
+ }finally{iScOn=0}}
+setTimeout(iScan,700);{const _sv=Store.save;Store.save=function(){const r=_sv.apply(this,arguments);clearTimeout(iScT);iScT=setTimeout(iScan,200);return r}}
+/* D · masa direct din frigider */
+let iPkSel={};
+function iPicker(){if(typeof fRead==='function')fRead();iPkSel={};let el=document.getElementById('ipkm');if(el)el.remove();el=document.createElement('div');el.id='ipkm';el.className='ivpm';
+ const L=INV().filter(i=>i.z!=='cg').sort((a,b)=>(iDays(a)??999)-(iDays(b)??999));
+ const ctl=it=>iIsCnt(it)?`<span class="ipst"><button type="button" data-ipm="${it.id}|-1">−</button><b data-ipv="${it.id}">0</b><button type="button" data-ipm="${it.id}|1">+</button></span>`:it.s&&/^(ml|l)$/.test(it.su)?`<span class="ielv">${[[250,'250 ml'],[500,'500 ml'],[1000,'1 l']].map(([v,l])=>`<button type="button" data-ipa="${it.id}|${v}|ml|${l}">${l}</button>`).join('')}</span>`:`<span class="ielv">${[['.25','puțin'],['.5','jumătate'],['1','tot']].map(([v,l])=>`<button type="button" data-ipl="${it.id}|${v}|${l}">${l}</button>`).join('')}</span>`;
+ el.innerHTML=`<div class="ivpb"><h2>🧊 Din frigider</h2><small class="mu">Alege ce iei la masă. La salvare scade exact.</small><input class="ivsrch" data-ipq type="search" placeholder="🔍 Caut…"><div class="ippk" data-ipsum></div><div class="ivpl">${L.map(it=>`<div class="iprr" data-ipn="${esc(mnN(it.n))}"><span class="ive">${iGuess(it.n).e}</span><span class="ivn">${esc(it.n)}<small>ai ${esc(iQd(it))}</small></span>${ctl(it)}</div>`).join('')}</div>
+ <div class="sba"><button type="button" data-ipx>Renunț</button><button type="button" class="p" data-ipok>Pun la masă</button></div></div>`;document.body.appendChild(el)}
+function iPkSum(){const el=document.getElementById('ipkm');if(!el)return;const S=Object.entries(iPkSel).filter(([,v])=>v);el.querySelector('[data-ipsum]').innerHTML=S.map(([k,v])=>{const it=INV().find(x=>x.id===k);return`<i>${esc(it.n.split(' ').slice(0,2).join(' '))} ${esc(v.q)}</i>`}).join('');el.querySelector('[data-ipok]').textContent=S.length?'Pun la masă ('+S.length+')':'Pun la masă'}
+document.addEventListener('click',e=>{const el=document.getElementById('ipkm');if(!el||!el.contains(e.target))return;if(e.target===el){el.remove();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ipm){const[k,s]=d.ipm.split('|'),it=INV().find(x=>x.id===k),cur=iPkSel[k]?iPkSel[k].u.v:0,n=Math.max(0,Math.min(it.c??1,cur+ +s));const g=iGuess(it.n);iPkSel[k]=n?{q:n+' '+(it.u==='felie'?(n>1?'felii':'felie'):it.u&&it.u!=='buc'?iPl(n,it.u):'buc'),u:{t:'cnt',v:n}}:null;el.querySelector(`[data-ipv="${k}"]`).textContent=n;iPkSum();return}
+ if(d.ipl||d.ipa){const p=(d.ipl||d.ipa).split('|'),k=p[0],on=b.classList.contains('on');b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(on){iPkSel[k]=null}else{b.classList.add('on');iPkSel[k]=d.ipl?{q:p[2],u:{t:'lv',v:+p[1]}}:{q:p[3],u:{t:'amt',v:+p[1],u:p[2]}}}iPkSum();return}
+ if('ipx'in d){el.remove();return}
+ if('ipok'in d){const S=Object.entries(iPkSel).filter(([,v])=>v);S.forEach(([k,v])=>{const it=INV().find(x=>x.id===k);const isDr=/^(ml)$/.test(v.u.u||'')&&/ap[aă]|suc|lapte|kefir|bere|vin/i.test(it.n);(isDr?(fF.drinks=fF.drinks||[]):fF.items).push({n:it.n,q:v.q});window.iPick[mnN(it.n)+'|'+v.q]={sid:k,u:v.u}});el.remove();render();if(S.length)toast('🧊 '+S.length+' din frigider')}},true);
+document.addEventListener('input',e=>{if(!e.target.matches||!e.target.matches('[data-ipq]'))return;const q=mnN(e.target.value);document.querySelectorAll('#ipkm .iprr').forEach(r=>r.hidden=!!q&&!r.dataset.ipn.includes(q))});
+/* butonul „🧊 Din frigider” în formularul de masă */
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const b=document.querySelector('#ffm [data-fpa]');if(b&&!document.querySelector('#ffm [data-ipk]')&&INV().length)b.insertAdjacentHTML('afterend','<button type="button" class="btn m" data-ipk>🧊 Din frigider</button>')}catch(e){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ipk]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();iPicker()},true);
+/* E · nivelul „început” pe bară + aproape terminate */
+{const _row=iRow;iRow=i=>{let h=_row(i);const rm=iRem(i);if(rm)h=h.replace(/(<b class="ivq">[^<]*<\/b>)/,'$1<b class="ivq">'+esc(rm)+'</b>');if(i.o&&!iIsCnt(i)&&!i.s){const lv=i.lv??1,k=Math.max(0,Math.round(lv*4));h=h.replace('</small></span>',`</small><span class="ivlvb" aria-label="cât a rămas">${[1,2,3,4].map(j=>`<button type="button" class="${j<=k?'f':''}" data-ivlv="${i.id}|${j/4}" aria-label="${j}/4"></button>`).join('')}<em>${lv>=.99?'plin':'~'+iLvS(lv)}</em></span></span>`)}return h}}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ivlv],[data-ivlst],[data-ivhis],[data-ihu],[data-ihx],[data-ihauto]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const d=b.dataset;
+ if(d.ivlv){const[k,v]=d.ivlv.split('|'),it=INV().find(x=>x.id===k);if(!it)return;const s0=iSnapI(it);it.lv=+v;it.q=iFmt(it);it._qf=it.q;iLogAdd('lvl','🔓 Cât a rămas',[{id:k,n:it.n,txt:iDiffTxt(s0,it),snap:s0,post:iSnapI(it)}]);save();render();return}
+ if(d.ivlst){const it=INV().find(x=>x.id===d.ivlst),m=MN();if(!it)return;if(!m.shopX.some(x=>mnN(x.n)===mnN(it.n))){m.shopX.push({id:id(),n:it.n,q:'',src:'stoc'});delete m.shopHide[mnN(it.n)]}save();toast('🛒 '+it.n+' pe listă');render();return}
+ if('ivhis'in d){iHist();return}
+ if(d.ihu){const g=iLog().find(x=>x.id===d.ihu);if(!g||g.undone)return;g.rows.forEach(r=>iRestore(r.snap,r.id));g.undone=1;iSync();save();toast('↩︎ Anulat: '+g.title);iHist();return}
+ if('ihx'in d){const el=document.getElementById('ihsm');if(el)el.remove();render();return}
+ if('ihauto'in d){const m=MN();m.set=m.set||{};m.set.autoStk=m.set.autoStk===0?1:0;save();iHist();return}},true);
+const iLow=()=>INV().filter(i=>i.z!=='cg'&&((i.o&&!iIsCnt(i)&&(i.lv??1)<=.3&&(i.c??1)<=1)||(iIsCnt(i)&&i.c0&&(i.c??1)<=Math.max(1,Math.floor(i.c0/4)))));
+{const _s=iSync;iSync=function(){INV().forEach(i=>{if(i.c0==null||(i.c??1)>i.c0)i.c0=i.c??1});return _s.apply(this,arguments)}}
+/* F · istoric stoc */
+function iHist(){let el=document.getElementById('ihsm');if(el)el.remove();el=document.createElement('div');el.id='ihsm';el.className='ivpm';const G={},t=today(),au=(MN().set||{}).autoStk!==0;iLog().forEach(g=>{(G[g.d]=G[g.d]||[]).push(g)});
+ const dl=d=>d===t?'Azi':d===addD(t,-1)?'Ieri':iDD(d);
+ el.innerHTML=`<div class="ivpb"><h2>📜 Istoric stoc</h2><label class="ivbas"><input type="checkbox" data-ihauto${au?' checked':''}> 📦 Scad automat din stoc când mănânc / gătesc</label><div class="ivpl">${Object.keys(G).length?Object.entries(G).map(([d,L])=>`<div class="ihd">${dl(d)}</div>${L.map(g=>`<div class="ihr${g.undone?' un':''}"><span class="iht">${esc(g.t)}</span><span class="ivn">${esc(g.title)}<small>${g.rows.map(r=>esc(r.n.split(' ').slice(0,3).join(' '))+' '+esc(r.txt)).join(' · ')}</small></span>${g.undone?'<em>anulat</em>':`<button type="button" class="ihu" data-ihu="${g.id}" aria-label="Anulează">↩︎</button>`}</div>`).join('')}`).join(''):'<p class="mu">Nimic încă. Aici apar mesele, gătitul, cumpărăturile și actualizările de stoc.</p>'}</div>
+ <div class="sba"><button type="button" class="p" data-ihx>Închide</button></div></div>`;document.body.appendChild(el)}
+/* jurnal automat pentru: actualizare stoc, cumpărături, „−”, meniul produsului, golește, din Buget */
+let iS0=null;
+window.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest||document.getElementById('iesm'))return;const ctx=t.closest('#ivsm')?['stock','🔄 Actualizare stoc']:t.closest('#ivbym')?['buy','🛒 Cumpărături']:t.closest('[data-ivm]')?['use','− Folosit']:t.closest('[data-ivop]')?['open','🔓 Desfăcut / sigilat']:t.closest('dialog,.ask,#askm')?['edit','✎ Modificare în frigider']:null;if(!ctx||typeof pid==='undefined'||!pid)return;
+ const S0=INV().map(iSnapI),L0=iLog()[0];setTimeout(()=>{if(iLog()[0]!==L0||document.getElementById('iesm'))return;const rows=iDiff(S0);if(rows.length){iLogAdd(ctx[0],ctx[1],rows);save()}},700)},true);
+{const _p=iPendInv;iPendInv=function(){const S0=typeof pid!=='undefined'&&pid?INV().map(iSnapI):null;const r=_p.apply(this,arguments);if(S0){const rows=iDiff(S0);if(rows.length){iLogAdd('buy','🛒 Din Buget',rows);save()}}return r}}
+/* ecran frigider: buton istoric + aproape terminate */
+{const _v=mnPanV;mnPanV=function(){let h=_v.apply(this,arguments);if(iCk)return h;h=h.replace('<input class="ivsrch" data-ivq','<div class="ivsrw"><input class="ivsrch" data-ivq').replace(/(data-ivq type="search"[^>]*>)/,'$1<button type="button" class="btn s m" data-ivhis>📜 Istoric</button></div>');
+ const L=iLow();if(L.length)h=h.replace('<div class="ivs">',`<div class="ivh">🛒 Aproape terminate</div><div class="ivl">${L.map(i=>{const inL=MN().shopX.some(x=>mnN(x.n)===mnN(i.n));return`<div class="ivr"><span class="ive">${iGuess(i.n).e}</span><span class="ivn">${esc(i.n)}<small>${esc(iQd(i))}</small></span>${inL?'<span class="ivb g">✓ în listă</span>':`<button type="button" class="ivop" data-ivlst="${i.id}">＋ în listă</button>`}</div>`}).join('')}</div><div class="ivs">`);return h}}
 
 /* ===== src/main.js ===== */
 /* Tensiunea Mea · evenimente, formulare, export, pornire */
