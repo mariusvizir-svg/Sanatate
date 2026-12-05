@@ -386,3 +386,8 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - „Am gătit” o rețetă → scad ingredientele (scalat la persoane).
 - 🛒 Aproape terminate → ＋ în listă; 📜 Istoric stoc cu ↩︎ anulare; comutator „Scad automat din stoc”.
 - Actualizează stocul: coloana de cantitate mai lată.
+
+## V7.30.0
+- 10 stiluri noi (în loc de 24): Sticlă iOS 26, Material 3 Expressive, Curat, Card întunecat, Sănătate, Minimal, Hârtie, Jucăuș, Neo-brutal, Compact. Stilurile vechi trec automat la cel mai apropiat.
+- Culoarea se alege separat (12 + orice culoare), mod Luminos / Întunecat / Automat.
+- Butonul ＋ fără „cutie”, diferit pe fiecare stil; nu mai sare la derulare; pagina nu mai „arcuiește” sus-jos.
