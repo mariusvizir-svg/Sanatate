@@ -453,3 +453,13 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Mâncare: la masă rămân Modifică / Din nou / ⋯ (⭐ și 🗑 sub ⋯). Mâncarea gătită pusă în plan apare o singură dată, la „De mâncat”, cu „📅 la cină”.
 - Setări → Aspect: „🔠 Mărime text și butoane” (Normal / Mare / Foarte mare) pentru toată aplicația și „✋ Fără Copiați / Traducere la apăsare lungă” (pornit).
 - Meniul nou nu mai pune mâncarea gătită la o masă pentru care nu ajung porțiile.
+
+## V7.37.0
+- Rețeta are două file: 🥕 Ingrediente și 👩‍🍳 Preparare. Sus: timp, pregătire, metodă (🍲 Fiert, 🍳 Tigaie, 🔥 Cuptor…), dificultate, cât ține. „Pentru câți?” cu − / ＋ (1–8 persoane).
+- La ingrediente se vede singur din stoc: „✓ ai 3 kg” sau „lipsește · 🛒”.
+- Toate cele 115 rețete au pași detaliați: metodă, foc sau temperatură, minute, „gata când…”, sfat și ustensile.
+- 16 rețete au variante: aceeași rețetă la cuptor, la tigaie, în air fryer, la grătar sau fiartă — se schimbă pașii, timpul și temperatura.
+- Un singur buton mare „👩‍🍳 Începe să gătești”, plus 📅 Pune în plan (zi, masă) și ⋯ (am gătit-o deja, am mâncat-o, listă, preferate, copiază / modifică).
+- Mod gătit: un pas pe ecran, scris mare, ingredientele pasului, minutar la fiecare pas (mai multe deodată, pauză, ＋1 min), sunet și vibrație, ecranul rămâne aprins. La final: „Am gătit-o · scad din stoc”, stele și notiță care apare data viitoare.
+- Rețete după cum gătești: Tigaie, Cuptor, Fiert, Înăbușit, Grătar, Air fryer, Abur, Fără gătit — și în fiecare bucătărie.
+- Rețetele tale: fiecare pas cu metodă, foc / temperatură, minute, „gata când” și sfat; „Copiază și modifică” păstrează pașii detaliați.

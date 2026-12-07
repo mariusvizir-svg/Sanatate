@@ -213,7 +213,7 @@ NAV=[['home','Acasă'],['add','Tensiune'],['meds','Pastile'],['life','Activitate
 IC=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
 ICON={menu:IC('<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'),food:IC('<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M16 3c-2 2-2 7 0 9v9"/>'),life:IC('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),dosar:IC('<path d="M4 4h10l6 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v6h6"/><path d="M9 15h6M12 12v6"/>'),home:IC('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),add:IC('<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5H17"/>'),hist:IC('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'),meds:IC('<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.2l5 7.6" transform="rotate(0)"/>'),rep:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),set:IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 let histMode='bp',histDays=30,planDate=today(),snaps=[],snapsKey='',stor=null,healthRes=null;
-const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.36.0',
+const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.37.0',
 CRISIS='Valoare foarte mare (≥ 180/120 mmHg). Stai jos, liniștit, și măsoară din nou după 5 minute. Dacă valoarea se menține sau ai dureri în piept, lipsă de aer, slăbiciune, tulburări de vorbire sau de vedere, sună la 112. Anunță medicul.';
 const onboard=()=>`<div class="card"><h2>Bun venit 👋</h2><p class="mu" style="margin-top:0">Adaugă primul pacient (tu sau o rudă). Poți avea mai mulți pacienți, fiecare cu propriile măsurători, pastile și rapoarte. Datele rămân doar pe acest telefon.</p><form id="pf" class="form"><label>Prenume<input name="first" required placeholder="ex. Maria"></label><label>Nume<input name="last" placeholder="ex. Popescu"></label><label>Sex<select name="sex"><option value="">—</option><option value="M">Masculin</option><option value="F">Feminin</option></select></label><label>Data nașterii<input name="born" type="date"></label><label>Înălțime (cm)<input name="height" type="number" inputmode="numeric"></label><label>Greutate (kg)<input name="weight" type="number" step="0.1" inputmode="decimal"></label><label>Țintă sistolică<input name="sys" type="number" value="130" min="90" max="180" inputmode="numeric"></label><label>Țintă diastolică<input name="dia" type="number" value="80" min="50" max="110" inputmode="numeric"></label><div class="w"><button class="btn">Începe</button></div></form><small class="mu" style="display:block;margin-top:10px">${DISC}</small></div>`;
 const doseRows=(sl,d)=>sl.length?sl.map(s=>{const st=state(s),[lb,cl]=ST[st],k=`${s.m.id}|${s.t}|${s.d}`,i=intakeOf(s);
@@ -1819,7 +1819,7 @@ const CTY=[['','Toate'],['acum','👩‍🍳 Poți face acum'],['paste','🍝 Pa
 let mnCz='',mnTy='';
 function czIn(r,c){return c==='rapid'?r.t<=20:c==='fav'?(MN().fav||[]).includes(r.id):c==='mine'?!r.lib:r.tg.includes(c)}
 function czFav(){const m=MN();if(!m.fav){m.fav=['t1','t3','t18','i1','i2','i5','i9','i10','i11'];m.favSeed=1}return m.fav}
-const czPers=()=>Math.max(1,Math.min(2,MN().set.pers||1));
+const czPers=()=>Math.max(1,Math.min(8,MN().set.pers||1));
 function scQ(q,f){if(f===1)return q;const fr={'½':.5,'¼':.25,'¾':.75},m=String(q).trim().match(/^([\d.,]+|½|¼|¾)\s*(.*)$/);if(!m)return q;const n=(fr[m[1]]!=null?fr[m[1]]:parseFloat(m[1].replace(',','.')))*f,u=m[2];
  const v=/buc|cutii|cutie|felii|felie|căței|cățel|fire|file|foaie|ouă|căpățână|tulpină|bucată/.test(u)?Math.max(1,Math.round(n*2)/2):(/g$|ml$/.test(u)&&n>=20?Math.round(n/10)*10:Math.round(n*100)/100);return(v===.5?'½':String(v).replace('.',','))+(u?' '+u:'')}
 const czF=r=>czPers()/(r.p||1);
@@ -1853,7 +1853,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const r=mnGet(d.czgo||d.czls);if(!r)return;
  if(d.czls){let k=0;const f=czF(r);r.ing.filter(i=>!mnHas(i.n)).forEach(i=>{const kk=mnN(i.n);delete m.shopHide[kk];if(!m.shopX.some(x=>mnN(x.n)===kk)){m.shopX.push({id:id(),n:i.n,q:scQ(i.q,f),r:i.r,src:r.n});k++}});save();toast('🛒 '+k+' produse pe listă');render();return}
  const t=today(),DN=['dum.','lun.','mar.','mie.','joi','vin.','sâm.'],days=[0,1,2,3,4,5,6].map(i=>{const x=addD(t,i);return[x,i===0?'Azi':i===1?'Mâine':DN[new Date(x+'T12:00').getDay()]+' '+x.slice(8)]}),hr=+nowT().slice(0,2),s0=r.sl.includes('cina')&&hr>=15?'cina':r.sl.includes('pranz')?'pranz':r.sl[0];
- ask('🛒 Gătesc: '+r.n,[{n:'d',l:'Când',t:'select',w:1,o:days,v:t},{n:'s',l:'La ce masă',t:'select',w:1,o:MSL.map(([k,n])=>[k,n]),v:s0},{n:'p',l:'Pentru',t:'select',w:1,o:[['1','1 persoană'],['2','2 persoane']],v:String(czPers())}],v=>{m.set.pers=+v.p||1;const P=m.plan[v.d]=m.plan[v.d]||{};P[v.s]={rid:r.id,fixed:1};save();
+ ask('🛒 Gătesc: '+r.n,[{n:'d',l:'Când',t:'select',w:1,o:days,v:t},{n:'s',l:'La ce masă',t:'select',w:1,o:MSL.map(([k,n])=>[k,n]),v:s0},{n:'p',l:'Pentru',t:'select',w:1,o:[1,2,3,4,5,6].map(k=>[String(k),k+(k===1?' persoană':' persoane')]),v:String(czPers())}],v=>{m.set.pers=+v.p||1;const P=m.plan[v.d]=m.plan[v.d]||{};P[v.s]={rid:r.id,fixed:1};save();
   const[h2,n2]=mnCov(r);toast(n2-h2?'📅 În plan · '+(n2-h2)+' produse pe listă':'📅 În plan · ai tot ce-ți trebuie');render()},'Salvează')},true);
 /* pentru Acasă */
 {const _a=window.AGENDA_API;window.AGENDA_API=()=>{const r=_a();if(r&&r.ready)try{const m=MN(),I=mnShopItems().filter(i=>!m.shopDone[i.k]),src=new Set();I.forEach(i=>i.src.forEach(x=>src.add(x)));r.shop={n:I.length,items:I.slice(0,6).map(i=>i.n+(i.qs?' '+i.qs:'')),src:[...src].slice(0,3)}}catch(e){}return r}}
@@ -2555,6 +2555,814 @@ function fzMore(mid){const m=data.life.find(x=>x.id===mid);if(!m)return;const r=
  <div class="ias-g"><button type="button" data-fzmg="fstar"><b>⭐</b>La mese preferate</button>${r?`<button type="button" data-fzmg="fzrec|${r.id}"><b>📖</b>Vezi rețeta</button>`:''}<button type="button" class="red" data-fzmg="fdx"><b>🗑</b>Șterge masa</button></div></div>`;document.body.appendChild(el);
  el.addEventListener('click',e=>{if(e.target===el){el.remove();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;el.remove();if('fzmx'in d||!d.fzmg)return;const[k,v]=d.fzmg.split('|'),a=document.createElement('button');a.dataset[k]=v||mid;a.hidden=true;document.body.appendChild(a);a.click();a.remove()})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fzmore]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();fzMore(b.dataset.fzmore)},true);
+
+/* ===== src/rdet.js ===== */
+/* V7.37.0: pași detaliați pentru rețetele incluse.
+   id:[minute pregătire,'ustensile',[[text, metodă, foc/°C, minute, 'gata când', 'sfat'], …]]
+   metode: pr pregătire · fi fiert · ti tigaie · cu cuptor · in înăbușit · ab abur · gr grătar · af air fryer · cr fără gătit · re la rece · mx blender */
+const RDET={
+r1:[2,'oală mică, lingură de lemn',[
+ ['Pune laptele într-o oală mică, pe foc.','fi','mediu',3,'apar bule mici pe margini'],
+ ['Adaugă fulgii de ovăz și fierbe, amestecând des.','fi','mic',4,'se îngroașă ca un terci moale','Dacă se îngroașă prea tare, mai pune o lingură de lapte.'],
+ ['Pune în bol, apoi fructele și nucile deasupra.','cr','',0,'','Fructele congelate se pot pune direct, răcesc ușor terciul.']]],
+r2:[5,'cuțit, bol',[
+ ['Spală mărul și taie-l cubulețe (cu coajă, are mai multe fibre).','pr'],
+ ['Pune iaurtul în bol și amestecă mărul în el.','cr'],
+ ['Presară nucile rupte și un vârf de scorțișoară.','cr','',0,'','Nucile prăjite 2 minute în tigaie uscată au gust mai bun.']]],
+r3:[5,'tigaie antiaderentă, bol, furculiță',[
+ ['Spală spanacul, scurge-l bine și toacă ceapa verde.','pr'],
+ ['Încinge uleiul în tigaie și călește ceapa cu spanacul.','ti','mediu',2,'spanacul s-a înmuiat și și-a lăsat apa'],
+ ['Bate ouăle cu furculița, cu piper și foarte puțină sare.','pr'],
+ ['Toarnă ouăle peste legume, dă focul mic și acoperă tigaia.','ti','mic',5,'ouăle nu mai sunt lichide deasupra','Capacul o gătește uniform, fără s-o întorci.']]],
+r4:[3,'oală mică, bol cu apă rece',[
+ ['Pune ouăle în apă rece, cât să le acopere, și dă în clocot.','fi','mare',4,'apa fierbe cu bule mari'],
+ ['Dă focul la mediu și fierbe ouăle.','fi','mediu',9,'9 minute = gălbenuș tare; 6 minute = gălbenuș moale'],
+ ['Trece ouăle în apă rece, apoi curăță-le.','re','',2,'','Apa rece le face mult mai ușor de curățat.'],
+ ['Taie roșia și castravetele, servește cu pâinea.','pr']]],
+r5:[8,'cuțit, tocător',[
+ ['Prăjește ușor feliile de pâine (opțional).','ti','mediu',2,'pâinea e aurie'],
+ ['Unge feliile cu brânza de vaci, cu puțin piper.','cr'],
+ ['Pune deasupra felii de roșie și fâșii de ardei.','cr','',0,'','Câteva frunze de busuioc sau mărar dau gust fără sare.']]],
+r6:[5,'tigaie antiaderentă, bol, spatulă',[
+ ['Pasează banana cu furculița, apoi amestecă-o cu oul și ovăzul.','pr','',0,'un aluat gros, fără cocoloașe mari'],
+ ['Unge tigaia subțire cu ulei (cu un șervețel) și încălzește-o.','ti','mediu',1],
+ ['Pune câte o lingură de aluat și coace clătite mici.','ti','mediu',2,'apar bule deasupra și marginea se întărește'],
+ ['Întoarce-le cu spatula și mai coace pe partea cealaltă.','ti','mediu',1,'sunt aurii pe ambele părți','Clătitele mici se întorc mult mai ușor.']]],
+r7:[2,'oală cu fund gros, tel sau lingură de lemn',[
+ ['Pune apa la fiert: de 4 ori cât mălaiul (ex. 150 g mălai → 600 ml apă), cu un vârf de sare.','fi','mare',5,'apa fierbe'],
+ ['Presară mălaiul în ploaie, amestecând continuu cu telul.','fi','mediu',2,'nu se fac cocoloașe'],
+ ['Dă focul mic și fierbe, amestecând din când în când.','fi','mic',15,'mămăliga se desprinde de pe pereții oalei','Acoperă oala: stropește mai puțin.'],
+ ['Servește caldă, cu brânza de vaci și iaurtul.','cr']]],
+r8:[15,'oală mare (3 l), cuțit, tocător',[
+ ['Curăță și taie legumele: morcovul rondele, ceapa și ardeiul cubulețe, cartofii cuburi, fasolea bucăți de 2 cm.','pr'],
+ ['Pune legumele în oală cu 2 l apă rece și dă în clocot.','fi','mare',8,'fierbe'],
+ ['Dă focul la mic și fierbe legumele.','fi','mic',30,'cartofii se strivesc ușor cu lingura','Ia spuma de deasupra la început, ciorba rămâne limpede.'],
+ ['Adaugă bulionul și acrește cu borș sau lămâie, după gust.','fi','mic',5,'a mai dat un clocot'],
+ ['Stinge focul și presară leușteanul tocat. Sare foarte puțină.','cr','',0,'','Leușteanul se pune la final, altfel își pierde aroma.']]],
+r9:[10,'oală, blender vertical',[
+ ['Curăță dovleacul de coajă și semințe, taie-l cuburi; taie ceapa, morcovul și usturoiul.','pr'],
+ ['Călește ceapa în ulei, apoi adaugă dovleacul, morcovul și usturoiul.','ti','mediu',4,'ceapa e sticloasă'],
+ ['Acoperă legumele cu apă (doar cât să le acopere) și fierbe.','fi','mic',25,'dovleacul se strivește ușor'],
+ ['Pasează cu blenderul până e cremă fină. Piper, puțină sare.','mx','',2,'nu mai are bucăți','Dacă e prea groasă, mai pune puțină apă caldă.']]],
+r10:[20,'oală mare, bol, cuțit',[
+ ['Taie mărunt morcovii, ceapa și ardeiul; pune-le în 2 l apă rece.','pr'],
+ ['Fierbe legumele.','fi','mediu',20,'morcovii sunt aproape moi'],
+ ['Amestecă în bol carnea cu orezul spălat și oul. Formează perișoare cât o nucă, cu mâinile ude.','pr','',0,'','Mâinile ude = carnea nu se lipește.'],
+ ['Pune perișoarele pe rând în ciorba care fierbe încet.','fi','mic',20,'perișoarele urcă la suprafață și sunt tari'],
+ ['Adaugă bulionul și borșul, mai dă un clocot.','fi','mic',3],
+ ['Stinge focul și presară leușteanul tocat.','cr']]],
+r11:[10,'oală mare, spumieră',[
+ ['Pune pieptul de pui în 2 l apă rece și dă în clocot.','fi','mare',8,'apare spuma'],
+ ['Ia spuma, adaugă morcovii, țelina și ceapa tăiate, fierbe la foc mic.','fi','mic',35,'puiul se desface ușor cu furculița','Fierbe încet: supa rămâne limpede.'],
+ ['Scoate puiul, taie-l bucăți și pune-l înapoi.','pr'],
+ ['Adaugă tăițeii și fierbe.','fi','mediu',5,'tăițeii sunt moi'],
+ ['Presară pătrunjelul tocat.','cr']]],
+r12:[10,'tavă mare, hârtie de copt',[
+ ['Încinge cuptorul la 200 °C.','cu',200,10],
+ ['Taie cartofii, morcovii, ardeiul și ceapa cuburi mari; pune-le în tavă cu uleiul și rozmarinul.','pr'],
+ ['Așază pulpele deasupra, cu piper și foarte puțină sare.','pr'],
+ ['Coace, apoi întoarce pulpele și amestecă legumele.','cu',200,25,'pulpele sunt aurii deasupra'],
+ ['Mai coace până e gata.','cu',200,20,'carnea nu mai e roz la os și sucul iese limpede','Lasă tava 5 minute înainte de servit: carnea rămâne suculentă.']]],
+r13:[5,'tigaie grill sau grătar, tocător',[
+ ['Taie pieptul în felii de 1,5 cm, condimentează cu piper și cimbru.','pr','',0,'','Felii egale = se gătesc la fel de repede.'],
+ ['Încinge bine tigaia grill, unsă subțire cu ulei.','ti','mare',3,'tigaia scoate puțin fum'],
+ ['Pune feliile și nu le mișca. Întoarce-le o singură dată.','gr','mediu',8,'4 min pe fiecare parte; la mijloc nu mai e roz'],
+ ['Taie salata, roșiile și castravetele, stropește cu lămâie și ulei.','cr','',0,'','Lasă carnea 2 minute pe tocător înainte s-o tai.']]],
+r14:[10,'tavă, hârtie de copt',[
+ ['Încinge cuptorul la 200 °C. Feliază cartofii subțire (½ cm).','pr','',0],
+ ['Pune cartofii în tavă cu puțin ulei și coace-i singuri.','cu',200,15,'marginile încep să se rumenească'],
+ ['Așază peștele deasupra, cu felii de lămâie și usturoi feliat.','pr'],
+ ['Coace mai departe.','cu',200,18,'peștele se desface în fulgi cu furculița','Nu-l ține mai mult, se usucă.'],
+ ['Presară mărarul tocat.','cr']]],
+r15:[5,'oală cu sită pentru abur (sau tavă)',[
+ ['Taie broccoli în buchețele și morcovii rondele.','pr'],
+ ['Pune legumele în sita pentru abur, peste apă care fierbe, cu capac.','ab','mediu',10,'broccoli e verde aprins și se înțeapă ușor'],
+ ['Gătește somonul la abur deasupra legumelor (sau în cuptor la 190 °C).','ab','mediu',12,'somonul e opac și se desface în fulgi'],
+ ['Servește cu lămâie stoarsă deasupra.','cr','',0,'','Fără sare: lămâia e de ajuns.']]],
+r16:[10,'strecurătoare, bol mare',[
+ ['Clătește fasolea în strecurătoare și scurge-o bine.','pr','',0,'','Clătitul scoate mult din sarea conservei.'],
+ ['Scurge tonul; taie ceapa roșie fideluță și roșiile cubulețe.','pr'],
+ ['Amestecă totul cu pătrunjelul, uleiul și piper.','cr'],
+ ['Lasă 10 minute să se lege gusturile.','re','',10]]],
+r17:[10,'cratiță cu capac',[
+ ['Taie vinetele, dovlecelul, ardeii și roșiile cuburi; ceapa mărunt.','pr'],
+ ['Călește ceapa în puțin ulei și 2–3 linguri de apă.','ti','mediu',4,'ceapa e moale și sticloasă'],
+ ['Adaugă vinetele și ardeii, amestecă.','ti','mediu',5],
+ ['Pune dovlecelul, roșiile și cimbrul, acoperă cu capac.','in','mic',30,'legumele sunt moi și sosul s-a îngroșat','Amestecă din când în când; dacă se prinde, pune puțină apă.']]],
+r18:[10,'cratiță cu capac',[
+ ['Curăță fasolea de capete și rupe-o în bucăți; toacă ceapa, rade morcovul.','pr'],
+ ['Călește ceapa și morcovul cu 3–4 linguri de apă și puțin ulei.','ti','mediu',5,'ceapa e moale'],
+ ['Adaugă fasolea, bulionul și apă cât să o acopere pe jumătate.','in','mic',25,'fasolea e moale dar nu se desface'],
+ ['La final pune usturoiul pisat și mărarul tocat.','cr']]],
+r19:[10,'oală mare, cratiță',[
+ ['Seara: pune fasolea la înmuiat în apă rece (de 3 ori cât fasolea).','pr','',0,'','Fără înmuiat, fasolea fierbe mult mai greu.'],
+ ['Fierbe fasolea în apă nouă, aruncă prima apă după primul clocot.','fi','mic',60,'boabele sunt moi la interior'],
+ ['Toacă ceapa și morcovul; călește-le cu puțin ulei și apă.','ti','mediu',6,'ceapa e aurie'],
+ ['Adaugă boiaua și bulionul, amestecă 1 minut.','ti','mic',1],
+ ['Pune fasolea scursă, dafinul și cimbrul, cu puțin din apa ei.','in','mic',15,'sosul e legat','Scoate foile de dafin înainte de servit.']]],
+r20:[10,'oală mare, tigaie',[
+ ['Fasolea înmuiată de seara se fierbe în apă nouă.','fi','mic',60,'boabele sunt moi'],
+ ['Rumenește cârnații feliați în tigaie, fără ulei.','ti','mediu',5,'sunt rumeniți pe ambele părți'],
+ ['În grăsimea rămasă călește ceapa tocată, apoi pune boiaua și bulionul.','ti','mediu',6,'ceapa e moale'],
+ ['Amestecă totul cu fasolea scursă și dafinul.','in','mic',15,'sosul e legat'],
+ ['Mai sănătos: cârnați mai puțini și o salată alături.','cr']]],
+r21:[10,'oală, cratiță',[
+ ['Spală lintea în strecurătoare.','pr'],
+ ['Fierbe lintea în apă (de 3 ori cât ea).','fi','mic',20,'boabele sunt moi dar întregi'],
+ ['Călește ceapa și morcovul tocate cu puțină apă și ulei.','ti','mediu',6,'legumele sunt moi'],
+ ['Adaugă bulionul, usturoiul și chimionul, apoi lintea scursă.','in','mic',10,'sosul s-a legat','Lintea nu are nevoie de înmuiat.']]],
+r22:[10,'cratiță cu capac',[
+ ['Toacă ceapa, morcovul și ardeiul mărunt. Spală orezul până apa iese limpede.','pr'],
+ ['Călește legumele în ulei.','ti','mediu',5,'ceapa e sticloasă'],
+ ['Adaugă orezul și mazărea, amestecă 1 minut.','ti','mediu',1],
+ ['Pune apă de 2 ori cât orezul (ex. 1 cană orez → 2 căni apă), acoperă.','fi','mic',17,'apa s-a absorbit','Nu ridica des capacul.'],
+ ['Lasă acoperit 5 minute de pe foc, apoi afânează cu furculița.','re','',5]]],
+r23:[5,'oală mare, tigaie',[
+ ['Pune apă la fiert pentru paste (cu puțină sare).','fi','mare',8,'fierbe în clocot'],
+ ['Fierbe pastele cât scrie pe pachet minus 1 minut.','fi','mare',10,'sunt fierte dar încă puțin tari (al dente)'],
+ ['În tigaie călește usturoiul feliat și dovlecelul cuburi în ulei.','ti','mediu',4,'dovlecelul e ușor rumenit'],
+ ['Adaugă pasata și fierbe sosul.','ti','mic',10,'sosul s-a îngroșat'],
+ ['Amestecă pastele scurse cu sosul și busuiocul rupt.','cr','',0,'','Păstrează o cană din apa pastelor: leagă sosul.']]],
+r24:[20,'oală largă cu capac, bol',[
+ ['Taie capacele ardeilor și scoate semințele.','pr'],
+ ['Amestecă carnea cu orezul spălat, ceapa tocată mărunt, mărarul și piper.','pr'],
+ ['Umple ardeii, nu foarte tare (orezul se umflă), și pune capacele.','pr','',0,'','Lasă 1 cm liber sus.'],
+ ['Așază-i în oală, toarnă bulionul și apă cât să-i acopere aproape.','fi','mare',5,'începe să fiarbă'],
+ ['Fierbe acoperit la foc mic.','fi','mic',50,'orezul din umplutură e moale']]],
+r25:[40,'oală mare (5 l), bol',[
+ ['Desfă foile de varză; dacă sunt foarte sărate, ține-le 30 min în apă rece.','pr'],
+ ['Amestecă carnea cu orezul spălat, ceapa tocată, cimbrul și piper.','pr'],
+ ['Pune câte o lingură de umplutură pe foaie și rulează strâns, cu marginile băgate înăuntru.','pr','',0,'rulourile nu se desfac'],
+ ['Pune pe fundul oalei varză tocată, apoi sarmalele, strâns una lângă alta.','pr'],
+ ['Toarnă bulionul și apă cât să le acopere, pune o farfurie deasupra și capacul.','fi','mic',120,'orezul e moale și varza fragedă','Varza murată e sărată: nu mai pune sare.']]],
+r26:[10,'cratiță cu capac',[
+ ['Taie curcanul cuburi, ciupercile felii, ceapa și ardeiul mărunt.','pr'],
+ ['Călește ceapa în puțin ulei și apă.','ti','mediu',4,'ceapa e moale'],
+ ['Adaugă carnea și rumenește-o ușor, amestecând.','ti','mediu',6,'carnea e albă pe toate părțile'],
+ ['Pune ciupercile și ardeiul, apoi bulionul și puțină apă.','in','mic',25,'carnea e fragedă'],
+ ['Presară pătrunjelul la final.','cr']]],
+r27:[15,'răzătoare, tavă, hârtie de copt',[
+ ['Încinge cuptorul la 200 °C.','cu',200,10],
+ ['Rade dovleceii și morcovii, apoi stoarce-i bine cu mâinile.','pr','',0,'nu mai curge apă','Stoarce bine, altfel chiftelele se desfac.'],
+ ['Amestecă cu ovăzul, ceapa tocată mărunt, mărarul și piper.','pr','',0,'compoziția se ține când o strângi'],
+ ['Formează chiftele turtite și pune-le pe hârtie de copt.','pr'],
+ ['Coace, întoarce-le la jumătate.','cu',200,25,'sunt aurii și tari la atingere']]],
+r28:[10,'bol mare, răzătoare',[
+ ['Taie varza fideluță cât poți de subțire.','pr'],
+ ['Freacă varza cu mâinile 1–2 minute, cu un praf mic de sare.','pr','',2,'varza s-a înmuiat și a lăsat puțin suc'],
+ ['Adaugă morcovul ras, mărarul, oțetul sau lămâia și uleiul.','cr'],
+ ['Lasă 10 minute să se lege.','re','',10,'','E și mai bună a doua zi.']]],
+r29:[10,'bol, cuțit',[
+ ['Taie roșiile, castravetele și ardeiul cuburi; ceapa felii subțiri.','pr'],
+ ['Pune telemeaua sfărâmată și măslinele.','cr'],
+ ['Stropește cu ulei de măsline și oregano. Fără sare în plus.','cr','',0,'','Telemeaua și măslinele sunt deja sărate.']]],
+r30:[10,'aragaz/grătar sau cuptor, tocător de lemn',[
+ ['Coace vinetele direct pe flacără, întorcându-le des.','gr','mare',20,'coaja e arsă peste tot și vânăta e moale','Sau la cuptor: 220 °C, 40 min.'],
+ ['Pune-le pe un tocător înclinat să se scurgă și curăță-le cât sunt calde.','pr','',10,'nu mai curge zeamă amară'],
+ ['Toacă-le cu un cuțit de lemn sau inox.','pr'],
+ ['Amestecă cu uleiul turnat treptat, ca la maioneză, apoi ceapa și lămâia.','cr','',0,'a devenit cremoasă și deschisă la culoare']]],
+r31:[3,'',[
+ ['Prăjește ușor pâinea (opțional).','ti','mediu',2],
+ ['Unge zacusca pe pâine.','cr'],
+ ['Servește cu castravete tăiat bețe.','cr']]],
+r32:[5,'2 oale mici',[
+ ['Fierbe ouăle 9 minute, apoi pune-le în apă rece.','fi','mediu',9,'gălbenuș tare'],
+ ['Fierbe fasolea verde în apă care clocotește.','fi','mare',8,'e verde aprins și moale, dar încă fermă'],
+ ['Trece fasolea prin apă rece, ca să-și păstreze culoarea.','re','',1],
+ ['Amestecă fasolea cu usturoiul pisat și uleiul, pune ouăle feliate deasupra.','cr']]],
+r33:[5,'bol',[
+ ['Amestecă brânza cu iaurtul până e cremoasă.','cr'],
+ ['Adaugă mărarul tocat și piper.','cr'],
+ ['Servește cu ridichile tăiate felii.','cr']]],
+r34:[5,'oală, blender (opțional)',[
+ ['Toacă ceapa și usturoiul mărunt.','pr'],
+ ['Călește-le cu 3–4 linguri de apă.','ti','mediu',4,'ceapa e moale'],
+ ['Adaugă pasata și apă (cam jumătate cât pasata), fierbe.','fi','mic',15,'s-a îngroșat puțin'],
+ ['Pasează dacă vrei mai fină; presară busuiocul.','mx','',1]]],
+r35:[10,'blender sau robot',[
+ ['Scurge și clătește năutul (păstrează puțin lichid).','pr'],
+ ['Pune năutul, tahini, zeama de lămâie și usturoiul în blender.','mx','',2,'cremă fină','Mai pune 1–2 linguri din lichidul năutului dacă e prea gros.'],
+ ['Taie morcovii și castravetele bețe pentru înmuiat.','pr']]],
+r36:[2,'',[
+ ['Spală fructul și taie-l felii.','pr'],
+ ['Servește cu nucile.','cr','',0,'','O gustare care ține de foame până la masa următoare.']]],
+r37:[3,'blender',[
+ ['Pune iaurtul, banana și fructele în blender.','pr'],
+ ['Mixează.','mx','',1,'e omogen, fără bucăți','Fructele congelate îl fac rece și gros.']]],
+r38:[10,'tavă, hârtie de copt, bol mic',[
+ ['Încinge cuptorul la 200 °C.','cu',200,10],
+ ['Taie cartofii felii de 1 cm, amestecă-i cu uleiul și rozmarinul.','pr','',0,'','Usucă-i cu un prosop înainte: ies mai crocanți.'],
+ ['Așază-i într-un singur strat și coace, întorcându-i la jumătate.','cu',200,30,'sunt aurii și se înțeapă ușor'],
+ ['Amestecă iaurtul cu usturoiul pisat și servește alături.','cr']]],
+r39:[10,'tigaie grill sau grătar, bol',[
+ ['Curăță peștele, spală-l și șterge-l bine; stropește-l cu lămâie.','pr'],
+ ['Încinge tigaia grill unsă subțire.','ti','mare',3,'scoate puțin fum'],
+ ['Pune peștele și nu-l mișca; întoarce-l o singură dată.','gr','mediu',12,'6 min pe parte; carnea se desprinde de pe os','Pielea uscată bine nu se lipește.'],
+ ['Fă salata de varză cu mărar și lămâie.','cr']]],
+r40:[15,'oală mare',[
+ ['Fasolea înmuiată de seara se fierbe în apă nouă (aruncă prima apă).','fi','mic',60,'boabele sunt moi'],
+ ['Adaugă morcovii, ceapa și ardeiul tăiate mărunt.','fi','mic',20,'legumele sunt moi'],
+ ['Pune bulionul și borșul, mai dă un clocot.','fi','mic',5],
+ ['Stinge focul și pune tarhonul sau leușteanul.','cr']]],
+r41:[10,'cratiță cu capac',[
+ ['Taie puiul cuburi, toacă ceapa și rade morcovul. Spală orezul.','pr'],
+ ['Călește ceapa și morcovul cu puțin ulei și apă.','ti','mediu',4],
+ ['Adaugă puiul și amestecă.','ti','mediu',5,'carnea e albă pe toate părțile'],
+ ['Pune orezul și apă de 2,5 ori cât el, acoperă.','fi','mic',20,'apa s-a absorbit și orezul e moale','Nu amesteca pilaful cât fierbe.'],
+ ['Lasă 5 minute acoperit, apoi presară pătrunjel.','re','',5]]],
+r42:[15,'cratiță mare cu capac',[
+ ['Toacă varza fideluță, ceapa mărunt; taie curcanul cuburi.','pr'],
+ ['Călește ceapa și curcanul în puțin ulei.','ti','mediu',6,'carnea e albă'],
+ ['Adaugă varza, bulionul, cimbrul, dafinul și puțină apă.','in','mic',35,'varza e moale și dulce','Amestecă din când în când.']]],
+t1:[45,'oală mare (5 l) sau tavă de cuptor, bol',[
+ ['Toacă ceapa și călește-o cu 3–4 linguri de apă; las-o să se răcească.','ti','mediu',5,'ceapa e moale'],
+ ['Amestecă ceapa cu carnea, orezul spălat, cimbrul și piper.','pr'],
+ ['Desfă foile de varză, taie cotorul gros; pune câte o lingură de umplutură și rulează strâns.','pr','',0,'sarmalele nu se desfac','Mai mici = se fac mai uniform.'],
+ ['Pune pe fundul oalei varză tocată și dafin, apoi sarmalele strâns.','pr'],
+ ['Toarnă bulionul și apă cât să le acopere, o farfurie deasupra și capacul.','fi','mic',120,'orezul e moale și varza fragedă','Sau la cuptor, la 170 °C, tot 2 ore.'],
+ ['Servește cu smântână și mămăligă.','cr']]],
+t2:[30,'oală cu capac, tigaie',[
+ ['Opărește foile de viță 2 minute în apă fierbinte, apoi scurge-le.','fi','mare',2],
+ ['Călește ceapa tocată și morcovul ras în ulei.','ti','mediu',5,'sunt moi'],
+ ['Adaugă orezul spălat și mărarul, amestecă 1 minut; lasă la răcit.','ti','mediu',1],
+ ['Rulează sarmale mici, cât un deget, strâns.','pr'],
+ ['Așază-le în oală, toarnă bulionul și apă, o farfurie deasupra.','fi','mic',60,'orezul e moale']]],
+t3:[20,'oală mare, bol mare, cuțit',[
+ ['Pune puiul, cartofii (în coajă), morcovii și țelina în apă rece cu puțină sare.','fi','mediu',25,'cartofii se străpung ușor cu furculița','În coajă, cartofii nu se sfărâmă la tăiat.'],
+ ['Scoate legumele și lasă-le să se răcească.','re','',15,'se pot ține în mână'],
+ ['Curăță și taie totul cubulețe mici, la fel și castraveții.','pr','',0,'','Cubulețe cât mazărea arată cel mai bine.'],
+ ['Amestecă cu mazărea scursă.','cr'],
+ ['Adaugă maioneza cu muștarul și amestecă ușor.','cr','',0,'','Pentru tensiune: jumătate maioneză, jumătate iaurt.'],
+ ['Ține la rece înainte de servit.','re','',60,'s-a legat și e rece']]],
+t4:[20,'oală, bol mare',[
+ ['Fierbe cartofii, morcovii și țelina în coajă.','fi','mediu',25,'se străpung ușor'],
+ ['Lasă-le să se răcească, apoi curăță-le.','re','',15],
+ ['Taie cubulețe mici, adaugă castraveții și mazărea.','pr'],
+ ['Leagă cu maioneza de post și muștarul.','cr'],
+ ['Ține la rece.','re','',30]]],
+t5:[30,'oală mare, bol',[
+ ['Spală burta foarte bine, apoi fierbe-o cu morcovul, spumuind.','fi','mic',150,'burta se taie ușor cu cuțitul','Se poate fierbe cu o zi înainte.'],
+ ['Scoate burta și taie-o fâșii subțiri; pune-o înapoi în supă.','pr'],
+ ['Amestecă smântâna cu gălbenușurile și un polonic de supă caldă.','pr','',0,'','Supa caldă pusă treptat nu lasă oul să se taie.'],
+ ['Toarnă amestecul în oală, pe foc foarte mic, fără să mai fiarbă.','fi','mic',3,'s-a îngroșat ușor'],
+ ['Servește cu usturoiul pisat și oțet după gust.','cr']]],
+t6:[15,'oală mare, spumieră',[
+ ['Pune carnea tăiată cuburi și ceapa în apă rece și dă în clocot.','fi','mare',10,'apare spuma'],
+ ['Ia spuma și fierbe încet.','fi','mic',60,'carnea e fragedă'],
+ ['Adaugă cartofii, morcovul și ardeiul tăiate cuburi.','fi','mic',25,'cartofii sunt moi'],
+ ['Pune bulionul și borșul, mai dă un clocot.','fi','mic',5],
+ ['Presară leușteanul tocat.','cr']]],
+t7:[10,'cratiță cu capac, oală pentru mămăligă',[
+ ['Taie carnea cuburi; toacă ceapa și usturoiul.','pr'],
+ ['Călește ceapa în puțin ulei, apoi pune carnea și rumenește-o.','ti','mediu',8,'carnea e rumenită pe toate părțile'],
+ ['Adaugă boiaua, bulionul, usturoiul și apă cât să acopere carnea.','in','mic',50,'carnea se desface ușor','Completează cu apă dacă scade prea tare.'],
+ ['Fă mămăliga: apă de 4 ori cât mălaiul, mălai în ploaie, fierbe amestecând.','fi','mic',15,'se desprinde de pe pereți']]],
+t8:[10,'cratiță cu capac',[
+ ['Rumenește pulpele de pui în puțin ulei.','ti','mediu',8,'sunt aurii'],
+ ['Adaugă ceapa tocată și morcovul ras, călește.','ti','mediu',4],
+ ['Pune mazărea, bulionul și apă cât să acopere.','in','mic',30,'mazărea e moale și puiul fraged'],
+ ['Presară mărarul.','cr']]],
+t9:[10,'cratiță cu capac',[
+ ['Taie cartofii cuburi, ceapa și ardeiul mărunt.','pr'],
+ ['Călește ceapa și ardeiul în puțin ulei.','ti','mediu',5,'ceapa e moale'],
+ ['Adaugă cartofii, bulionul, dafinul și apă cât să-i acopere.','in','mic',30,'cartofii sunt moi și sosul legat'],
+ ['Presară pătrunjelul.','cr']]],
+t10:[5,'oală, tigaie',[
+ ['Fă mămăliga: apă de 4 ori cât mălaiul, mălaiul în ploaie, amestecând.','fi','mic',15,'se desprinde de pe pereți'],
+ ['Fă ochiurile în tigaie unsă subțire.','ti','mediu',3,'albușul e alb, gălbenușul încă moale'],
+ ['Servește mămăliga cu telemea sfărâmată, smântână și ouă.','cr']]],
+t11:[10,'oală, tigaie, tel',[
+ ['Fierbe puiul cu ceapa în apă cât să-l acopere.','fi','mic',25,'puiul nu mai e roz la mijloc'],
+ ['Scoate puiul și taie-l bucăți; păstrează supa.','pr'],
+ ['Călește ciupercile feliate în tigaie.','ti','mediu',6,'și-au lăsat apa și s-au rumenit'],
+ ['Amestecă făina cu smântâna și puțină supă, toarnă în supă și fierbe amestecând.','fi','mic',5,'sosul s-a îngroșat'],
+ ['Pune puiul și ciupercile, apoi mărarul.','cr']]],
+t12:[20,'oală, tavă de chec',[
+ ['Încinge cuptorul la 180 °C.','cu',180,10],
+ ['Fierbe ficățeii și 1 ou (pentru mijloc).','fi','mediu',10,'ficățeii nu mai sunt roz'],
+ ['Toacă ficățeii, amestecă cu verdețurile, 2 ouă crude și pâinea înmuiată și stoarsă.','pr'],
+ ['Pune jumătate în tavă, oul fiert la mijloc, apoi restul.','pr'],
+ ['Coace.','cu',180,35,'e tare deasupra și o scobitoare iese curată'],
+ ['Lasă să se răcească înainte să-l tai.','re','',15]]],
+t13:[20,'tigaie, tavă de cuptor',[
+ ['Încinge cuptorul la 180 °C. Feliază cartofii subțire.','pr'],
+ ['Călește ceapa tocată, apoi carnea, cu bulionul.','ti','mediu',10,'carnea nu mai e roz'],
+ ['Așază straturi: cartofi, carne, cartofi (deasupra cartofi).','pr'],
+ ['Bate ouăle cu laptele și toarnă peste.','pr'],
+ ['Coace.','cu',180,50,'deasupra e aurie și cartofii se înțeapă ușor','Acoperă cu folie primele 30 min dacă se rumenește prea repede.']]],
+t14:[10,'blender sau furculiță, tigaie',[
+ ['Scurge fasolea, păstrează puțin lichid.','pr'],
+ ['Pasează fasolea cu usturoiul și 2–3 linguri de lichid.','mx','',2,'e o cremă fină'],
+ ['Taie ceapa julien și călește-o în ulei.','ti','mic',12,'ceapa e aurie și dulce','Foc mic: se caramelizează, nu se arde.'],
+ ['Adaugă boiaua la final, 30 de secunde, și pune ceapa peste fasole.','ti','mic',1]]],
+t15:[15,'bol, oală (sau tigaie adâncă)',[
+ ['Amestecă brânza cu oul, zahărul și făina.','pr','',0,'aluat moale care nu se lipește de mâini'],
+ ['Formează gogoși cu gaură la mijloc și biluțe mici.','pr'],
+ ['Fierbe-le în apă care clocotește ușor.','fi','mediu',8,'urcă la suprafață și mai stau 2 minute','Varianta clasică: prăjiți în ulei, 3 min pe parte.'],
+ ['Servește cu smântână și dulceață.','cr']]],
+t16:[15,'tavă, bol',[
+ ['Încinge cuptorul la 180 °C.','cu',180,10],
+ ['Amestecă brânza cu ouăle, zahărul și stafidele.','pr'],
+ ['Unge foile subțire cu ulei, pune umplutura pe margine și rulează.','pr'],
+ ['Așază ruloul în tavă și coace.','cu',180,30,'foile sunt aurii și crocante'],
+ ['Lasă 10 minute înainte de tăiat.','re','',10]]],
+t17:[10,'oală mare, bol',[
+ ['Fierbe puiul cu morcovul în apă rece adusă la clocot, spumuind.','fi','mic',40,'puiul se desface ușor'],
+ ['Scoate puiul, dezosează-l și taie-l fâșii; pune-l înapoi.','pr'],
+ ['Amestecă smântâna cu gălbenușurile și un polonic de supă caldă.','pr'],
+ ['Toarnă în oală pe foc foarte mic, fără să fiarbă, cu usturoiul pisat.','fi','mic',3,'s-a îngroșat ușor'],
+ ['Acrește cu oțet după gust.','cr']]],
+t18:[30,'oală largă cu capac',[
+ ['Opărește foile de varză dulce 3 minute, ca să se înmoaie.','fi','mare',3,'se rulează fără să se rupă'],
+ ['Amestecă carnea cu orezul spălat, ceapa tocată, cimbrul și piper.','pr'],
+ ['Rulează sarmalele strâns.','pr'],
+ ['Așază-le în oală, toarnă bulionul și apă, acoperă.','fi','mic',90,'orezul e moale','Varza dulce cere puțină sare.']]],
+p1:[10,'oală',[
+ ['Taie legumele mărunt și pune-le în 1,5 l apă rece.','pr'],
+ ['Fierbe.','fi','mic',30,'cartofii sunt moi'],
+ ['Pune borșul, mai dă un clocot.','fi','mic',3],
+ ['Leușteanul la final.','cr']]],
+p2:[10,'cratiță cu capac, oală',[
+ ['Spală varza de saramură și toac-o; toacă ceapa.','pr','',0,'','Gust-o: dacă e prea acră, mai clătește o dată.'],
+ ['Călește ceapa în puțin ulei.','ti','mediu',4],
+ ['Adaugă varza, bulionul, cimbrul și puțină apă.','in','mic',40,'varza e moale și aurie'],
+ ['Fă mămăliga: apă de 4 ori cât mălaiul, fierbe amestecând.','fi','mic',15,'se desprinde de pe pereți']]],
+p3:[15,'oală, tavă, hârtie de copt',[
+ ['Fierbe cartofii curățați.','fi','mediu',20,'se strivesc ușor'],
+ ['Încinge cuptorul la 200 °C; pasează cartofii și lasă-i să se răcească puțin.','cu',200,10],
+ ['Amestecă cu ceapa rasă, mărarul și făina.','pr','',0,'se ține când o modelezi'],
+ ['Formează chiftele și dă-le prin pesmet.','pr'],
+ ['Coace pe hârtie de copt, întoarce-le la jumătate.','cu',200,25,'sunt aurii']]],
+p4:[10,'cratiță cu capac',[
+ ['Taie ciupercile felii, ceapa mărunt, morcovul ras. Spală orezul.','pr'],
+ ['Călește ceapa, morcovul și ciupercile în ulei.','ti','mediu',8,'ciupercile și-au lăsat apa'],
+ ['Adaugă orezul și apă de 2,5 ori cât el, acoperă.','fi','mic',20,'apa s-a absorbit'],
+ ['Lasă 5 minute acoperit, apoi pătrunjel.','re','',5]]],
+p5:[10,'cratiță cu capac',[
+ ['Taie cartofii cuburi, ciupercile felii, ceapa mărunt.','pr'],
+ ['Călește ceapa și ciupercile.','ti','mediu',6,'ciupercile sunt rumenite'],
+ ['Adaugă cartofii, bulionul și apă cât să-i acopere.','in','mic',25,'cartofii sunt moi'],
+ ['Usturoiul pisat la final.','cr']]],
+p6:[15,'cratiță mare cu capac',[
+ ['Taie toate legumele cuburi.','pr'],
+ ['Călește ceapa în puțin ulei, apoi pune vinetele și ardeii.','ti','mediu',6],
+ ['Adaugă dovlecelul, fasolea și roșiile, acoperă.','in','mic',45,'legumele sunt moi și sosul gros'],
+ ['Verdeață la final.','cr']]],
+p7:[5,'oală mare, tigaie',[
+ ['Fierbe pastele al dente (pachetul minus 1 minut).','fi','mare',10,'sunt puțin tari la mijloc'],
+ ['Călește usturoiul și dovlecelul în ulei.','ti','mediu',4],
+ ['Adaugă roșiile și fierbe sosul.','ti','mic',8,'s-a îngroșat'],
+ ['Amestecă pastele cu sosul și busuiocul.','cr']]],
+p8:[10,'cratiță',[
+ ['Toacă ceapa, rade morcovul; spală lintea.','pr'],
+ ['Călește ceapa și morcovul.','ti','mediu',4],
+ ['Adaugă lintea și apă de 3 ori cât ea.','fi','mic',20,'lintea s-a desfăcut, e cremoasă'],
+ ['Usturoiul și chimionul la final.','cr']]],
+p9:[10,'oală, blender',[
+ ['Taie ciupercile, ceapa și cartoful.','pr'],
+ ['Fierbe-le cu usturoiul în apă cât să le acopere.','fi','mic',20,'cartoful e moale'],
+ ['Pasează și potrivește de gust; pătrunjel deasupra.','mx','',2,'cremă fină']]],
+p10:[10,'oală, bol',[
+ ['Fierbe cartofii în coajă.','fi','mediu',25,'se străpung ușor'],
+ ['Lasă-i să se răcească, curăță-i și taie-i cuburi.','re','',15],
+ ['Amestecă cu ceapa roșie, măslinele, uleiul și pătrunjelul.','cr','',0,'','E mai bună după 30 de minute la rece.']]],
+i1:[5,'oală mare, tigaie, bol',[
+ ['Pune apă la fiert pentru paste.','fi','mare',8],
+ ['Fierbe spaghetele al dente; păstrează o cană din apa lor.','fi','mare',9,'sunt puțin tari la mijloc'],
+ ['Rumenește pancetta tăiată fâșii în tigaie, fără ulei.','ti','mediu',5,'e crocantă'],
+ ['Bate ouăle cu parmezanul ras și mult piper.','pr'],
+ ['Ia tigaia de pe foc, pune pastele, apoi oul și puțină apă de la paste; amestecă repede.','cr','',1,'sos cremos, nu ou închegat','Tigaia trebuie să fie caldă, nu pe foc.']]],
+i2:[10,'tigaie mare, oală pentru paste',[
+ ['Toacă mărunt ceapa, morcovul și usturoiul.','pr'],
+ ['Călește ceapa și morcovul în puțin ulei.','ti','mediu',6,'ceapa e moale și sticloasă'],
+ ['Adaugă carnea și sfărâm-o cu lingura.','ti','mare',6,'nu mai e roz deloc'],
+ ['Pune roșiile și usturoiul, fierbe sosul încet.','in','mic',35,'sosul e gros și uleiul iese la suprafață','Amestecă din când în când.'],
+ ['Fierbe spaghetele al dente.','fi','mare',10],
+ ['Servește sosul peste paste, cu parmezan.','cr']]],
+i3:[5,'oală mare, tigaie',[
+ ['Fierbe pastele; păstrează o cană din apa lor.','fi','mare',10,'al dente'],
+ ['Încălzește uleiul cu usturoiul feliat și chili.','ti','mic',3,'usturoiul e auriu deschis','Dacă se înnegrește, devine amar.'],
+ ['Pune pastele și puțină apă de la ele, amestecă.','ti','mic',1],
+ ['Presară pătrunjelul.','cr']]],
+i4:[5,'oală mare, tigaie',[
+ ['Pune apă la fiert pentru penne.','fi','mare',8],
+ ['Călește usturoiul și chili în ulei.','ti','mic',2],
+ ['Adaugă roșiile și fierbe sosul.','ti','mic',15,'s-a îngroșat'],
+ ['Fierbe penne al dente și amestecă-le cu sosul; pătrunjel.','fi','mare',11]]],
+i5:[3,'oală mare',[
+ ['Fierbe pastele; păstrează puțină apă.','fi','mare',10,'al dente'],
+ ['Amestecă pastele cu pesto și 2–3 linguri de apă de la paste.','cr','',0,'pesto îmbracă pastele','Nu pune pesto pe foc: se închide la culoare.'],
+ ['Pune roșiile cherry tăiate și parmezan deasupra.','cr']]],
+i6:[3,'oală mare, tigaie',[
+ ['Fierbe pastele; păstrează 2 căni din apa lor.','fi','mare',9,'al dente'],
+ ['Prăjește piperul în tigaie uscată, apoi pune o cană de apă de la paste.','ti','mediu',2],
+ ['Adaugă pastele, ia tigaia de pe foc, pune brânza rasă fin și amestecă repede.','cr','',1,'o cremă lucioasă','Dacă se face cocoloașe, mai pune apă caldă.']]],
+i7:[5,'tigaie, oală mare',[
+ ['Rumenește guanciale tăiat fâșii.','ti','mediu',6,'e auriu și și-a lăsat grăsimea'],
+ ['Adaugă roșiile și chili, fierbe.','ti','mic',15,'sosul s-a îngroșat'],
+ ['Fierbe pastele al dente.','fi','mare',10],
+ ['Amestecă pastele cu sosul și pecorino.','cr']]],
+i8:[25,'tigaie, cratiță, tel, tavă',[
+ ['Fă sosul: carne rumenită, apoi roșiile.','in','mic',25,'sosul e gros'],
+ ['Fă bechamel: topește untul, adaugă făina, apoi laptele treptat, amestecând cu telul.','fi','mic',8,'sosul îmbracă lingura'],
+ ['Încinge cuptorul la 180 °C.','cu',180,10],
+ ['Straturi în tavă: sos, foi, bechamel; repetă. Deasupra bechamel și mozzarella.','pr'],
+ ['Coace.','cu',180,40,'e aurie deasupra și foile se înțeapă ușor'],
+ ['Lasă 10 minute înainte de tăiat.','re','',10,'','Așa se taie felii frumoase.']]],
+i9:[5,'tigaie, oală mare',[
+ ['Fierbe penne al dente.','fi','mare',11],
+ ['Călește usturoiul, adaugă roșiile.','ti','mic',10,'sosul s-a îngroșat'],
+ ['Pune tonul scurs și caperele, doar să se încălzească.','ti','mic',2],
+ ['Amestecă cu pastele.','cr']]],
+i10:[5,'tigaie, oală mare',[
+ ['Fierbe pastele al dente.','fi','mare',8],
+ ['Călește ciupercile feliate cu usturoiul.','ti','mare',6,'ciupercile sunt rumenite','Nu le amesteca prea des: se rumenesc mai bine.'],
+ ['Adaugă smântâna și fierbe.','ti','mic',3,'s-a îngroșat ușor'],
+ ['Amestecă cu pastele și parmezanul.','cr']]],
+i11:[10,'oală mare, tigaie',[
+ ['Fierbe pastele; în ultimele 4 minute pune și broccoli.','fi','mare',11,'broccoli e verde aprins'],
+ ['Rumenește puiul cuburi cu usturoiul în ulei.','ti','mediu',8,'puiul nu mai e roz la mijloc'],
+ ['Amestecă pastele și broccoli cu puiul și parmezanul.','cr']]],
+i12:[10,'oală mare, tigaie',[
+ ['Fierbe pastele al dente.','fi','mare',10],
+ ['Sotează dovlecelul și ardeiul cuburi, apoi mazărea și roșiile.','ti','mare',7,'legumele sunt ușor rumenite dar crocante'],
+ ['Amestecă cu pastele; busuioc dacă ai.','cr']]],
+i13:[5,'tigaie, oală mare',[
+ ['Fierbe spaghetele al dente.','fi','mare',10],
+ ['Topește ansoa și usturoiul în puțin ulei.','ti','mic',2,'ansoa s-a dizolvat'],
+ ['Adaugă roșiile, măslinele și caperele.','ti','mic',10,'sosul s-a îngroșat','Nu pune sare: ansoa și caperele sunt sărate.'],
+ ['Amestecă cu pastele.','cr']]],
+i14:[3,'oală mare, tigaie',[
+ ['Fierbe pastele; păstrează o cană din apa lor.','fi','mare',8],
+ ['Topește untul cu puțină apă de la paste.','ti','mic',1],
+ ['Pune pastele și parmezanul ras, amestecă până devine cremos.','ti','mic',2,'sos lucios și cremos']]],
+i15:[10,'tigaie mare, oală',[
+ ['Fierbe pastele al dente.','fi','mare',9],
+ ['Sotează creveții cu usturoiul.','ti','mare',3,'creveții sunt roz și opaci','Peste 4 minute devin tari.'],
+ ['Adaugă roșiile cherry, apoi pastele.','ti','mediu',2],
+ ['Stropește cu lămâie și presară pătrunjel.','cr']]],
+i16:[10,'cratiță largă, oală cu supă caldă',[
+ ['Ține supa caldă pe un foc mic alături.','fi','mic',0],
+ ['Călește ceapa tocată în jumătate din unt.','ti','mediu',4,'ceapa e sticloasă'],
+ ['Adaugă orezul și amestecă 1 minut.','ti','mediu',1,'boabele sunt translucide pe margini'],
+ ['Pune supa câte un polonic, amestecând, de fiecare dată când s-a absorbit.','fi','mic',18,'orezul e cremos dar puțin tare la mijloc'],
+ ['Sotează ciupercile separat.','ti','mare',6],
+ ['La final: ciupercile, restul de unt și parmezanul; lasă 2 minute acoperit.','re','',2,'','Risotto bun curge ușor pe farfurie.']]],
+i17:[10,'oală mare',[
+ ['Taie mărunt morcovul, țelina și dovlecelul.','pr'],
+ ['Călește legumele în puțin ulei.','ti','mediu',5],
+ ['Adaugă roșiile și 1 l apă, fierbe.','fi','mic',20,'legumele sunt moi'],
+ ['Pune fasolea scursă și pastele mici.','fi','mic',10,'pastele sunt fierte']]],
+i18:[10,'tavă, hârtie de copt',[
+ ['Încinge cuptorul la 220 °C.','cu',220,15],
+ ['Întinde sosul pe blat, lasă 1 cm la margine.','pr'],
+ ['Pune mozzarella ruptă bucăți.','pr'],
+ ['Coace.','cu',220,13,'marginea e aurie și brânza face bule'],
+ ['Busuiocul la final.','cr']]],
+i19:[5,'cratiță, oală',[
+ ['Fă sosul: usturoi călit, apoi roșiile.','ti','mic',10,'s-a îngroșat'],
+ ['Fierbe gnocchi în apă care clocotește.','fi','mare',3,'urcă la suprafață'],
+ ['Scoate-i cu spumiera direct în sos, pune mozzarella și busuiocul.','cr']]],
+i20:[25,'2 boluri, mixer, vas',[
+ ['Bate gălbenușurile cu zahărul, apoi adaugă mascarpone.','mx','',4,'cremă deschisă la culoare'],
+ ['Bate albușurile spumă tare și încorporează-le ușor.','mx','',3,'spuma ține vârfuri'],
+ ['Trece pișcoturile scurt prin cafeaua rece.','pr','',0,'','O secundă pe fiecare parte, altfel se înmoaie prea tare.'],
+ ['Fă straturi: pișcoturi, cremă; repetă.','pr'],
+ ['Cacao deasupra și la frigider.','re','',240,'s-a întărit și se taie']]],
+g1:[25,'tavă, tigaie, cratiță',[
+ ['Încinge cuptorul la 200 °C; feliază vinetele.','cu',200,10],
+ ['Coace feliile de vinete unse subțire cu ulei.','cu',200,15,'sunt moi și aurii'],
+ ['Fă sosul: ceapa călită, carnea, apoi roșiile.','in','mic',15,'sosul e gros'],
+ ['Fă bechamel din unt, făină și lapte.','fi','mic',6,'îmbracă lingura'],
+ ['Straturi: vinete, carne, vinete; bechamel deasupra.','pr'],
+ ['Coace la 180 °C.','cu',180,40,'deasupra e aurie']]],
+g2:[15,'frigărui, grătar sau tigaie grill, bol',[
+ ['Taie puiul cuburi și marinează-l cu lămâie, oregano, puțin ulei.','pr','',30,'','Minim 30 min, ideal 2 ore la frigider.'],
+ ['Fă tzatziki: castravete ras și stors, iaurt, usturoi.','pr'],
+ ['Pune carnea pe frigărui.','pr'],
+ ['Gătește pe grătar, întorcând des.','gr','mediu',12,'carnea e rumenită și nu mai e roz'],
+ ['Încălzește lipiile și servește cu tzatziki.','ti','mediu',2]]],
+g3:[10,'bol mare',[
+ ['Taie roșiile și castravetele bucăți mari, ceapa felii.','pr'],
+ ['Pune măslinele și feta într-o felie mare deasupra.','cr'],
+ ['Ulei de măsline și oregano. Fără sare.','cr']]],
+g4:[10,'cratiță cu capac',[
+ ['Taie fasolea, cartofii cuburi, ceapa mărunt.','pr'],
+ ['Călește ceapa în ulei.','ti','mediu',4],
+ ['Adaugă fasolea, cartofii, roșiile și puțină apă.','in','mic',35,'fasolea e moale și sosul gros']]],
+g5:[20,'tavă, tigaie',[
+ ['Încinge cuptorul la 180 °C.','cu',180,10],
+ ['Călește spanacul, apoi stoarce-l bine.','ti','mediu',4,'nu mai lasă apă'],
+ ['Amestecă cu feta sfărâmată, ouăle și ceapa verde.','pr'],
+ ['Straturi de foi unse cu ulei și umplutură.','pr'],
+ ['Coace.','cu',180,35,'foile sunt aurii și crocante']]],
+g6:[10,'tavă',[
+ ['Încinge cuptorul la 200 °C; feliază cartofii.','pr'],
+ ['Coace cartofii cu puțin ulei.','cu',200,15,'încep să se rumenească'],
+ ['Pune peștele deasupra cu lămâie și oregano.','pr'],
+ ['Coace mai departe.','cu',200,18,'peștele se desface în fulgi']]],
+g7:[15,'tigaie mare, tavă',[
+ ['Taie carnea fâșii subțiri, condimentează cu oregano, boia, usturoi.','pr'],
+ ['Cartofii bețe la cuptor la 200 °C.','cu',200,30,'sunt aurii'],
+ ['Rumenește carnea la foc mare, în 2 tranșe.','ti','mare',8,'e rumenită pe margini','Prea multă carne odată fierbe în loc să se rumenească.'],
+ ['Pune în lipie carne, roșii, ceapă, cartofi și iaurt.','cr']]],
+g8:[10,'tavă, tigaie',[
+ ['Încinge cuptorul la 180 °C.','cu',180,10],
+ ['Călește ceapa și usturoiul, adaugă roșiile.','ti','mediu',6],
+ ['Pune fasolea scursă în tavă cu sosul.','pr'],
+ ['Coace.','cu',180,35,'sosul s-a îngroșat și e rumenit pe margini'],
+ ['Mărarul la final.','cr']]],
+a1:[10,'oală pentru orez, tigaie mare',[
+ ['Fierbe orezul: apă de 2 ori cât el, acoperit.','fi','mic',15,'apa s-a absorbit'],
+ ['Rumenește puiul cuburi în puțin ulei.','ti','mare',7,'puiul e auriu și nu mai e roz'],
+ ['Adaugă soia, mierea și ghimbirul ras, scade sosul.','ti','mediu',3,'sosul e lipicios și lucios'],
+ ['Servește pe orez, cu susan deasupra.','cr']]],
+a2:[5,'tigaie mare sau wok',[
+ ['Fă o omletă subțire din ouă, apoi taie-o fâșii.','ti','mediu',3],
+ ['Sotează legumele la foc mare.','ti','mare',3],
+ ['Adaugă orezul rece și prăjește, amestecând.','ti','mare',5,'orezul e fierbinte și ușor crocant','Orezul de ieri, rece, nu se lipește.'],
+ ['Pune soia, omleta și ceapa verde.','ti','mare',1]]],
+a3:[10,'wok sau tigaie mare',[
+ ['Taie vita fâșii foarte subțiri, peste fibră.','pr','',0,'','Ține carnea 15 min la congelator: se taie mai ușor.'],
+ ['Sotează carnea la foc mare, în 2 tranșe.','ti','mare',3,'e rumenită'],
+ ['Adaugă ardeiul și broccoli.','ti','mare',4,'legumele sunt crocante'],
+ ['Soia și usturoiul, apoi servește cu tăiței sau orez.','ti','mare',1]]],
+a4:[10,'cratiță, oală pentru orez',[
+ ['Pune orezul la fiert.','fi','mic',15],
+ ['Călește ceapa cu pasta de curry.','ti','mediu',3,'miroase puternic'],
+ ['Adaugă puiul cuburi și amestecă.','ti','mediu',4],
+ ['Toarnă laptele de cocos și pune ardeiul.','fi','mic',15,'puiul e fraged și sosul s-a îngroșat'],
+ ['Servește cu orezul.','cr']]],
+a5:[10,'bol, wok sau tigaie',[
+ ['Înmoaie tăițeii în apă fierbinte cât scrie pe pachet.','pr','',8,'sunt moi'],
+ ['Sotează legumele fâșii cu ghimbirul.','ti','mare',4,'sunt crocante'],
+ ['Adaugă tăițeii scurși și soia, amestecă.','ti','mare',2]]],
+a6:[5,'oală',[
+ ['Fierbe ciupercile feliate în 700 ml apă.','fi','mic',5],
+ ['Pune tofu cuburi.','fi','mic',2],
+ ['Ia de pe foc și dizolvă miso într-un polonic de supă, apoi toarnă-l înapoi.','cr','',0,'','Miso fiert își pierde gustul.'],
+ ['Ceapa verde deasupra.','cr']]],
+x1:[10,'cratiță mare',[
+ ['Călește ceapa și ardeiul tocate.','ti','mediu',5],
+ ['Adaugă carnea și sfărâm-o.','ti','mare',6,'nu mai e roz'],
+ ['Pune roșiile, chili și chimionul.','in','mic',25,'sosul e gros'],
+ ['Adaugă fasolea scursă.','in','mic',10]]],
+x2:[10,'oală, tigaie',[
+ ['Fierbe orezul.','fi','mic',15],
+ ['Rumenește puiul fâșii cu condimente.','ti','mare',7,'nu mai e roz'],
+ ['Încălzește fasolea.','ti','mic',3],
+ ['Umple tortilla cu orez, fasole, pui, cașcaval și salsa; rulează strâns.','pr'],
+ ['Rumenește burrito în tigaie uscată.','ti','mediu',3,'e auriu și brânza s-a topit']]],
+x3:[5,'tigaie mare',[
+ ['Taie ardeiul și ceapa mărunt; scurge porumbul.','pr'],
+ ['Pune cașcaval și legume pe jumătate de tortilla, împăturește.','pr'],
+ ['Rumenește în tigaie uscată, întoarce o dată.','ti','mediu',5,'e aurie și cașcavalul s-a topit']]],
+x4:[10,'tigaie, bol',[
+ ['Taie varza fideluță și amestec-o cu lime.','pr'],
+ ['Condimentează peștele și gătește-l în tigaie.','ti','mediu',6,'se desface în fulgi'],
+ ['Încălzește tortilla.','ti','mediu',1],
+ ['Pune peștele, varza, avocado și iaurtul în tortilla.','cr']]],
+x5:[5,'oală, cratiță',[
+ ['Fierbe orezul.','fi','mic',15],
+ ['Călește ceapa, adaugă roșiile.','ti','mediu',5],
+ ['Pune fasolea, porumbul și chimionul.','in','mic',8,'sosul s-a legat'],
+ ['Servește cu orezul.','cr']]],
+f1:[15,'formă de tartă, tigaie, bol',[
+ ['Încinge cuptorul la 180 °C.','cu',180,10],
+ ['Pune aluatul în formă și înțeapă-l cu furculița.','pr'],
+ ['Rumenește baconul.','ti','mediu',5,'e crocant'],
+ ['Bate ouăle cu smântâna și cașcavalul, adaugă baconul și toarnă în formă.','pr'],
+ ['Coace.','cu',180,35,'e umflat și ferm la mijloc']]],
+f2:[15,'cratiță mare',[
+ ['Taie legumele cuburi sau felii.','pr'],
+ ['Călește ceapa, apoi vinetele și ardeii.','ti','mediu',8],
+ ['Adaugă dovlecelul, roșiile și cimbrul.','in','mic',30,'legumele sunt moi dar își păstrează forma']]],
+f3:[10,'oală cu fund gros, boluri de cuptor',[
+ ['Taie ceapa julien.','pr'],
+ ['Caramelizează ceapa în unt, la foc mic, amestecând des.','ti','mic',30,'ceapa e maro-aurie și dulce','Răbdare: focul mare o arde.'],
+ ['Adaugă supa și fierbe.','fi','mic',15],
+ ['Pune supa în boluri, pâine și cașcaval deasupra, gratinează.','cu',220,5,'brânza face bule']]],
+f4:[10,'tigaie cu capac, oală',[
+ ['Fierbe cartofii.','fi','mediu',20,'se străpung ușor'],
+ ['Rumenește puiul pe ambele părți.','ti','mediu',8,'e auriu'],
+ ['Adaugă ceapa, apoi smântâna cu muștarul.','in','mic',15,'puiul nu mai e roz și sosul s-a îngroșat'],
+ ['Servește cu cartofii.','cr']]],
+f5:[10,'tigaie de clătite, bol, tel',[
+ ['Amestecă ouăle cu făina, apoi laptele treptat.','mx','',2,'aluat subțire fără cocoloașe','Lasă aluatul 15 minute: clătitele nu se rup.'],
+ ['Încinge tigaia unsă subțire.','ti','mediu',2],
+ ['Toarnă puțin aluat și rotește tigaia.','ti','mediu',1,'marginile se desprind'],
+ ['Întoarce clătita.','ti','mediu',1],
+ ['Umple cu dulceață sau fructe.','cr']]],
+f6:[3,'tigaie mică antiaderentă',[
+ ['Bate ouăle cu un vârf de sare.','pr'],
+ ['Topește untul la foc mic, toarnă ouăle și amestecă ușor.','ti','mic',2,'încep să se lege, dar sunt încă moi'],
+ ['Pune ierburile și brânza, pliază omleta.','ti','mic',1,'e galbenă, fără să se rumenească']]]
+};
+/* variante: aceeași rețetă, alt fel de gătit */
+const RVAR={
+r12:['cu',[
+ ['af',35,'190 °C · fără să încingi cuptorul',[['Taie legumele cuburi mai mici, amestecă-le cu uleiul și rozmarinul.','pr'],['Pune pulpele și legumele în coș, într-un singur strat.','pr'],['Gătește, scutură coșul și întoarce pulpele la jumătate.','af',190,25,'pulpele sunt aurii și sucul iese limpede']]],
+ ['ti',35,'foc mediu · cu capac',[['Rumenește pulpele în puțin ulei.','ti','mediu',8,'sunt aurii'],['Adaugă legumele tăiate mici și puțină apă, acoperă.','in','mic',25,'carnea nu mai e roz la os']]]]],
+r13:['gr',[
+ ['cu',25,'200 °C · tavă',[['Încinge cuptorul la 200 °C; taie pieptul felii groase.','cu',200,10],['Pune feliile în tavă, condimentate, cu puțin ulei.','pr'],['Coace.','cu',200,18,'nu mai e roz la mijloc'],['Servește cu salata.','cr']]],
+ ['af',20,'190 °C · rapid',[['Condimentează feliile cu piper și cimbru, unge-le subțire cu ulei.','pr'],['Pune-le în coș, fără să se suprapună.','pr'],['Gătește, întoarce-le la jumătate.','af',190,14,'nu mai e roz la mijloc'],['Servește cu salata.','cr']]]]],
+r14:['cu',[
+ ['af',25,'180 °C · pește și cartofi în coș',[['Taie cartofii bețe și gătește-i cu puțin ulei.','af',200,12,'încep să se rumenească'],['Pune peștele cu lămâie deasupra.','pr'],['Mai gătește.','af',180,10,'peștele se desface în fulgi']]]]],
+r15:['ab',[
+ ['cu',25,'190 °C · plic de hârtie',[['Încinge cuptorul la 190 °C.','cu',190,10],['Pune somonul și legumele pe hârtie de copt, cu lămâie, și închide plicul.','pr'],['Coace.','cu',190,18,'somonul e opac']]],
+ ['ti',20,'foc mediu · somon crocant',[['Gătește legumele la abur.','ab','mediu',10],['Pune somonul cu pielea în jos în tigaia încinsă.','ti','mediu',5,'pielea e crocantă'],['Întoarce-l și mai lasă puțin.','ti','mic',3,'e opac la mijloc']]]]],
+r27:['cu',[
+ ['af',25,'190 °C',[['Pregătește compoziția și formează chiftelele.','pr'],['Unge-le subțire cu ulei și pune-le în coș.','pr'],['Gătește, întoarce-le la jumătate.','af',190,15,'sunt aurii']]],
+ ['ti',25,'foc mediu · puțin ulei',[['Pregătește compoziția și formează chiftelele turtite.','pr'],['Rumenește-le în tigaie unsă subțire.','ti','mediu',8,'4 min pe parte, aurii']]]]],
+r38:['cu',[
+ ['af',30,'200 °C · mai crocanți',[['Taie cartofii felii sau bețe, amestecă-i cu uleiul și rozmarinul.','pr'],['Gătește, scutură coșul de 2 ori.','af',200,22,'sunt aurii și crocanți'],['Servește cu iaurtul cu usturoi.','cr']]]]],
+r39:['gr',[
+ ['cu',30,'200 °C · tavă',[['Încinge cuptorul la 200 °C.','cu',200,10],['Pune peștele în tavă, cu lămâie.','pr'],['Coace.','cu',200,20,'se desprinde de pe os']]],
+ ['af',25,'190 °C',[['Unge peștele subțire cu ulei, stropește cu lămâie.','pr'],['Gătește, întoarce-l la jumătate.','af',190,14,'se desprinde de pe os']]]]],
+p3:['cu',[
+ ['af',35,'190 °C',[['Fierbe și pasează cartofii, amestecă cu ceapa, mărarul și făina.','fi','mediu',20],['Formează chiftele, dă-le prin pesmet, unge-le subțire cu ulei.','pr'],['Gătește în coș, întoarce-le la jumătate.','af',190,14,'sunt aurii']]],
+ ['ti',35,'foc mediu',[['Fierbe și pasează cartofii, amestecă cu ceapa, mărarul și făina.','fi','mediu',20],['Formează chiftele și dă-le prin pesmet.','pr'],['Rumenește-le în tigaie cu puțin ulei.','ti','mediu',8,'4 min pe parte']]]]],
+g2:['gr',[
+ ['cu',35,'220 °C · tavă',[['Marinează puiul și pune-l pe frigărui.','pr','',30],['Coace pe grătarul cuptorului, întorcând o dată.','cu',220,18,'e rumenit și nu mai e roz'],['Servește cu tzatziki și lipii.','cr']]],
+ ['af',30,'200 °C',[['Marinează puiul și pune-l pe frigărui scurte.','pr','',30],['Gătește, întoarce la jumătate.','af',200,14,'nu mai e roz'],['Servește cu tzatziki și lipii.','cr']]]]],
+g6:['cu',[
+ ['af',25,'180 °C',[['Cartofii felii în coș, cu puțin ulei.','af',200,12],['Pune peștele cu lămâie și oregano deasupra.','pr'],['Mai gătește.','af',180,10,'se desface în fulgi']]]]],
+g7:['ti',[
+ ['cu',40,'200 °C · totul în tavă',[['Carnea fâșii și cartofii bețe în tavă, cu condimente.','pr'],['Coace, amestecă la jumătate.','cu',200,30,'carnea e rumenită'],['Pune în lipie cu legume și iaurt.','cr']]],
+ ['af',30,'200 °C',[['Cartofii bețe în coș.','af',200,18],['Apoi carnea fâșii, condimentată.','af',200,10,'e rumenită'],['Pune în lipie cu legume și iaurt.','cr']]]]],
+x4:['ti',[
+ ['cu',25,'200 °C',[['Peștele condimentat în tavă.','cu',200,12,'se desface în fulgi'],['Varza cu lime; pune totul în tortilla.','cr']]],
+ ['af',20,'190 °C',[['Peștele condimentat în coș.','af',190,9,'se desface în fulgi'],['Varza cu lime; pune totul în tortilla.','cr']]]]],
+f4:['ti',[
+ ['cu',45,'190 °C · tavă',[['Pune puiul în tavă, cu ceapa, smântâna și muștarul.','pr'],['Coace.','cu',190,35,'puiul nu mai e roz și sosul e aurit'],['Servește cu cartofi fierți.','cr']]]]],
+t15:['fi',[
+ ['ti',35,'prăjiți · clasic',[['Pregătește aluatul și formează gogoșile.','pr'],['Încinge uleiul (2 cm) în tigaie.','ti','mediu',4,'o bucățică de aluat sfârâie imediat'],['Prăjește-i pe ambele părți.','ti','mediu',6,'sunt aurii; scoate-i pe șervețel'],['Servește cu smântână și dulceață.','cr']]]]],
+a1:['ti',[
+ ['af',30,'200 °C',[['Pune orezul la fiert.','fi','mic',15],['Puiul cuburi, uns cu puțin ulei, în coș.','af',200,12,'e auriu'],['Amestecă puiul cu soia, mierea și ghimbirul fierte 2 minute.','ti','mediu',2]]]]],
+r30:['gr',[
+ ['cu',50,'220 °C · fără flacără',[['Înțeapă vinetele și coace-le întregi.','cu',220,40,'coaja e încrețită și sunt moi'],['Lasă-le la scurs și curăță-le.','pr','',10],['Toacă și amestecă cu uleiul, ceapa și lămâia.','cr']]],
+ ['af',40,'200 °C',[['Taie vinetele în jumătăți, înțeapă miezul.','pr'],['Gătește cu coaja în jos.','af',200,25,'miezul e moale'],['Scoate miezul cu lingura și toacă-l, apoi amestecă.','cr']]]]]
+};
+
+/* ===== src/rec37.js ===== */
+/* V7.37.0: rețete mai ușor de folosit – Ingrediente / Preparare, pași detaliați, variante (tigaie / cuptor / air fryer…), mod gătit pas cu pas, filtre după metodă, editor de pași */
+const RM={pr:['🔪','Pregătire'],fi:['🍲','Fiert'],ti:['🍳','Tigaie'],cu:['🔥','Cuptor'],in:['🥘','Înăbușit'],ab:['♨️','La abur'],gr:['🥩','Grătar'],af:['💨','Air fryer'],cr:['🥗','Fără gătit'],re:['🧊','La rece'],mx:['🌀','Blender']};
+const RMF=['ti','cu','fi','in','gr','af','ab','cr'],RMC=new Set(['fi','ti','cu','in','ab','gr','af']);
+let RC={rid:null,tab:'ing',v:{},mf:'',mfc:'',copy:null};
+const rdS=a=>({t:a[0],m:a[1]||'pr',h:a[2]??'',d:a[3]||0,ok:a[4]||'',tip:a[5]||''});
+function rdParse(t){const s=String(t||'').toLowerCase();let m='pr';
+ if(/cuptor|coace|°/.test(s))m='cu';else if(/abur/.test(s))m='ab';else if(/grătar|gratar|grill|frigăru/.test(s))m='gr';else if(/air ?fryer/.test(s))m='af';else if(/înăbuș|inabus/.test(s))m='in';
+ else if(/căle|cale[sș]|rumene|sote|prăje|praje|tigai|wok|caramel/.test(s))m='ti';else if(/fierb|fiert/.test(s))m='fi';else if(/blender|paseaz|mixeaz/.test(s))m='mx';else if(/la rece|frigider/.test(s))m='re';else if(/amestec|servește|serveste|presar|pune/.test(s))m='cr';
+ let d=0;const mm=s.match(/(\d+)\s*(?:[–-]\s*(\d+))?\s*(?:de\s*)?(min|or)/);if(mm){d=+(mm[2]||mm[1]);if(mm[3]==='or')d*=60}else if(/o oră|o ora/.test(s))d=60;
+ let h='';const tt=s.match(/(\d{3})\s*°/);if(tt)h=+tt[1];else{const f=s.match(/foc (mic|mediu|mare)/);if(f)h=f[1]}
+ return{t:String(t||''),m,h,d,ok:'',tip:''}}
+const rdMs=st=>[...new Set(st.map(s=>s.m).filter(m=>RMC.has(m)))];
+function rdOf(r,vk){const D=RDET[r.id];let b;
+ if(r.sd&&r.sd.length)b={prep:r.prep||0,tools:r.tools||'',st:r.sd.filter(s=>s&&String(s.t||'').trim()).map(s=>({...rdS([]),...s}))};
+ else if(D)b={prep:D[0],tools:D[1],st:D[2].map(rdS)};else b={prep:0,tools:'',st:(r.st||[]).map(rdParse)};
+ const V=!r.sd&&RVAR[r.id],m0=rdMs(b.st),def=V?V[0]:(m0[0]||'cr'),hd=st=>{const c=st.find(s=>RMC.has(s.m)&&s.h!=='');return c?(typeof c.h==='number'?c.h+' °C':'foc '+c.h):''};
+ const vars=[{k:def,t:r.t,sub:hd(b.st),st:b.st}];if(V)V[1].forEach(([k,t,sub,st])=>vars.push({k,t,sub,st:st.map(rdS)}));
+ const cur=vars.find(v=>v.k===vk)||vars[0],ms=rdMs(cur.st);
+ return{prep:b.prep,tools:(cur===vars[0]?String(b.tools||''):(VT[cur.k]||'')+', cuțit, tocător').split(',').map(x=>x.trim()).filter(Boolean),vars,cur,st:cur.st,t:cur.t,ms:ms.length?ms:['cr'],all:[...new Set(vars.flatMap(v=>{const x=rdMs(v.st);return x.length?x:['cr']}))]}}
+const rdDiff=(r,D)=>{const n=D.st.length,t=D.t||r.t;return t<=25&&n<=4?['🙂','Ușor']:t>=90||n>=7?['💪','Mai complex']:['👌','Mediu']};
+const VL={cu:'La cuptor',ti:'La tigaie',af:'Air fryer',fi:'Fiert',ab:'La abur',gr:'La grătar',in:'Înăbușit',cr:'Fără gătit'},VT={cu:'tavă, hârtie de copt',ti:'tigaie mare',af:'air fryer',gr:'grătar sau tigaie grill',ab:'oală cu sită pentru abur',fi:'oală',in:'cratiță cu capac'};
+const rsL=m=>m==='cr'?['🥣','Asamblare']:RM[m]||RM.pr;
+const rdHeat=s=>s.h===''||s.h==null?'':typeof s.h==='number'||/^\d+$/.test(s.h)?'🌡 '+s.h+' °C':'🔥 foc '+s.h;
+const rdFmt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+/* ingrediente folosite la un pas (după nume) */
+const RSTOP=new Set(['de','cu','la','sau','din','fara','dupa','gust','buc','mici','mari','mare','proaspat','conserva','congelat','congelata','integral','integrala','simplu','fiert','boabe','dulce','rosie','alba','alb','verde','negru','negre']);
+function rdIng(r,s){const T=' '+mnN(s.t)+' ',f=czF(r);return r.ing.filter(i=>mnN(i.n).split(' ').filter(w=>w.length>=3&&!RSTOP.has(w)).some(w=>{const st=w.length>5?w.slice(0,w.length-2):w.length>3?w.slice(0,w.length-1):w;return T.includes(' '+st)})).map(i=>[i.n,scQ(i.q,f)])}
+function rdHave(i){let it=null;try{it=iMatch(i.n)}catch(e){}if(it)return['ok','✓ ai '+iQd(it)];return mnHas(i.n)?['ok','✓ ai acasă']:['ms','lipsește · 🛒']}
+
+/* ---------- pagina rețetei ---------- */
+mnRecV=function(){const r=mnGet(mnR);if(!r){mnV='ret';return mnRetV()}try{iSync()}catch(e){}
+ if(RC.rid!==r.id){RC.rid=r.id;RC.tab='ing'}
+ const D=rdOf(r,RC.v[r.id]),f=czF(r),p=czPers(),fav=czFav().includes(r.id),[h,n]=mnCov(r),miss=n-h,[de,dl]=rdDiff(r,D),kd=CKK[ckKind(r.n,r.ing)]||CKK.mancare,note=(MN().rnote||{})[r.id];
+ const chips=`<span class="rc-c">⏱ ${rdFmt(D.t)}</span>${D.prep?`<span class="rc-c">🔪 ${D.prep} min pregătire</span>`:''}${D.ms.map(m=>`<span class="rc-c m">${RM[m][0]} ${RM[m][1]}</span>`).join('')}<span class="rc-c">${de} ${dl}</span>${r.tg.includes('desert')?'':`<span class="rc-c o">🧊 ține ${kd[2]} ${kd[2]===1?'zi':'zile'}</span>`}${r.tg.includes('post')?'<span class="rc-c g">🌿 de post</span>':''}`;
+ const ing=r.ing.map(i=>{const[c,t]=rdHave(i);return`<button class="rc-i ${c}" data-mnpan="${esc(i.n)}"><span class="rc-e">${iGuess(i.n).e}</span><span class="rc-in"><b>${esc(i.n)}</b><small>${esc(t)}</small></span><span class="rc-q">${esc(scQ(i.q,f))}</span></button>`}).join('');
+ const vars=D.vars.length>1?`<div class="rc-l">Cum vrei s-o faci?</div><div class="rc-vg">${D.vars.map(v=>`<button class="${v===D.cur?'on':''}" data-rcv="${v.k}"><span>${RM[v.k][0]}</span><b>${VL[v.k]||RM[v.k][1]}</b><small>${rdFmt(v.t)}${v.sub?' · '+esc(v.sub):''}</small></button>`).join('')}</div>`:'';
+ const steps=D.st.map((s,i)=>{const hh=rdHeat(s);return`<div class="rc-s"><span class="rc-no">${i+1}</span><div class="rc-sx"><p>${esc(s.t)}</p><div class="rc-tg">${s.m!=='pr'?`<span class="t-m">${rsL(s.m).join(' ')}</span>`:''}${hh?`<span class="t-f">${hh}</span>`:''}${s.d?`<span class="t-t">⏱ ${rdFmt(s.d)}</span>`:''}</div>${s.ok?`<div class="rc-ok">✓ Gata când: ${esc(s.ok)}</div>`:''}${s.tip?`<div class="rc-tip">💡 ${esc(s.tip)}</div>`:''}</div></div>`}).join('');
+ return`${mnSeg()}<div class="rc"><div class="rc-top"><button class="rc-x" data-mnback aria-label="Înapoi">‹</button><span></span><button class="rc-x" data-rcmore aria-label="Mai mult">⋯</button></div>
+ <div class="rc-hero"><span>${r.e}</span><button class="rc-fav" data-czfav="${r.id}" aria-label="Preferată">${fav?'❤️':'🤍'}</button></div>
+ <h2 class="rc-n">${esc(r.n)}</h2><div class="rc-cs">${chips}</div>
+ <div class="rc-p"><span>Pentru câți?<small>cantitățile se schimbă singure</small></span><button data-rcp="-1" aria-label="Mai puțini"${p<=1?' disabled':''}>−</button><b>${p}</b><button data-rcp="1" aria-label="Mai mulți"${p>=8?' disabled':''}>＋</button></div>
+ ${note?`<div class="rc-note"><b>📝 Data trecută${note.s?' · '+'★'.repeat(note.s)+'☆'.repeat(5-note.s):''}</b>${note.n?`<span>${esc(note.n)}</span>`:''}</div>`:''}
+ <div class="rc-tabs"><button class="${RC.tab==='ing'?'on':''}" data-rctab="ing">🥕 Ingrediente · ${h}/${n}</button><button class="${RC.tab==='prep'?'on':''}" data-rctab="prep">👩‍🍳 Preparare · ${D.st.length}</button></div>
+ ${RC.tab==='ing'?`<div class="rc-card">${ing}</div>${miss?`<button class="rc-ls" data-czls="${r.id}">🛒 Pune pe listă ce lipsește (${miss})</button>`:'<div class="rc-all">✅ Ai tot ce-ți trebuie</div>'}<small class="mu rc-hint">Văd singur ce ai în stoc. Atinge un produs dacă îl ai, dar nu e trecut în stoc.</small>`
+ :`${vars}${D.tools.length?`<div class="rc-card rc-tools"><div class="rc-l">🧰 Îți trebuie</div><div>${D.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}<div class="rc-card">${steps||'<p class="mu">Nu sunt pași scriși.</p>'}</div>`}
+ <div class="rc-ft"><button class="rc-go" data-rcgo>👩‍🍳 Începe${D.vars.length>1?' · '+(VL[D.cur.k]||'').toLowerCase():' să gătești'}</button><button class="rc-sq" data-rcpl aria-label="Pune în plan">📅</button></div></div>`};
+
+/* foi mici (⋯ și 📅) */
+function rcSheet(idn,html,onClick){let el=document.getElementById(idn);if(el)el.remove();el=document.createElement('div');el.id=idn;el.className='ivpm';el.innerHTML=`<div class="ivpb b36s ias-b">${html}</div>`;document.body.appendChild(el);
+ el.addEventListener('click',e=>{if(e.target===el){el.remove();return}const b=e.target.closest('button');if(!b)return;if('rcshx'in b.dataset){el.remove();return}onClick(b,el)});return el}
+function rcFire(attr,val){const a=document.createElement('button');a.dataset[attr]=val==null?'':val;a.hidden=true;document.body.appendChild(a);a.click();a.remove()}
+function rcMore(){const r=mnGet(mnR);if(!r)return;const fav=czFav().includes(r.id),[h,n]=mnCov(r);
+ rcSheet('rcms',`<div class="ias-h"><span class="ias-e">${r.e}</span><span class="ias-t"><b>${esc(r.n)}</b><small>${n-h?'lipsesc '+(n-h):'ai tot'} · ${r.t} min</small></span><button type="button" class="b36cl" data-rcshx aria-label="Închide">✕</button></div>
+ <div class="ias-g"><button type="button" class="pri" data-f="ckrec|${r.id}"><b>🍲</b>Am gătit-o deja<br><small>scad din stoc</small></button><button type="button" data-f="mncook|"><b>🍽</b>Am mâncat-o<br><small>doar trece ca masă</small></button>
+ <button type="button" data-f="czls|${r.id}"${n-h?'':' disabled'}><b>🛒</b>Pune pe listă ce lipsește</button><button type="button" data-f="czfav|${r.id}"><b>${fav?'💔':'❤️'}</b>${fav?'Scoate de la preferate':'La preferate'}</button>
+ ${r.lib?`<button type="button" data-f="mncopy|"><b>📝</b>Copiază și modifică</button>`:`<button type="button" data-f="mnedit|"><b>✏️</b>Modifică</button><button type="button" class="red" data-f="mndel|"><b>🗑</b>Șterge rețeta</button>`}</div>`,(b,el)=>{const[a,v]=(b.dataset.f||'').split('|');if(!a)return;el.remove();rcFire(a,v)})}
+function rcPlan(){const r=mnGet(mnR);if(!r)return;const t=today(),DN=['dum.','lun.','mar.','mie.','joi','vin.','sâm.'],hr=+nowT().slice(0,2),S={d:t,s:r.sl.includes('cina')&&hr>=15?'cina':r.sl.includes('pranz')?'pranz':(r.sl[0]==='gust'?'pranz':r.sl[0]),ls:1};
+ const R=()=>{const[h,n]=mnCov(r),el=rcSheet('rcpl',`<div class="b36h"><button type="button" class="b36cl" data-rcshx aria-label="Închide">✕</button><h2>📅 Pune în plan</h2></div><div class="mu" style="margin:-2px 0 4px">${r.e} ${esc(r.n)}</div>
+ <div class="b36l">Când</div><div class="rc-dg">${[0,1,2,3,4,5,6].map(i=>{const x=addD(t,i);return`<button type="button" class="${S.d===x?'on':''}" data-pd="${x}">${i===0?'Azi':i===1?'Mâine':DN[new Date(x+'T12:00').getDay()]}<small>${x.slice(8)}.${x.slice(5,7)}</small></button>`}).join('')}</div>
+ <div class="b36l">La ce masă</div><div class="b36seg">${MSL.map(([k,l])=>`<button type="button" class="${S.s===k?'on':''}" data-ps="${k}">${l}</button>`).join('')}</div>
+ ${n-h?`<div class="rc-all o">🛒 Ce lipsește (${n-h}) apare singur pe lista de cumpărături</div>`:'<div class="rc-all">✅ Ai tot ce-ți trebuie</div>'}
+ <button type="button" class="b36go" data-psv>📅 Pune în plan</button>`,(b,el)=>{const d=b.dataset;if(d.pd){S.d=d.pd;R();return}if(d.ps){S.s=d.ps;R();return}
+  if('psv'in d){const m=MN(),P=m.plan[S.d]=m.plan[S.d]||{};P[S.s]={rid:r.id,fixed:1};const k=n-h;
+   save();el.remove();render();toast('📅 '+(S.d===t?'Azi':fmtD(S.d))+' · '+(MSL.find(x=>x[0]===S.s)||[,''])[1]+(k?' · '+k+' pe listă':''))}})};R()}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rcp],[data-rctab],[data-rcv],[data-rcmore],[data-rcpl],[data-rcgo]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const d=b.dataset,r=mnGet(mnR);if(!r)return;
+ if(d.rcp){const m=MN();m.set.pers=Math.max(1,Math.min(8,czPers()+(+d.rcp)));save();render();return}
+ if(d.rctab){RC.tab=d.rctab;render();return}
+ if(d.rcv){RC.v[r.id]=d.rcv;render();return}
+ if('rcmore'in d){rcMore();return}if('rcpl'in d){rcPlan();return}if('rcgo'in d)ckmOpen(r)},true);
+/* copiază și modifică → păstrează pașii detaliați */
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mncopy]');if(!b)return;const r=mnGet(mnR);if(r){const D=rdOf(r,RC.v[r.id]);RC.copy={st:D.st.map(s=>({...s})),prep:D.prep,tools:D.tools.join(', '),t:D.t}}},true);
+
+/* ---------- mod gătit pas cu pas ---------- */
+let CKM=null;
+function ckmOpen(r){const D=rdOf(r,RC.v[r.id]);CKM={rid:r.id,D,i:0,T:[],fin:0,s:((MN().rnote||{})[r.id]||{}).s||0,n:'',alarm:null};ckmWake(1);ckmR();ckmTick()}
+function ckmWake(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(l=>{if(CKM)CKM.wl=l;else l.release()}).catch(()=>{})}else if(!on&&CKM&&CKM.wl){CKM.wl.release();CKM.wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(CKM&&document.visibilityState==='visible')ckmWake(1)});
+const ckmLeft=t=>Math.max(0,Math.round(((t.pause!=null?t.pause:t.end-Date.now()))/1000));
+const ckmMS=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function ckmBeep(){try{const a=CKM&&CKM.ac;if(!a)return;[0,.35,.7].forEach(o=>{const g=a.createGain(),os=a.createOscillator();os.type='sine';os.frequency.value=880;g.gain.setValueAtTime(.0001,a.currentTime+o);g.gain.exponentialRampToValueAtTime(.4,a.currentTime+o+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+o+.28);os.connect(g);g.connect(a.destination);os.start(a.currentTime+o);os.stop(a.currentTime+o+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([400,150,400])}catch(e){}}
+function ckmTick(){if(!CKM)return;let ch=0;CKM.T.forEach(t=>{const l=ckmLeft(t);document.querySelectorAll(`[data-ckv="${t.id}"]`).forEach(x=>x.textContent=ckmMS(l));document.querySelectorAll(`[data-ckr="${t.id}"]`).forEach(x=>x.style.setProperty('--p',Math.round((1-l/t.dur)*100)));
+  if(l<=0&&!t.done){t.done=1;ch=1;CKM.alarm=t.id;t.ring=Date.now()}if(t.done&&CKM.alarm===t.id&&Date.now()-t.ring<60000&&(!t.lb||Date.now()-t.lb>2200)){t.lb=Date.now();ckmBeep()}});
+ if(ch)ckmR();clearTimeout(CKM.to);CKM.to=setTimeout(ckmTick,500)}
+function ckmClose(){if(!CKM)return;if(CKM.T.some(t=>!t.done)&&!confirm('Închizi modul gătit? Minutarele se opresc.'))return;ckmSaveNote();ckmWake(0);clearTimeout(CKM.to);try{CKM.ac&&CKM.ac.close()}catch(e){}CKM=null;const el=document.getElementById('ckmode');if(el)el.remove();render()}
+function ckmSaveNote(){if(!CKM||!CKM.fin)return;const ta=document.getElementById('cknote');if(ta)CKM.n=ta.value.trim();if(CKM.s||CKM.n){const m=MN();m.rnote=m.rnote||{};const o=m.rnote[CKM.rid]||{};m.rnote[CKM.rid]={s:CKM.s||o.s||0,n:CKM.n||o.n||'',at:today()};save()}}
+function ckmR(){if(!CKM)return;const r=mnGet(CKM.rid);if(!r){ckmClose();return}let el=document.getElementById('ckmode');if(!el){el=document.createElement('div');el.id='ckmode';document.body.appendChild(el)}
+ const D=CKM.D,N=D.st.length,i=CKM.i,s=D.st[i],p=czPers(),al=CKM.alarm&&CKM.T.find(t=>t.id===CKM.alarm);
+ const bar=CKM.T.filter(t=>!t.done||t.id===CKM.alarm).map(t=>`<button class="ck-tb${t.done?' al':''}" data-ckgo="${t.step}"><b>⏱</b> Pasul ${t.step+1} · <span data-ckv="${t.id}">${ckmMS(ckmLeft(t))}</span></button>`).join('');
+ const head=`<div class="ck-h"><button class="ck-x" data-ckx aria-label="Închide">✕</button><b>${esc(r.n)} · pentru ${p}</b></div><div class="ck-pr">${D.st.map((_,k)=>`<i class="${k<i||CKM.fin?'f':k===i?'c':''}"></i>`).join('')}</div>${bar?`<div class="ck-bar">${bar}</div>`:''}${al?`<div class="ck-al"><b>⏰ Gata: pasul ${al.step+1}</b><span>${esc(D.st[al.step]?D.st[al.step].ok||'verifică mâncarea':'')}</span><button data-ckok="${al.id}">OK</button></div>`:''}`;
+ if(CKM.fin){const fav=czFav().includes(r.id);el.innerHTML=`${head}<div class="ck-b"><div class="ck-fin"><div>${r.e}</div><h2>Gata! Poftă bună</h2><p>${rdFmt(D.t)} · pentru ${p} · ${N} pași</p></div>
+  <button class="ck-big" data-ckdone>🍲 Am gătit-o · scad din stoc</button><small class="ck-mu">Se deschide „Am gătit” cu ingredientele deja puse.</small>
+  <div class="ck-l">Cum a ieșit?</div><div class="ck-st">${[1,2,3,4,5].map(k=>`<button data-ckst="${k}" aria-label="${k} stele">${k<=CKM.s?'★':'☆'}</button>`).join('')}</div>
+  <textarea id="cknote" class="ck-note" rows="3" placeholder="📝 Data viitoare: mai puțină sare, mai mult usturoi…">${esc(CKM.n||((MN().rnote||{})[r.id]||{}).n||'')}</textarea>
+  <div class="ck-row"><button class="ck-sec" data-ckfav>${fav?'❤️ E la preferate':'🤍 La preferate'}</button><button class="ck-sec" data-ckx>Închide</button></div></div>`;return}
+ const T=CKM.T.find(t=>t.step===i&&!t.done),Td=CKM.T.find(t=>t.step===i&&t.done),ing=rdIng(r,s),hh=rdHeat(s);
+ el.innerHTML=`${head}<div class="ck-b"><div class="ck-n">Pasul ${i+1} din ${N} · ${rsL(s.m).join(' ')}</div><div class="ck-t">${esc(s.t)}</div>
+ ${hh||s.ok?`<div class="ck-bd">${hh?`<span>${hh}</span>`:''}${s.d&&!T?`<span>⏱ ${rdFmt(s.d)}</span>`:''}</div>`:''}
+ ${ing.length?`<div class="ck-g"><div class="ck-l">Folosești acum</div>${ing.map(([n2,q])=>`<div><span>${iGuess(n2).e} ${esc(n2)}</span><b>${esc(q)}</b></div>`).join('')}</div>`:''}
+ ${s.ok?`<div class="ck-ok">✓ Gata când: ${esc(s.ok)}</div>`:''}${s.tip?`<div class="ck-tip">💡 ${esc(s.tip)}</div>`:''}
+ ${T?`<div class="ck-ring" data-ckr="${T.id}" style="--p:${Math.round((1-ckmLeft(T)/T.dur)*100)}"><div><b data-ckv="${T.id}">${ckmMS(ckmLeft(T))}</b><small>din ${ckmMS(T.dur)}</small></div></div><div class="ck-tc"><button data-ckpz="${T.id}">${T.pause!=null?'▶ Reia':'⏸ Pauză'}</button><button data-ckpl="${T.id}">＋1 min</button><button data-ckstop="${T.id}">⏹ Oprește</button></div>`
+  :s.d?`<button class="ck-tm" data-ckts="${i}">⏱ ${Td?'Pornește din nou':'Pornește'} ${ckmMS(s.d*60)}</button>`:`<button class="ck-tm2" data-ckts="${i}" data-ckask>⏱ Minutar pentru pasul ăsta</button>`}
+ ${i===0?`<div class="ck-mu">☀️ Ecranul rămâne aprins cât gătești${navigator.wakeLock?'':' (dacă telefonul permite)'}</div>`:''}</div>
+ <div class="ck-nav"><button class="ck-pv" data-ckp${i===0?' disabled':''} aria-label="Pasul anterior">◀</button><button class="ck-nx" data-ckn>${i===N-1?'✓ Gata':'Următorul ▶'}</button></div>`}
+document.addEventListener('click',e=>{const el=document.getElementById('ckmode');if(!el||!CKM||!el.contains(e.target))return;const b=e.target.closest('button');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const d=b.dataset,D=CKM.D;
+ if(!CKM.ac){try{const A=window.AudioContext||window.webkitAudioContext;if(A)CKM.ac=new A()}catch(_){}}else if(CKM.ac.state==='suspended')try{CKM.ac.resume()}catch(_){}
+ if('ckx'in d){ckmClose();return}
+ if('ckn'in d){if(CKM.i<D.st.length-1){CKM.i++;ckmR();el.querySelector('.ck-b').scrollTop=0}else{CKM.fin=1;ckmR()}return}
+ if('ckp'in d){if(CKM.fin){CKM.fin=0}else if(CKM.i>0)CKM.i--;ckmR();return}
+ if(d.ckgo!=null){CKM.fin=0;CKM.i=+d.ckgo;ckmR();return}
+ if(d.ckts!=null){const k=+d.ckts,s=D.st[k];let m=s.d;if('ckask'in d){const v=prompt('Câte minute?','5');if(v==null)return;m=Math.max(1,Math.min(600,parseInt(v,10)||0));if(!m)return}CKM.T=CKM.T.filter(t=>!(t.step===k&&t.done));const dur=m*60;CKM.T.push({id:'t'+Date.now(),step:k,dur,end:Date.now()+dur*1000});ckmR();return}
+ const t=CKM.T.find(x=>x.id===(d.ckpz||d.ckpl||d.ckstop||d.ckok));
+ if(d.ckpz&&t){if(t.pause!=null){t.end=Date.now()+t.pause;t.pause=null}else t.pause=t.end-Date.now();ckmR();return}
+ if(d.ckpl&&t){if(t.pause!=null)t.pause+=60000;else t.end+=60000;t.dur+=60;ckmR();return}
+ if(d.ckstop&&t){CKM.T=CKM.T.filter(x=>x!==t);if(CKM.alarm===t.id)CKM.alarm=null;ckmR();return}
+ if(d.ckok&&t){CKM.alarm=null;CKM.T=CKM.T.filter(x=>x!==t);ckmR();return}
+ if(d.ckst){CKM.s=+d.ckst;const ta=document.getElementById('cknote');if(ta)CKM.n=ta.value;ckmR();return}
+ if('ckfav'in d){const F=czFav(),k=F.indexOf(CKM.rid);k<0?F.push(CKM.rid):F.splice(k,1);save();const ta=document.getElementById('cknote');if(ta)CKM.n=ta.value;ckmR();return}
+ if('ckdone'in d){const rid=CKM.rid;ckmSaveNote();ckmWake(0);clearTimeout(CKM.to);CKM=null;el.remove();render();setTimeout(()=>ck34Open({rid}),60)}},true);
+
+/* ---------- liste: filtre după cum gătești ---------- */
+const rcMsOf=r=>{try{return rdOf(r).all}catch(e){return['cr']}};
+const rcChips=(cur,attr)=>`<div class="rc-mf"><button class="${cur?'':'on'}" data-${attr}="">Toate</button>${RMF.map(k=>`<button class="${cur===k?'on':''}" data-${attr}="${k}">${RM[k][0]} ${k==='cr'?'Fără gătit':RM[k][1]}</button>`).join('')}</div>`;
+const rcIco=r=>{const D=rdOf(r);return D.all.map(m=>RM[m][0]).join('')};
+{const _r=mnRetV;mnRetV=function(){if(mnQ||mnF)return _r.apply(this,arguments);
+ if(!mnCz&&RC.mf){const k=RC.mf,L=mnAll().filter(r=>rcMsOf(r).includes(k)).sort((a,b)=>{const ca=mnCov(a),cb=mnCov(b);return(ca[1]-ca[0])-(cb[1]-cb[0])||a.t-b.t});
+  return`${mnSeg()}<div class="card czt"><button class="btn s m" data-rcmf="">‹ Bucătării</button><h2>${RM[k][0]} ${k==='cr'?'Fără gătit':RM[k][1]}</h2><small class="mu">${L.length} rețete · ordonate după ce ai în frigider · pentru ${czPers()} ${czPers()===1?'persoană':'persoane'}</small>${rcChips(k,'rcmf')}</div>
+  <div class="card mnrl">${L.map(r=>{const[h,n]=mnCov(r),ms=n-h,fav=(MN().fav||[]).includes(r.id),D=rdOf(r),v=D.vars.find(x=>x.k===k);return`<button class="mnrc" data-mnrec="${r.id}" data-rcvk="${v&&v!==D.vars[0]?k:''}"><span class="mne">${r.e}</span><span><b>${fav?'❤️ ':''}${esc(r.n)}</b><small>${rdFmt(v?v.t:r.t)} · ${rcIco(r)}${D.vars.length>1?' · '+D.vars.length+' feluri':''}</small></span><span class="czcv ${ms===0?'ok':ms<=2?'o':'r'}">${ms===0?'ai tot':ms===1?'lipsește 1':'lipsesc '+ms}<i style="width:${Math.round(h/n*100)}%"></i></span></button>`}).join('')||'<div class="empty">Nicio rețetă aici încă.</div>'}</div>`}
+ const h=_r.apply(this,arguments);const X=document.createElement('div');X.innerHTML=h;
+ if(!mnCz){const g=X.querySelector('.czg');if(g)g.insertAdjacentHTML('beforebegin',`<div class="czh">🍳 Cum gătești?</div><div class="card rc-mfc">${rcChips('','rcmf').replace(' class="on" data-rcmf=""',' data-rcmf="" hidden')}</div>`)}
+ else{const c=X.querySelector('.czt');if(c)c.insertAdjacentHTML('beforeend',rcChips(RC.mfc,'rcmfc'));
+  X.querySelectorAll('.mnrc[data-mnrec]').forEach(b=>{const r=mnGet(b.dataset.mnrec);if(!r)return;if(RC.mfc&&!rcMsOf(r).includes(RC.mfc)){b.remove();return}const D=rdOf(r),v=RC.mfc&&D.vars.find(x=>x.k===RC.mfc);if(v&&v!==D.vars[0])b.dataset.rcvk=RC.mfc;const sm=b.querySelector('small');if(sm)sm.insertAdjacentText('beforeend',' · '+rcIco(r)+(D.vars.length>1?' · '+D.vars.length+' feluri':''))});
+  const l=X.querySelector('.mnrl');if(l&&!l.querySelector('.mnrc'))l.innerHTML='<div class="empty">Nicio rețetă cu metoda asta aici. Alege „Toate”.</div>'}
+ return X.innerHTML}}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rcmf],[data-rcmfc],[data-cz],[data-mnrec]');if(!b)return;const d=b.dataset;
+ if(d.mnrec&&d.rcvk){RC.v[d.mnrec]=d.rcvk;return}if(d.mnrec)return;
+ if(d.cz!=null){RC.mf='';RC.mfc='';return}
+ e.stopImmediatePropagation();e.preventDefault();if(d.rcmf!=null){RC.mf=d.rcmf;mnCz='';mnV='ret';render();scrollTo(0,0);return}if(d.rcmfc!=null){RC.mfc=d.rcmfc;render()}},true);
+
+/* ---------- editor: fiecare pas cu metodă, foc, timp, gata când, sfat ---------- */
+const RSE=['pr','fi','ti','cu','in','af','ab','gr','cr','re'];
+{const _e=mnEditV;mnEditV=function(){const r=mnEd;if(r&&!r.sd){if(RC.copy){r.sd=RC.copy.st;r.prep=RC.copy.prep;r.tools=RC.copy.tools;r.t=RC.copy.t||r.t;RC.copy=null}else r.sd=(r.st||[]).map(rdParse)}if(r&&!r.sd.length)r.sd=[rdS([''])];
+ const h=_e.apply(this,arguments),S=r?r.sd:[];
+ const ed=`<div class="w rse-w"><small class="mu">Pașii (fiecare cu cum, foc, timp)</small><textarea name="st" hidden></textarea><div id="rse">${S.map((s,i)=>`<div class="rse"><div class="rse-h"><b>${i+1}</b><textarea class="rse-t" rows="2" placeholder="Ce faci (ex. Călește ceapa până e moale)">${esc(s.t||'')}</textarea><button type="button" class="b36del" data-rsx="${i}" aria-label="Șterge pasul">✕</button></div>
+  <div class="rse-c">${RSE.map(m=>`<button type="button" class="${s.m===m?'on':''}" data-rsm="${i}|${m}">${rsL(m).join(' ')}</button>`).join('')}</div>
+  ${['cu','af'].includes(s.m)?`<label class="rse-l">🌡 Temperatura (°C)<input class="rse-h2" type="number" inputmode="numeric" value="${typeof s.h==='number'||/^\d+$/.test(s.h)?s.h:''}" placeholder="ex. 200"></label>`:['fi','ti','in','ab','gr'].includes(s.m)?`<div class="rse-c rse-f">${['mic','mediu','mare'].map(x=>`<button type="button" class="${s.h===x?'on':''}" data-rsh="${i}|${x}">🔥 Foc ${x}</button>`).join('')}</div>`:''}
+  <div class="rse-r"><label>⏱ Minute<input class="rse-d" type="number" inputmode="numeric" value="${s.d||''}" placeholder="0"></label><label>✓ Gata când<input class="rse-ok" value="${esc(s.ok||'')}" placeholder="ex. e aurie"></label></div>
+  <label class="rse-l">💡 Sfat<input class="rse-tip" value="${esc(s.tip||'')}" placeholder="opțional"></label></div>`).join('')}</div><button type="button" class="btn s m" data-rsa>＋ Pas</button></div>
+  <label>🔪 Minute pregătire<input name="prep" type="number" inputmode="numeric" value="${r&&r.prep||''}"></label><label class="w">🧰 Ustensile<input name="tools" value="${esc(r&&r.tools||'')}" placeholder="ex. tigaie, tavă, oală mare"></label>`;
+ return h.replace(/<label class="w">Pași \(câte unul pe rând\)<textarea name="st"[^>]*>[\s\S]*?<\/textarea><\/label>/,ed)}}
+{const _re=mnReadEd;mnReadEd=function(){_re.apply(this,arguments);const f=document.getElementById('mnef');if(!f||!mnEd||!f.querySelector('#rse'))return;const O=mnEd.sd||[];
+ mnEd.sd=[...f.querySelectorAll('.rse')].map((x,i)=>{const o=O[i]||rdS(['']),h2=x.querySelector('.rse-h2');return{t:x.querySelector('.rse-t').value.trim(),m:o.m||'pr',h:h2?(+h2.value||''):(typeof o.h==='string'?o.h:''),d:Math.max(0,+(x.querySelector('.rse-d').value)||0),ok:x.querySelector('.rse-ok').value.trim(),tip:x.querySelector('.rse-tip').value.trim()}});
+ mnEd.st=mnEd.sd.map(s=>s.t).filter(Boolean);const pp=f.querySelector('[name=prep]'),tt=f.querySelector('[name=tools]');if(pp)mnEd.prep=Math.max(0,+pp.value||0);if(tt)mnEd.tools=tt.value.trim()}}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rsm],[data-rsh],[data-rsx],[data-rsa]');if(!b||!mnEd)return;e.stopImmediatePropagation();e.preventDefault();mnReadEd();const d=b.dataset,S=mnEd.sd;
+ if(d.rsm){const[i,m]=d.rsm.split('|');const s=S[+i];if(s){if(s.m!==m){s.m=m;s.h=m==='cu'?200:m==='af'?190:['fi','ti','in','ab','gr'].includes(m)?'mediu':''}}}
+ else if(d.rsh){const[i,h]=d.rsh.split('|');if(S[+i])S[+i].h=h}
+ else if(d.rsx!=null){S.splice(+d.rsx,1);if(!S.length)S.push(rdS(['']))}
+ else if('rsa'in d)S.push(rdS(['']));
+ const y=scrollY;render();scrollTo(0,y);if('rsa'in d){const L=document.querySelectorAll('.rse-t');if(L.length)L[L.length-1].focus()}},true);
 
 /* ===== src/main.js ===== */
 /* Tensiunea Mea · evenimente, formulare, export, pornire */

@@ -242,3 +242,6 @@ body.shh #fab,body.shh #dial{display:none!important}
 .bgt .pinsw{width:54px;height:32px;border-radius:16px}
 .bgt .pinsw:after{width:26px;height:26px}
 .bgt .pinsw.on:after{left:25px}
+
+/* V7.37 mod gătit: ascunde bara de jos */
+body.ckf #nv,body.ckf .fab,body.ckf #fab{display:none!important}
