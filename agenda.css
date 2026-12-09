@@ -306,3 +306,8 @@ html[data-m=dark] .bthero,html[data-dk] .bthero{box-shadow:none}
 .btqa button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;letter-spacing:-.1px}
 .btqa button b{position:relative}
 .btqa button b em{position:absolute;right:-6px;top:-4px;font-style:normal;font-size:11px;font-weight:900;background:var(--a2,#2563eb);color:#fff;border-radius:9px;padding:2px 5px;line-height:1.1;border:2px solid var(--card,#fff)}
+body.fabx #fab,body.fabx #dial{display:none!important}
+.btwide{width:100%;margin-top:12px;border:0;border-radius:22px;background:var(--btt);color:var(--tx);display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left;cursor:pointer;min-height:84px}
+.btwide i{font-style:normal;font-size:38px;line-height:1;flex:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.btwide span{flex:1;min-width:0}.btwide b{display:block;font-size:16.5px;font-weight:800;color:var(--tx)}.btwide small{display:block;font-size:13.5px;color:var(--mu);margin-top:3px;line-height:1.35}
+.btwide em{font-style:normal;font-size:24px;color:var(--mu);flex:none}

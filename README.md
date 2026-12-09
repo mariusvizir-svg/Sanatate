@@ -472,3 +472,12 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Bara de jos: Acasă · Buget · Sănătate · Toate. Ecranul nou „Toate”: 12 plăci mari (Tensiune, Pastile, Programări, Mâncare, Stoc, Rețete, Cumpărături, Buget, Bonuri, Dosar, Rapoarte, Setări) cu buline pentru ce cere atenție, „Mai multe” (Analize, Activitate, Meniu, Economii, Datorii, Urgență) și „Obiectivele tale”.
 - Setările se deschid din placa ⚙️ Setări, cu „‹ Toate” pentru întoarcere.
 - Merge cu toate stilurile, culorile și modul întunecat.
+
+## V7.39.0
+- Rețete → sus e câmpul „🥕 Ce ai sau ce vrei să găsești?”. Scrii cu virgulă (paste, dovlecel, ceapă, usturoi, sos roșii), apeși Enter sau dictezi (🎤 sau microfonul tastaturii). Fiecare ingredient devine o bulă mare; ✕ sau ⌫ o scoate. Cât scrii apar sugestii (ingrediente și rețete), iar dedesubt „＋ Adaugă din ce ai în stoc” (⏳ = expiră curând).
+- „🔍 Arată rețetele (N)”: întâi „✅ Poți face acum”, apoi „🛒 Îți lipsește puțin”. La fiecare rețetă: bife verzi la ce ai scris, „lipsește X” în roșu, condimentele (busuioc, chili…) ca „opțional”, timpul și metoda. Comutatoare: „și unde lipsesc 1–2” și „🌿 De post”.
+- Înțelege nume diferite pentru același lucru: paste = spaghete / penne / fusilli, sos roșii = pasată / bulion / roșii din conservă, pui = piept / pulpe. Dovlecelul nu se mai confundă cu dovleacul.
+- „✨ Rețeta ta din toate N”: dacă nicio rețetă nu le folosește pe toate, îți face una exact din ce ai scris (paste, orez, cartofi, ouă, pește, ton, linte, fasole, năut, carne, legume, salată), cu pași, foc, minute și „gata când”. Nu se salvează singură: o păstrezi cu ⭐ (sau rămâne dacă începi s-o gătești, o pui în plan sau pe listă).
+- Rețeta deschisă din listă arată „✓ ai scris că ai”, iar „Pune pe listă ce lipsește” pune doar ce chiar lipsește.
+- Intrări noi: Azi → „🥕 Am niște ingrediente — ce gătesc?”, Toate → placa lată „🥕 Ce gătesc din ce am?”, Stoc → la orice produs „🍳 Ce gătesc cu …?”.
+- ＋ plutitor nu mai acoperă butoanele de jos pe paginile de rețete.

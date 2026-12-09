@@ -213,7 +213,7 @@ NAV=[['home','Acasă'],['add','Tensiune'],['meds','Pastile'],['life','Activitate
 IC=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
 ICON={menu:IC('<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'),food:IC('<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M16 3c-2 2-2 7 0 9v9"/>'),life:IC('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),dosar:IC('<path d="M4 4h10l6 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v6h6"/><path d="M9 15h6M12 12v6"/>'),home:IC('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),add:IC('<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5H17"/>'),hist:IC('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'),meds:IC('<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.2l5 7.6" transform="rotate(0)"/>'),rep:IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),set:IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 let histMode='bp',histDays=30,planDate=today(),snaps=[],snapsKey='',stor=null,healthRes=null;
-const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.38.0',
+const DISC='Aplicația ajută la ținerea evidenței și nu înlocuiește medicul. Nu schimba tratamentul pe baza ei fără acordul medicului. · V7.39.0',
 CRISIS='Valoare foarte mare (≥ 180/120 mmHg). Stai jos, liniștit, și măsoară din nou după 5 minute. Dacă valoarea se menține sau ai dureri în piept, lipsă de aer, slăbiciune, tulburări de vorbire sau de vedere, sună la 112. Anunță medicul.';
 const onboard=()=>`<div class="card"><h2>Bun venit 👋</h2><p class="mu" style="margin-top:0">Adaugă primul pacient (tu sau o rudă). Poți avea mai mulți pacienți, fiecare cu propriile măsurători, pastile și rapoarte. Datele rămân doar pe acest telefon.</p><form id="pf" class="form"><label>Prenume<input name="first" required placeholder="ex. Maria"></label><label>Nume<input name="last" placeholder="ex. Popescu"></label><label>Sex<select name="sex"><option value="">—</option><option value="M">Masculin</option><option value="F">Feminin</option></select></label><label>Data nașterii<input name="born" type="date"></label><label>Înălțime (cm)<input name="height" type="number" inputmode="numeric"></label><label>Greutate (kg)<input name="weight" type="number" step="0.1" inputmode="decimal"></label><label>Țintă sistolică<input name="sys" type="number" value="130" min="90" max="180" inputmode="numeric"></label><label>Țintă diastolică<input name="dia" type="number" value="80" min="50" max="110" inputmode="numeric"></label><div class="w"><button class="btn">Începe</button></div></form><small class="mu" style="display:block;margin-top:10px">${DISC}</small></div>`;
 const doseRows=(sl,d)=>sl.length?sl.map(s=>{const st=state(s),[lb,cl]=ST[st],k=`${s.m.id}|${s.t}|${s.d}`,i=intakeOf(s);
@@ -2530,7 +2530,7 @@ function iasR(){const it=INV().find(x=>x.id===(IAS&&IAS.id));let el=document.get
  <div class="b36l">Ce faci cu el?</div>
  <div class="ias-g"><button type="button" class="pri${IAS.use?' on':''}" data-iasa="use"><b>🍴</b>Am folosit din el</button><button type="button" class="red" data-iasa="fin"><b>✅</b>S-a terminat</button></div>${use}
  <div class="ias-g"><button type="button" data-iasa="shop"${inL?' disabled':''}><b>🛒</b>${inL?'E pe listă':'Pune pe listă'}</button><button type="button" data-iasa="op"><b>${it.o?'🔒':'🔓'}</b>${it.o?'Nu e desfăcut':'L-am desfăcut'}</button>
- <button type="button" class="${IAS.mv?'on':''}" data-iasa="mv"><b>📦</b>Mută (${esc(z[2].replace('Frigider · ','').replace('Ușa frigiderului','ușă'))})</button><button type="button" data-iasa="ed"><b>✏️</b>Modifică</button></div>
+ <button type="button" class="${IAS.mv?'on':''}" data-iasa="mv"><b>📦</b>Mută (${esc(z[2].replace('Frigider · ','').replace('Ușa frigiderului','ușă'))})</button><button type="button" data-iasa="ed"><b>✏️</b>Modifică</button><button type="button" class="ias-cook" data-iasa="cook"><b>🍳</b>Ce gătesc cu ${esc(hvLc(it.n))}?</button></div>
  ${IAS.mv?`<div class="ias-z">${IZ.map(([k,e,n])=>`<button type="button" class="${it.z===k?'on':''}" data-iasz="${k}">${e} ${esc(n.replace('Frigider · ','').replace('Ușa frigiderului','Ușă'))}</button>`).join('')}</div>`:''}</div>`}
 const iasClose=()=>{const el=document.getElementById('ias');if(el)el.remove();IAS=null};
 window.addEventListener('click',e=>{const el=document.getElementById('ias');if(!el||!IAS)return;if(e.target===el){iasClose();return}if(!el.contains(e.target))return;const b=e.target.closest('button');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
@@ -2546,6 +2546,7 @@ window.addEventListener('click',e=>{const el=document.getElementById('ias');if(!
  if(d.iasa==='shop'){const m=MN();if(!m.shopX.some(x=>mnN(x.n)===mnN(it.n))){m.shopX.push({id:id(),n:it.n,q:'',src:'stoc'});delete m.shopHide[mnN(it.n)]}save();iasClose();render();toast('🛒 '+it.n+' pe listă');return}
  if(d.iasa==='op'){iasClose();iOpenT(it);iasLog('open','🔓 Desfăcut / sigilat',S0);save();return}
  if(d.iasa==='ed'){iasClose();setTimeout(()=>iForm(it),60);return}
+ if(d.iasa==='cook'){iasClose();hvOpen([hvLc(it.n)],1);return}
  if(d.iasz){it.z=d.iasz;if(d.iasz==='cg'){it.x=addD(today(),90);it.est=1}try{iSync()}catch(_){}iasLog('edit','📦 Mutat',S0);save();iasClose();render();toast('📦 '+it.n+' → '+IZN(d.iasz)[1]+' '+IZN(d.iasz)[2].replace('Frigider · ',''))}},true);
 
 /* ---------- F · ecranul Mâncare: „⋯” la masă, fără card dublu pentru mâncarea gătită ---------- */
@@ -3363,6 +3364,241 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
  else if(d.rsx!=null){S.splice(+d.rsx,1);if(!S.length)S.push(rdS(['']))}
  else if('rsa'in d)S.push(rdS(['']));
  const y=scrollY;render();scrollTo(0,y);if('rsa'in d){const L=document.querySelectorAll('.rse-t');if(L.length)L[L.length-1].focus()}},true);
+
+/* ===== src/have39.js ===== */
+/* V7.39.0: „Ce am?” → rețete. Scrii ce ai (sau ce vrei să găsești): paste, dovlecel, ceapă, usturoi, sos roșii
+   → întâi rețetele pe care le poți face acum, apoi cele unde lipsește puțin; dacă nimic nu le folosește pe toate,
+   îți compun o rețetă exact din ce ai scris (cu pași, foc și timp). */
+let HV={res:0,from:null};
+const hvS=()=>{const m=MN();m.hv=m.hv||{ch:[],buy:1,post:0};if(!Array.isArray(m.hv.ch))m.hv.ch=[];return m.hv};
+const hvN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const hvLc=s=>{s=String(s||'').replace(/\s*\(([^)]*)\)/g,' $1').replace(/\s+/g,' ').trim();return s?s.charAt(0).toLowerCase()+s.slice(1):s};
+const hvUc=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const HVSTOP=new Set(['de','cu','si','din','la','in','sau','fara','pentru','niste','am','un','o','mai','putin','putina','proaspat','proaspata','proaspete','congelat','congelata','conserva','integrale','integral','buc','g','kg','ml','l']);
+const HVAL={rosie:'rosii',ou:'oua',oul:'oua',ouale:'oua',vanata:'vinete',cepe:'ceapa',ciuperca:'ciuperci',cartof:'cartofi',morcov:'morcovi',dovlecei:'dovlecel',castravete:'castraveti',ardeii:'ardei',lamai:'lamaie',masina:'masline',ceapa:'ceapa'};
+const hvA=w=>HVAL[w]||w;
+function hvTE(a,b){a=hvA(a);b=hvA(b);if(a===b)return true;if(a.length<6||b.length<6)return false;let k=0;while(k<a.length&&a[k]===b[k])k++;return k>=Math.min(a.length,b.length)-1}
+/* grupuri: un cuvânt „larg” acoperă mai multe produse */
+const HVG=[
+ {k:'paste',s:1,m:['paste','spaghete','penne','fusilli','tagliatelle','macaroane','farfalle','linguine','taitei','rigatoni','tortellini','spaghetti']},
+ {k:'sos rosii',s:1,m:['sos rosii','sos de rosii','rosii pasata','pasata','passata','sos tomat','sos de tomate','rosii conserva','rosii din conserva','rosii in suc','rosii in suc propriu','rosii decojite','pulpa de rosii','rosii tocate','bulion','rosii bulion','pasta de tomate','concentrat de tomate']},
+ {k:'pui',s:1,m:['pui','piept de pui','pulpe de pui','pulpa de pui','aripi de pui','carne de pui']},
+ {k:'branza',s:0,m:['telemea','feta','cascaval','mozzarella','parmezan','branza de vaci','ricotta','emmental','gouda','cheddar','halloumi','branza']},
+ {k:'carne',s:0,m:['carne tocata','carne de porc','carne de vita','porc','vita','pui','piept de pui','pulpe de pui','curcan','ceafa','cotlet','muschi']},
+ {k:'peste',s:0,m:['somon','cod','pastrav','merluciu','macrou','file de peste','peste','dorada','biban','salau']},
+ {k:'ulei',s:1,m:['ulei','ulei de masline','ulei vegetal','ulei de floarea soarelui']}];
+function hvGrp(c){for(const g of HVG){if(g.k===c)return g.m;if(g.s&&g.m.includes(c))return g.m}return null}
+const hvHasP=(t,p)=>(' '+t+' ').includes(' '+p+' ');
+function hvCM(c,iK){/* c = ingredient scris (normalizat), iK = ingredientul rețetei (normalizat, cu paranteze) */
+ if(!c||!iK)return false;if(hvHasP(iK,c))return true;const G=hvGrp(c);if(G&&G.some(p=>hvHasP(iK,p)))return true;
+ try{if(mnSyn(c).some(p=>hvHasP(iK,hvN(p))))return true}catch(e){}
+ const A=c.split(' ').filter(w=>w.length>=2&&!HVSTOP.has(w)),B=iK.split(' ');return A.length>0&&A.every(a=>B.some(b=>hvTE(a,b)))}
+const hvArom=c=>/^(ceapa|cepe|usturoi|ulei|sare|piper)( |$)/.test(c);
+const hvBasic=n=>(MN().set||{}).basic!==0&&/^(sare|piper|ulei|apa|zahar|otet)( |$)/.test(hvN(n));
+const hvOpt=i=>i.r==='cond'||/busuioc|patrunjel|marar|oregano|cimbru|rozmarin|leustean|coriandru|menta|dafin|chimen|nucsoara|scortisoara|boia|chili|tarhon|curry|turmeric/.test(hvN(i.n));
+/* ---------- potrivire și ordonare ---------- */
+function hvRes(){const S=hvS(),C=S.ch.map(t=>{const n=hvN(t);return{t,n,w:hvArom(n)?1:3}}).filter(c=>c.n);if(!C.length)return[];const big=C.some(c=>c.w>1),fav=(MN().fav||[]),O=[];
+ mnAll().forEach(r=>{if(S.post&&!r.tg.includes('post'))return;const nm=hvN(r.n),IK=r.ing.map(i=>hvN(i.n));
+  const hit=C.filter(c=>IK.some(k=>hvCM(c.n,k))||c.n.split(' ').filter(w=>w.length>=3&&!HVSTOP.has(w)).every(w=>nm.split(' ').some(b=>hvTE(w,b)))&&c.n.length>=3);
+  if(!hit.length)return;if(big&&!hit.some(c=>c.w>1))return;if(C.length>=4&&hit.length<2)return;
+  const own=(i,k)=>C.some(c=>hvCM(c.n,IK[k])),miss=[],opt=[];r.ing.forEach((i,k)=>{if(own(i,k)||hvBasic(i.n)||mnHas(i.n))return;(hvOpt(i)?opt:miss).push(i)});
+  if(miss.length>(S.buy?2:0))return;const all=hit.length===C.length,sc=hit.reduce((a,c)=>a+c.w,0)-2.5*miss.length+(all?2:0)-r.t/200+(fav.includes(r.id)?.3:0);if(miss.length&&C.length>=3&&sc<2)return;
+  O.push({r,hit,miss,opt,all,sc})});
+ return O.sort((a,b)=>b.sc-a.sc).slice(0,40)}
+const hvOwn=r=>{const S=hvS(),C=S.ch.map(hvN).filter(Boolean);return i=>hvBasic(i.n)||C.some(c=>hvCM(c,hvN(i.n)))};
+
+/* ---------- vocabular (pentru sugestii și pentru „paste dovlecel ceapă” fără virgule) ---------- */
+const HVX=['paste','sos roșii','sos de roșii','carne tocată','piept de pui','pui','ouă','brânză','smântână','ciuperci','cartofi','orez','ton','somon','pește','fasole','linte','năut','spanac','mazăre','porumb','vinete','ardei','dovlecel','morcov','varză','conopidă','broccoli','telemea','cașcaval','parmezan','mozzarella','roșii','castraveți','ceapă','usturoi','cușcuș','bulgur','quinoa','tofu','iaurt','lapte','măsline','lămâie','busuioc','pătrunjel','mărar','spaghete','penne','fusilli','pasată','bulion','curcan','porc','vită','praz','țelină','dovleac','fasole verde','salată verde','ridichi','ardei gras','roșii cherry'];
+function hvVoc(){const M=new Map(),add=s=>{const d=hvLc(s),k=hvN(d);if(k&&k.length>=2&&!M.has(k))M.set(k,d)};HVX.forEach(add);mnAll().forEach(r=>r.ing.forEach(i=>add(i.n)));try{INV().forEach(i=>add(i.n))}catch(e){}return M}
+function hvSeg(part){const W=part.trim().split(/\s+/).filter(Boolean);if(W.length<2)return[part.trim()];const V=hvVoc(),known=p=>V.has(p)||(!p.includes(' ')&&!!hvKind(p)),N=W.map(hvN);if(known(N.join(' ')))return[part.trim()];
+ const out=[];let i=0,unk=0;while(i<W.length){if(!N[i]||HVSTOP.has(N[i])){i++;continue}let j=Math.min(W.length,i+4),ok=0;for(;j>i;j--){const p=N.slice(i,j).join(' ');if(known(p)){ok=1;break}}
+  if(ok){const p=N.slice(i,j).join(' ');out.push(V.get(p)||W.slice(i,j).join(' '));i=j}else{unk++;i++}}
+ return!unk&&out.length>=2?out:[part.trim()]}
+function hvAdd(t){t=String(t||'').replace(/^\s*(am|niste|și|si)\s+/i,'').trim();if(!t)return;if(t.length>40)t=t.slice(0,40);const S=hvS(),k=hvN(t);if(!k||S.ch.some(c=>hvN(c)===k))return;if(S.ch.length>=12)return;S.ch.push(hvLc(t))}
+function hvAddText(s){String(s||'').split(/[,;\n]+|\s+(?:și|si|plus)\s+/i).forEach(p=>{p=p.trim();if(p)hvSeg(p).forEach(hvAdd)});save0()}
+
+/* ---------- rețeta făcută din ce ai scris ---------- */
+const HVK=[
+ [/^(paste|spaghet|penne|fusilli|tagliatel|macaroan|farfalle|linguine|taitei|rigatoni|tortellini)/,'pasta','200 g','cam'],[/^orez/,'rice','150 g','cam'],[/^cartof/,'pot','600 g','leg'],[/^(cuscus|bulgur|quinoa)/,'grain','150 g','cam'],
+ [/^(ou|oua|oul|ouale)$/,'egg','4 buc','lact'],[/carne tocat|tocatur/,'mince','400 g','carne'],[/^(piept|pulp|aripi)|(^| )pui( |$)|curcan/,'meat','400 g','carne'],
+ [/porc|vita|vitel|ceafa|cotlet|muschi|carnati|carnat|bacon|sunca|costita/,'meat','400 g','carne'],[/^ton( |$)/,'tuna','1 cutie','cam'],
+ [/(^| )(peste|somon|cod|pastrav|merluciu|macrou|dorada|biban|salau|creveti)( |$)/,'fish','400 g','carne'],[/linte/,'leg','200 g','cam'],[/^fasole( boabe| alba| rosie)?$|^naut/,'leg','1 cutie','cam'],[/^tofu/,'tofu','200 g','alt'],
+ [/^(ceapa|cepe|praz|salota)/,'onion','1 buc','leg'],[/usturoi/,'garlic','2 căței','leg'],
+ [/sos( de)? (rosii|tomat)|pasata|passata|bulion|rosii (din |la )?conserva|rosii in suc|pulpa de rosii|rosii decojite|pasta de tomate/,'tom','300 ml','cam'],
+ [/smantana|frisca|crema de gatit/,'cream','150 ml','lact'],[/^lapte/,'cream','200 ml','lact'],[/^iaurt/,'yog','150 g','lact'],
+ [/parmezan|cascaval|mozzarella|telemea|feta|branza|emmental|gouda|cheddar|ricotta|halloumi/,'cheese','60 g','lact'],
+ [/^(rosii|rosie)( cherry)?$/,'tomato','3 buc','leg'],[/^(castrave|ridich|salata verde)/,'raw','1 buc','leg'],
+ [/^(morcov|telina|pastarnac|sfecla|dovleac( |$))/,'vegH','2 buc','leg'],
+ [/^(dovlece|ardei|vinete|vanata|ciuperc|broccoli|conopid|fasole verde|varza|gulie|pastai|sparanghel)/,'veg','1 buc','leg'],
+ [/^(spanac|mazare|porumb|rucola|kale|loboda|stevie|urzici)/,'vegF','150 g','leg'],
+ [/^(busuioc|patrunjel|marar|oregano|cimbru|rozmarin|leustean|coriandru|menta)/,'herb','o legătură','cond'],[/masline/,'olive','50 g','cam'],[/^(lamaie|lamai|lime)/,'lemon','1 buc','leg']];
+const HVQ=[[/ciuperc/,'250 g'],[/broccoli|conopid/,'300 g'],[/varza/,'400 g'],[/spanac/,'200 g'],[/porumb/,'1 cutie'],[/morcov/,'2 buc'],[/dovleac/,'400 g'],[/fasole verde|pastai/,'300 g'],[/cherry/,'200 g'],[/telina|pastarnac|sfecla/,'1 buc'],[/praz/,'1 fir']];
+function hvKind(n){n=hvN(n);for(const[re,k,q,r]of HVK)if(re.test(n)){const x=HVQ.find(([e])=>e.test(n));return{k,q:x?x[1]:q,r}}return null}
+const HVART={ceapa:'ceapa','ceapa rosie':'ceapa roșie',usturoi:'usturoiul',dovlecel:'dovlecelul',dovlecei:'dovleceii',ardei:'ardeiul','ardei gras':'ardeiul',vinete:'vinetele',vanata:'vânăta',ciuperci:'ciupercile',morcov:'morcovul',morcovi:'morcovii',broccoli:'broccoli',conopida:'conopida',spanac:'spanacul',mazare:'mazărea',porumb:'porumbul',varza:'varza',rosii:'roșiile','rosii cherry':'roșiile cherry',cartofi:'cartofii',cartof:'cartoful','fasole verde':'fasolea verde',praz:'prazul',telina:'țelina',dovleac:'dovleacul',castraveti:'castraveții',castravete:'castravetele',pui:'puiul','piept de pui':'pieptul de pui','pulpe de pui':'pulpele de pui','carne tocata':'carnea tocată',somon:'somonul',peste:'peștele',ton:'tonul',linte:'lintea',fasole:'fasolea',naut:'năutul',tofu:'tofu',oua:'ouăle',orez:'orezul',telemea:'telemeaua',cascaval:'cașcavalul',parmezan:'parmezanul',mozzarella:'mozzarella',feta:'feta',branza:'brânza',smantana:'smântâna',ridichi:'ridichile',busuioc:'busuiocul',patrunjel:'pătrunjelul',marar:'mărarul',masline:'măslinele',lamaie:'lămâia',cuscus:'cușcușul',quinoa:'quinoa',bulgur:'bulgurul',sunca:'șunca',bacon:'baconul',carnati:'cârnații',curcan:'curcanul',porc:'carnea de porc',vita:'carnea de vită',cod:'codul',penne:'penne',fusilli:'fusilli',farfalle:'farfalle',tagliatelle:'tagliatelle',spaghete:'spaghetele',linguine:'linguine',pastrav:'păstrăvul',macrou:'macroul',praz2:'prazul'};
+function hvArt(l){const k=hvN(l);if(HVART[k])return HVART[k];if(/ă$/.test(l))return l.slice(0,-1)+'a';if(/e$/.test(l))return l+'le';if(/i$/.test(l))return l+'i';if(/a$/.test(l))return l;return l+'ul'}
+const HVCUT=[[/^ceapa|^cepe|^salota/,'mărunt'],[/usturoi/,'felii subțiri'],[/dovlece|vinete|vanata|dovleac|telina/,'cuburi'],[/ardei/,'fâșii'],[/ciuperc|castrave|ridich/,'felii'],[/morcov|praz|pastarnac/,'rondele subțiri'],[/cartof/,'cuburi de 2 cm'],[/broccoli|conopid/,'buchețele'],[/^rosii|^rosie/,'cuburi'],[/varza/,'fâșii subțiri'],[/fasole verde|pastai/,'bucăți de 3 cm'],[/pui|curcan|porc|vita|tofu|sunca|bacon|carnat|ceafa|muschi/,'cuburi']];
+const HVDUR=[[/vinete|vanata|varza|dovleac/,10],[/morcov|telina|conopid|fasole verde|pastai|gulie/,8],[/ciuperc/,7],[/praz/,5],[/^rosii/,4]];
+const hvCut=l=>{const k=hvN(l),x=HVCUT.find(([e])=>e.test(k));return x?x[1]:''};
+const hvDur=l=>{const k=hvN(l),x=HVDUR.find(([e])=>e.test(k));return x?x[1]:6};
+const hvL=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' și '+a[a.length-1];
+function hvGen(chips){const K=[],unk=[];chips.forEach(c=>{const x=hvKind(c);if(!x){if(!hvBasic(c))unk.push(c);return}let l=hvLc(c);if(x.k==='tom')l='sos de roșii';if(x.k==='egg')l='ouă';K.push({...x,c,l})});
+ const g=k=>K.filter(x=>x.k===k),one=k=>g(k)[0];const pasta=one('pasta'),rice=one('rice'),pot=one('pot'),grain=one('grain'),egg=one('egg'),fish=one('fish'),tuna=one('tuna'),leg=one('leg'),tofu=one('tofu'),mince=one('mince');
+ const meat=g('meat')[0]||tofu,on=one('onion'),ga=one('garlic'),tom=one('tom'),cream=one('cream'),cheese=one('cheese'),herb=g('herb'),lemon=one('lemon'),olive=one('olive');
+ const vH=g('vegH'),vM=g('veg'),vF=g('vegF'),fresh=[...g('tomato'),...g('raw')],vC=[...vH,...vM,...(fresh.length&&(tom||pasta||rice||pot||egg||meat||mince||leg)?g('tomato'):[])],vAll=[...vH,...vM,...vF];
+ const main=K.filter(x=>!['onion','garlic','herb','lemon'].includes(x.k));if(main.length<1||K.length<2)return null;
+ let T;if(pasta)T='pasta';else if(rice)T='rice';else if(grain)T='grain';else if(pot)T=tom||cream||leg?'potstew':'potoven';else if(egg&&!meat&&!fish&&!mince)T=tom?'shak':'omlet';else if(fish)T='fish';else if(tuna)T='tuna';else if(leg)T='leg';else if(meat||mince)T='meat';else if(vH.length||vM.length||vF.length)T=tom?'vegstew':'vegpan';else if(fresh.length)T='salad';else return null;
+ const S=[],st=(t,m,h,d,ok,tip)=>S.push({t,m:m||'pr',h:h??'',d:d||0,ok:ok||'',tip:tip||''});
+ const cutItems=[...(T==='fish'||T==='tuna'?[]:[meat].filter(Boolean)),...(pot?[pot]:[]),...(on?[on]:[]),...vH,...vM,...(T==='salad'||T==='tuna'?fresh:g('tomato')),...(ga?[ga]:[])].filter((x,i,a)=>x&&hvCut(x.l)&&a.indexOf(x)===i);
+ const cutT=cutItems.length?'Taie '+hvL(cutItems.map(x=>hvArt(x.l)+' '+hvCut(x.l)))+'.':'';
+ const cook=!['salad','tuna'].includes(T),oil=cook?'2 linguri de ulei':'';
+ const prep=()=>{if(cutT)st(cutT+(meat&&cutItems.includes(meat)?' Pune sare și piper pe '+meat.l+'.':''),'pr','',Math.min(10,2+cutItems.length*2),'','Pregătește tot înainte să pornești focul — merge mult mai ușor.')};
+ const sear=()=>{if(meat&&T!=='potoven')st('Rumenește '+hvArt(meat.l)+' în 1 lingură de ulei, la foc mare, apoi scoate '+(meat===tofu?'tofu':'carnea')+' pe o farfurie.','ti','mare',7,'s-a rumenit pe toate părțile')};
+ const LV=[...vH,...vM,...g('tomato')];let gaD=0;const gaT=()=>{gaD=1;return' La final pune și '+hvArt(ga.l)+' și mai lasă un minut, să nu se ardă.'};
+ const onion=()=>{if(on){const m=ga&&!LV.length&&!mince;st('Călește '+hvArt(on.l)+' în '+oil+', la foc mediu.'+(m?gaT():''),'ti','mediu',m?5:4,/ceap|cepe/.test(hvN(on.l))?'e moale și sticloasă':'s-a înmuiat')}};
+ const minceS=()=>{if(mince)st('Adaugă '+hvArt(mince.l)+' și desfă-o cu lingura cât se rumenește.','ti','mare',7,'nu mai e roz')};
+ const veg=()=>{const L=LV;if(!L.length)return;const d=Math.max(...L.map(x=>hvDur(x.l))),pl=L.length>1||/(i|e)$/.test(hvN(L[0].l)),gm=ga&&!gaD;st((on||mince?'Adaugă ':'Încinge '+oil+' și pune ')+hvL(L.map(x=>hvArt(x.l)))+'. Amestecă din când în când.'+(gm?gaT():''),'ti','mediu',d+(gm?1:0),pl?'legumele s-au înmuiat și s-au rumenit ușor':hvArt(L[0].l)+' s-a înmuiat și s-a rumenit ușor')};
+ const garlic=()=>{if(ga&&!gaD)st((on||LV.length||mince||meat?'Adaugă '+hvArt(ga.l)+' și amestecă':'Încinge 3 linguri de ulei într-o tigaie, pune '+hvArt(ga.l)+' și ține-l')+' un minut, fără să-l lași să se ardă.','ti',on||LV.length||mince||meat?'mediu':'mic',1,'miroase frumos')};
+ const fast=t=>{if(vF.length)st((t||'Adaugă ')+hvL(vF.map(x=>hvArt(x.l)))+' și mai lasă 2–3 minute.','ti','mic',3,'')};
+ const back=meat&&T!=='potoven'?'Pune înapoi '+hvArt(meat.l)+'. ':'';
+ const serve=(extra,nc,lead,dd,mm)=>{const a=[];if(cheese&&!nc)a.push((hvArt(cheese.l)+(/parmezan|cascaval|emmental|gouda|cheddar/.test(hvN(cheese.l))?' rasă':' sfărâmată')).replace(/ul rasă$/,'ul ras').replace(/ul sfărâmată$/,'ul sfărâmat'));if(herb.length)a.push(hvL(herb.map(x=>hvArt(x.l)))+' tocat');if(olive)a.push(hvArt(olive.l));st((lead?lead+' ':'')+'Servește'+(extra||'')+(a.length?', cu '+hvL(a)+' deasupra':'')+'. Gustă și potrivește de sare.',mm||'cr','',dd||0,'')};
+ let name='',e='🍽',tools='',sl=['pranz','cina'];const nm=(L,max)=>hvL(L.slice(0,max||3).map(x=>x.l));
+ const nItems=(xs)=>{const L=xs.filter(Boolean);if(L.length<2&&on&&!L.includes(on))L.push(on);if(!L.length&&ga)L.push(ga);if(L.length<2&&cheese)L.push(cheese);return L};
+ if(T==='pasta'){const L=nItems([meat,mince,...vC,...vF]);name=hvUc(pasta.l)+(L.length||tom?' cu '+hvL([...L.slice(0,3).map(x=>x.l),...(tom?['sos de roșii']:[])]):'')+(cream&&!tom?' în sos de smântână':'');e='🍝';tools='oală mare, tigaie mare, strecurătoare';
+  st('Pune la fiert o oală mare cu apă pentru '+hvArt(pasta.l)+' și sare-o bine (o lingură de sare la 2 litri).'+(cutT?' Între timp, '+cutT.charAt(0).toLowerCase()+cutT.slice(1):''),'fi','mare',cutT?Math.min(10,2+cutItems.length*2):0,'apa clocotește');sear();onion();minceS();veg();garlic();
+  if(tom)st(back+'Toarnă sosul de roșii, pune sare și piper și lasă-l să scadă la foc mic.','ti','mic',10,'sosul s-a îngroșat','Dacă e prea acru, un vârf de zahăr îl îndulcește.');else if(cream)st(back+'Toarnă '+hvArt(cream.l)+' și lasă 3 minute la foc mic, amestecând.','ti','mic',3,'sosul s-a legat');else if(back)st(back+'Amestecă 1 minut.','ti','mediu',1,'');
+  fast();st('Fierbe '+hvArt(pasta.l)+' cât scrie pe pachet. Păstrează o cană din apa în care au fiert.','fi','mare',10,'sunt al dente: moi, dar încă puțin fermi','Pune-le în apă cât sosul scade — ies gata deodată.');
+  serve(' imediat',0,'Scurge-le și pune-le direct în tigaie. Amestecă un minut; dacă e prea gros, mai pune puțină apă de la paste.',1,'ti')}
+ else if(T==='rice'){const L=nItems([meat,mince,...vC,...vF]);name='Orez cu '+hvL([...(L.length?L:[]).slice(0,3).map(x=>x.l),...(tom?['sos de roșii']:[])])||'Orez cu legume';if(name==='Orez cu ')name='Orez cu legume';e='🍚';tools='cratiță cu capac';prep();sear();onion();minceS();veg();garlic();
+  st('Adaugă '+hvArt(rice.l)+' și amestecă 2 minute, să se lucească.','ti','mediu',2,'boabele sunt lucioase');st(back+'Toarnă 350 ml apă fierbinte'+(tom?' și sosul de roșii':'')+', pune sare și acoperă cu capac.','in','mic',18,'orezul a tras toată apa și e moale','Nu amesteca cât fierbe — se lipește.');
+  fast('În ultimele minute pune deasupra ');if(cream)st('Amestecă '+hvArt(cream.l)+' la final.','cr','',0,'');serve('',0,'Ia de pe foc, lasă 5 minute acoperit și afânează cu furculița.',5)}
+ else if(T==='grain'){const L=nItems([meat,leg,...vC,...vF]);const cu=/cuscus/.test(hvN(grain.l));name=hvUc(grain.l)+' cu '+nm(L.length?L:[grain]);e='🥣';tools='tigaie, bol';
+  if(cu)st('Pune '+hvArt(grain.l)+' într-un bol, toarnă peste 200 ml apă clocotită cu puțină sare și acoperă.','fi','',5,'a tras toată apa','Afânează-l cu furculița.');else st('Fierbe '+hvArt(grain.l)+' în dublu de apă, cu puțină sare, acoperit.','fi','mic',15,'a tras apa și e moale');
+  prep();sear();onion();veg();garlic();if(leg)st('Adaugă '+hvArt(leg.l)+(/naut/.test(hvN(leg.l))?' scurs':' scursă')+' și încălzește 3 minute.','ti','mediu',3,'');if(tom)st(back+'Toarnă sosul de roșii și lasă 5 minute.','ti','mic',5,'');fast();serve('',0,'Amestecă '+hvArt(grain.l)+' cu legumele'+(meat?' și carnea':'')+'.',1)}
+ else if(T==='potoven'){const L=nItems([meat,...vC]);name='Cartofi la cuptor'+(L.length?' cu '+nm(L):'');e='🥔';tools='tavă mare';
+  st('Încinge cuptorul la 200 °C.','cu',200,0,'cuptorul e încins');prep();st('Pune totul într-o tavă cu 3 linguri de ulei, sare și piper'+(ga?' (și usturoiul)':'')+'. Amestecă bine.','pr','',3,'');
+  st('Coace, într-un singur strat.','cu',200,meat?40:35,'cartofii sunt aurii și se taie ușor'+(meat?'; carnea e făcută':''),'Întoarce-le o dată, la jumătatea timpului.');if(cheese)st('Presară '+hvArt(cheese.l)+' și mai lasă 5 minute.','cu',200,5,'s-a topit');fast('Pune la final ');serve()}
+ else if(T==='potstew'){const L=nItems([meat,mince,leg,...vC]);name='Tocăniță de cartofi'+(L.length||cream?' cu '+hvL([...L.slice(0,3).map(x=>x.l),...(cream&&!tom?['smântână']:[])]):'');e='🥘';tools='cratiță cu capac';prep();sear();onion();minceS();veg();garlic();
+  st(back+'Adaugă '+hvArt(pot.l)+(leg?' și '+hvArt(leg.l):'')+(tom?', sosul de roșii':'')+' și apă cât să-i acopere pe jumătate. Sare, piper, capac.','in','mic',25,'cartofii se taie ușor cu furculița');if(cream)st('Amestecă '+hvArt(cream.l)+' și mai lasă 2 minute.','in','mic',2,'');fast();serve()}
+ else if(T==='shak'){const L=[...vC,...vF];name='Ouă în sos de roșii'+(L.length?' cu '+nm(L):'');e='🍳';tools='tigaie cu capac';sl=['mic','pranz','cina'];prep();onion();veg();garlic();fast();
+  st('Toarnă sosul de roșii, pune sare și piper și lasă 8 minute.','ti','mic',8,'sosul s-a îngroșat puțin');st('Fă 4 gropițe în sos și sparge câte un ou în fiecare. Pune capac.','in','mic',7,'albușul e închegat, gălbenușul încă moale');serve(' cu pâine')}
+ else if(T==='omlet'){const L=[...vC,...vF,...(cheese?[cheese]:[])];name='Omletă'+(L.length?' cu '+nm(L):'');e='🍳';tools='tigaie cu capac, bol';sl=['mic','pranz','cina'];prep();onion();veg();garlic();fast();
+  st('Bate ouăle cu sare și piper'+(cream?' și 2 linguri de '+cream.l:'')+(cheese?'; amestecă și '+hvArt(cheese.l)+' (ras sau sfărâmat)':'')+'.','pr','',2,'');st('Toarnă ouăle peste legume, dă focul mic și pune capac.','ti','mic',6,'ouăle s-au închegat și deasupra');serve('',1)}
+ else if(T==='fish'){const L=[...vC,...vF];name=hvUc(fish.l)+' la cuptor'+(L.length?' cu '+nm(L):'');e='🐟';tools='tavă, hârtie de copt';st('Încinge cuptorul la 200 °C.','cu',200,0,'cuptorul e încins');prep();
+  if(L.length)st('Pune '+hvL([...L,...(on?[on]:[])].map(x=>hvArt(x.l)))+' în tavă cu 2 linguri de ulei'+(ga?', usturoiul':'')+', sare și piper.','cu',200,15,'legumele încep să se înmoaie');
+  st('Pune '+hvArt(fish.l)+' '+(L.length?'deasupra legumelor':'în tavă')+(lemon?', cu felii de lămâie':'')+', sare, piper și un fir de ulei.','cu',200,15,'carnea se desface ușor în fulgi','Nu-l ține mai mult — se usucă.');serve()}
+ else if(T==='tuna'){const L=[...fresh,...vM.filter(x=>/ardei/.test(hvN(x.l))),...vF.filter(x=>/porumb|rucola|spanac/.test(hvN(x.l)))];name='Salată de ton'+(L.length?' cu '+nm(L):'');e='🥗';tools='bol';sl=['pranz','cina'];
+  st('Scurge '+hvArt(tuna.l)+'.'+(cutT?' '+cutT:''),'pr','',5,'');st('Amestecă totul într-un bol cu 2 linguri de ulei, sare, piper și '+(lemon?'zeamă de lămâie':'puțin oțet')+'.','cr','',2,'');serve()}
+ else if(T==='leg'){const L=nItems([...vC,...vF]);const ln=/linte/.test(hvN(leg.l)),nn=/naut/.test(hvN(leg.l));name=(ln?'Tocăniță de linte':nn?'Tocăniță de năut':'Mâncare de fasole')+(L.length?' cu '+nm(L):'');e='🍲';tools='cratiță cu capac';prep();onion();veg();garlic();
+  if(ln)st('Adaugă '+hvArt(leg.l)+' spălată'+(tom?', sosul de roșii':'')+' și 600 ml apă. Fierbe acoperit, la foc mic.','in','mic',25,'lintea e moale');else st('Adaugă '+hvArt(leg.l)+(nn?' scurs':' scursă')+(tom?' și sosul de roșii':' și 200 ml apă')+'. Sare, piper, capac.','in','mic',12,tom?'sosul s-a îngroșat':'a fiert și s-a legat');fast();serve()}
+ else if(T==='meat'){const L=[...vC,...vF];const mm=meat||mince,sauce=tom?'sos de roșii':cream?'sos de smântână':'';name=hvUc(mm.l)+(sauce?' cu '+(L.length?nm(L)+' în '+sauce:sauce):(L.length?' la tigaie cu '+nm(L):' la tigaie'));e=/pui|curcan/.test(hvN(mm.l))?'🍗':mm===tofu?'🥢':'🥩';tools='tigaie mare cu capac';
+  prep();sear();onion();minceS();veg();garlic();if(tom)st(back+'Toarnă sosul de roșii, sare, piper și lasă la foc mic.','in','mic',mince?15:12,mince?'sosul s-a îngroșat':'carnea e făcută (fără roz în interior)');else if(cream)st(back+'Toarnă '+hvArt(cream.l)+' și lasă 5 minute la foc mic.','in','mic',5,'carnea e făcută (fără roz în interior)');else if(back)st(back+'Mai lasă totul 4 minute, amestecând.','ti','mediu',4,'carnea e făcută (fără roz în interior)');fast();serve()}
+ else if(T==='vegstew'){const L=[...vH,...vM,...vF];name='Tocăniță de '+nm(L);e='🍲';tools='cratiță cu capac';prep();onion();veg();garlic();st('Toarnă sosul de roșii și 100 ml apă, pune sare și piper și acoperă.','in','mic',20,'legumele sunt moi');fast();serve()}
+ else if(T==='vegpan'){const L=[...vH,...vM,...vF];name=hvUc(nm(L))+' la tigaie'+(ga?' cu usturoi':'')+(cream?' și smântână':'');e='🥘';tools='tigaie mare';prep();onion();veg();garlic();if(cream)st('Toarnă '+hvArt(cream.l)+' și lasă 3 minute.','ti','mic',3,'');fast();serve()}
+ else if(T==='salad'){const L=[...fresh,...(on?[on]:[]),...(cheese?[cheese]:[])];name='Salată de '+nm(L);e='🥗';tools='bol';sl=['pranz','cina'];if(cutT)st(cutT,'pr','',5,'');st('Amestecă într-un bol cu 2 linguri de ulei, sare'+(lemon?' și zeamă de lămâie':' și puțin oțet')+'.','cr','',2,'');serve()}
+ /* ingrediente */
+ const ing=[];K.forEach(x=>{const n=x.k==='tom'&&/^sos/.test(hvN(x.c))?'Sos de roșii':x.k==='egg'?'Ouă':hvUc(hvLc(x.c));if(!ing.some(i=>hvN(i.n)===hvN(n)))ing.push({n,q:x.q,r:x.r})});
+ if(cook)ing.push({n:'Ulei',q:'2 linguri',r:'cam'});ing.push({n:'Sare',q:'după gust',r:'cond'},{n:'Piper',q:'după gust',r:'cond'});
+ const prepM=T==='pasta'&&cutT?Math.min(10,2+cutItems.length*2):S.filter(s=>s.m==='pr').reduce((a,s)=>a+s.d,0),sum=S.reduce((a,s)=>a+s.d,0)-(T==='pasta'?Math.min(10,sum0(S)):0)+(S.some(s=>s.m==='cu'&&!s.d)?10:0);
+ const t=Math.max(10,Math.ceil(sum/5)*5),veg0=!meat&&!mince&&!fish&&!tuna&&!egg&&!cheese&&!cream&&!g('yog').length;
+ const tg=[...(veg0?['post']:[]),...(t<=20?['rapid']:[]),...(!meat&&!mince&&!cream?['usor']:[]),...(pasta?['ital','paste']:[]),'principal'];
+ return{id:'u'+id(),n:name,e,sl,t,p:2,tg,ing,st:S.map(s=>s.t),sd:S,prep:prepM,tools,lib:0,gen:1,tmp:1,hv:chips.slice(),unk}}
+function sum0(S){const s=S.find(x=>x.m==='ti'&&x.h==='mic'&&x.d>=8);return s?s.d:0}
+
+/* ---------- ecranul Rețete: câmpul „Ce ai?” ---------- */
+const HVE={pasta:'🍝',rice:'🍚',pot:'🥔',grain:'🥣',egg:'🥚',mince:'🥩',fish:'🐟',tuna:'🐟',leg:'🫘',tofu:'🥢',onion:'🧅',garlic:'🧄',tom:'🥫',cream:'🥛',yog:'🥛',cheese:'🧀',tomato:'🍅',raw:'🥒',herb:'🌿',olive:'🫒',lemon:'🍋'};
+const HVE2=[[/dovlece/,'🥒'],[/ardei/,'🫑'],[/vinete|vanata/,'🍆'],[/ciuperc/,'🍄'],[/broccoli/,'🥦'],[/morcov/,'🥕'],[/spanac|kale|rucola|varza/,'🥬'],[/porumb/,'🌽'],[/pui|curcan/,'🍗'],[/porc|vita|carnat|sunca|bacon/,'🥩'],[/dovleac/,'🎃'],[/conopid/,'🥦']];
+function hvEmo(c){const n=hvN(c),x=HVE2.find(([e])=>e.test(n));if(x)return x[1];const k=hvKind(n);if(k&&HVE[k.k])return HVE[k.k];const e=iGuess(c).e;return e&&e!=='📦'?e:''}
+const hvMicOk=()=>!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+function hvChipsH(x){const S=hvS();return S.ch.map((c,i)=>{const e=hvEmo(c);return`<button type="button" class="hv-ch" data-hvx="${i}" aria-label="Scoate ${esc(c)}"><span>${e?e+' ':''}${esc(c)}</span>${x===0?'':'<i>✕</i>'}</button>`}).join('')}
+function hvStock(){const S=hvS(),have=new Set(S.ch.map(hvN));let L=[];try{L=INV().slice().sort((a,b)=>String(a.x||'9').localeCompare(String(b.x||'9'))).map(i=>[i.n,i.x&&i.x<=addD(today(),3)])}catch(e){}if(!L.length)L=(MN().pantry||[]).map(n=>[n,0]);
+ const seen=new Set();return L.filter(([n])=>{const k=hvN(hvLc(n));if(!k||seen.has(k)||have.has(k)||hvBasic(n))return false;seen.add(k);return true}).slice(0,8)}
+function hvPanel(){const S=hvS(),St=hvStock(),N=S.ch.length?hvRes().length:0;
+ const st=St.length?`<div class="hv-sl">＋ Adaugă din ce ai în stoc</div><div class="hv-sg">${St.map(([n,x])=>`<button type="button" data-hvadd="${esc(hvLc(n))}">${(e=>e?e+' ':'')(hvEmo(n))}${esc(hvLc(n))}${x?' <em>⏳</em>':''}</button>`).join('')}</div>`:'';
+ if(!S.ch.length)return`${st}<small class="mu hv-hint">Scrii cu virgulă — de ex. <b>paste, dovlecel, ceapă, usturoi, sos roșii</b> — sau dictezi. Îți arăt întâi ce poți găti acum.</small>`;
+ return`${st}<div class="hv-tgs"><button type="button" class="hv-tg${S.buy?' on':''}" data-hvt="buy"><span>🛒 Arată și unde lipsesc 1–2</span><i></i></button><button type="button" class="hv-tg${S.post?' on':''}" data-hvt="post"><span>🌿 Doar de post</span><i></i></button></div>
+ <button type="button" class="hv-go" data-hvgo>🔍 Arată rețetele${N?' ('+N+')':''}</button><button type="button" class="hv-clr" data-hvclr>Șterge tot ce am scris</button>`}
+function hvBox(){const S=hvS();return`<div class="card hv-box" id="hvbox"><div class="hv-l">🥕 Ce ai sau ce vrei să găsești?</div><div class="hv-tok" data-hvtok><span id="hvchips" class="hv-chs">${hvChipsH()}</span><input id="hvq" class="hv-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="${S.ch.length?'mai adaugă…':'ex. paste, dovlecel, ceapă'}" aria-label="Ce ai sau ce vrei să găsești">${hvMicOk()?'<button type="button" class="hv-mic" data-hvmic aria-label="Dictează">🎤</button>':''}</div><div id="hvac" class="hv-ac"></div></div><div id="hvpanel">${hvPanel()}</div>`}
+function hvAc(v){const q=hvN(v);if(q.length<2)return'';const S=hvS(),have=new Set(S.ch.map(hvN)),V=hvVoc(),I=[];V.forEach((d,k)=>{if(have.has(k))return;const a=k.startsWith(q)?0:k.includes(' '+q)?1:-1;if(a>=0)I.push([a,k.length,d])});I.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const R=mnAll().filter(r=>hvN(r.n).split(' ').some(w=>w.startsWith(q))).slice(0,3),ex=I.some(x=>hvN(x[2])===q);
+ return`<div class="hv-acl">${ex?'':`<button type="button" data-hvadd="${esc(v.trim())}">＋ „${esc(v.trim())}”</button>`}${I.slice(0,5).map(x=>`<button type="button" data-hvadd="${esc(x[2])}">${(e=>e?e+' ':'')(hvEmo(x[2]))}${esc(x[2])}</button>`).join('')}${R.map(r=>`<button type="button" class="r" data-mnrec="${r.id}">📖 ${esc(r.n)}</button>`).join('')}</div>`}
+function hvRefresh(keep){const c=document.getElementById('hvchips'),p=document.getElementById('hvpanel'),q=document.getElementById('hvq'),a=document.getElementById('hvac');if(!c||!p){render();return}
+ c.innerHTML=hvChipsH();p.innerHTML=hvPanel();if(q){q.placeholder=hvS().ch.length?'mai adaugă…':'ex. paste, dovlecel, ceapă';if(!keep)q.value=''}if(a)a.innerHTML=q?hvAc(q.value):''}
+function hvFlush(){const q=document.getElementById('hvq');if(q&&q.value.trim()){hvAddText(q.value);q.value=''}}
+function hvShow(){const S=hvS();if(!S.ch.length){toast('Scrie întâi ce ai');return}HV.res=1;tab='menu';mnV='ret';mnQ='';mnF='';mnCz='';RC.mf='';render();scrollTo(0,0)}
+function hvOpen(list,res){if(list){const S=hvS();S.ch=[];list.forEach(hvAdd);save0()}HV.res=res?1:0;tab='menu';mnV='ret';mnQ='';mnF='';mnCz='';RC.mf='';render();scrollTo(0,0);if(!res)setTimeout(()=>{const q=document.getElementById('hvq');if(q)try{q.focus({preventScroll:true})}catch(e){}},120)}
+/* ---------- rezultatele ---------- */
+function hvCard(x){const{r,hit,miss,opt}=x,ms=miss.length;let ic='';try{ic=rcIco(r)}catch(e){}
+ return`<button class="hv-r" data-mnrec="${r.id}" data-hvr="1"><span class="mne">${r.e}</span><span class="hv-rt"><b>${(MN().fav||[]).includes(r.id)?'❤️ ':''}${esc(r.n)}</b><span class="hv-hv">${hit.map(c=>`<span>✓ ${esc(c.t)}</span>`).join('')}${miss.map(i=>`<span class="m">lipsește ${esc(hvLc(i.n))}</span>`).join('')}${opt[0]?`<span class="o">${esc(hvLc(opt[0].n))} · opțional</span>`:''}</span></span><span class="hv-sc ${ms?'o':'ok'}">${ms?'−'+ms:'ai tot'}<small>${rdFmt(r.t)}</small>${ic?`<small>${ic}</small>`:''}</span></button>`}
+function hvResV(){const S=hvS(),R=hvRes(),A=R.filter(x=>!x.miss.length),B=R.filter(x=>x.miss.length),G=hvGen(S.ch),rec=S.ch.filter(c=>hvKind(c)).length;
+ const showG=G&&rec>=2&&!R.some(x=>x.all&&!x.miss.length);
+ const gen=showG?`<div class="hv-gen"><b>✨ Rețeta ta din ${rec===S.ch.length?(rec===2?'amândouă':'toate '+rec):rec+' din ce ai scris'}</b><small>${esc(G.n)} — o fac din ce ai scris${G.unk.length?' (fără '+esc(hvL(G.unk))+')':''}</small><button type="button" data-hvgen>Arată-mi rețeta</button></div>`:'';
+ const N=R.length;
+ return`${mnSeg()}<div class="hv-rh"><button class="rc-x" data-hvback aria-label="Înapoi">‹</button><b>${N?N+(N===1?' rețetă':' rețete')+' cu ce ai':'Nicio rețetă potrivită'}</b><button type="button" class="hv-ed" data-hvback>✏️ Schimbă</button></div>
+ <div class="hv-cl">${hvChipsH()}</div>
+ <div class="hv-tr"><button type="button" class="${S.buy?'on':''}" data-hvt="buy">🛒 și unde lipsesc 1–2</button><button type="button" class="${S.post?'on':''}" data-hvt="post">🌿 De post</button></div>
+ ${A.length?`<div class="czh">✅ Poți face acum · ${A.length}</div><div class="card hv-rl">${A.map(hvCard).join('')}</div>`:''}
+ ${gen}
+ ${B.length?`<div class="czh">🛒 Îți lipsește puțin · ${B.length}</div><div class="card hv-rl">${B.map(hvCard).join('')}</div>`:''}
+ ${!N&&!showG?`<div class="card empty">Nu am găsit nimic cu ${esc(hvL(S.ch))}.${S.buy?'':' Pornește „și unde lipsesc 1–2”.'} Încearcă să scrii mai puține lucruri sau altfel (ex. „paste” în loc de „penne”).</div>`:''}
+ <small class="mu hv-foot">Bife verzi = ai scris că ai. Restul îl verific în stocul tău. Condimentele (busuioc, chili…) sunt opționale.</small>`}
+{const _r=mnRetV;mnRetV=function(){if(mnQ||mnF||mnCz||RC.mf)return _r.apply(this,arguments);let S;try{S=hvS()}catch(e){return _r.apply(this,arguments)}
+ if(HV.res&&S.ch.length)return hvResV();HV.res=0;const h=_r.apply(this,arguments),X=document.createElement('div');X.innerHTML=h;const q=X.querySelector('#mnq'),c=q&&q.closest('.card');
+ if(c)c.outerHTML=hvBox();else{const sg=X.querySelector('.fzseg');if(sg)sg.insertAdjacentHTML('afterend',hvBox());else X.insertAdjacentHTML('afterbegin',hvBox())}return X.innerHTML}}
+
+/* ---------- pagina rețetei deschise din „Ce am?” ---------- */
+{const _v=mnRecV;mnRecV=function(){const h=_v.apply(this,arguments),r=mnGet(mnR);if(!r||(HV.from!==r.id&&!r.tmp&&!r.gen))return h;const X=document.createElement('div');X.innerHTML=h;
+ if(HV.from===r.id&&hvS().ch.length){const own=hvOwn(r),I=X.querySelectorAll('.rc-i');r.ing.forEach((i,k)=>{const b=I[k];if(!b||!b.classList.contains('ms')||!own(i))return;b.classList.remove('ms');b.classList.add('ok');const s=b.querySelector('small');if(s)s.textContent='✓ ai scris că ai'});
+  const hv=r.ing.filter(i=>mnHas(i.n)||own(i)).length,n=r.ing.length,miss=n-hv,t=X.querySelector('[data-rctab="ing"]');if(t)t.textContent='🥕 Ingrediente · '+hv+'/'+n;
+  const ls=X.querySelector('.rc-ls'),al=X.querySelector('.rc-all:not(.o)');if(ls)ls.outerHTML=miss?`<button class="rc-ls" data-hvls="${r.id}">🛒 Pune pe listă ce lipsește (${miss})</button>`:'<div class="rc-all">✅ Ai tot ce-ți trebuie</div>';else if(al&&miss)al.outerHTML=`<button class="rc-ls" data-hvls="${r.id}">🛒 Pune pe listă ce lipsește (${miss})</button>`}
+ if(r.gen){const cs=X.querySelector('.rc-cs');if(cs)cs.insertAdjacentHTML('afterend',r.tmp?`<div class="hv-gb"><span>✨ Am făcut-o din ce ai scris. <b>Nu e salvată încă.</b></span><button type="button" data-hvkeep>⭐ Păstreaz-o la Rețetele mele</button></div>`:`<div class="hv-gb s"><span>✨ Făcută din ce ai scris · e la <b>Rețetele mele</b></span></div>`);
+  const ft=X.querySelector('.rc-ft');if(ft&&r.tmp)ft.insertAdjacentHTML('beforeend','<button class="rc-sq" data-hvkeep aria-label="Păstrează rețeta">⭐</button>')}
+ return X.innerHTML}}
+/* rețetele „de probă” nesalvate dispar singure când nu mai sunt deschise */
+function hvGc(){if(typeof data==='undefined'||!data||!pid)return;const m=MN();if(!m.my||!m.my.some(r=>r.tmp))return;const used=new Set();Object.values(m.plan||{}).forEach(P=>Object.values(P||{}).forEach(e=>{if(e&&e.rid)used.add(e.rid)}));
+ let ch=0;for(let k=m.my.length-1;k>=0;k--){const r=m.my[k];if(!r.tmp)continue;if(used.has(r.id)||(CKM&&CKM.rid===r.id)||(mnEd&&mnEd.id===r.id)||(tab==='menu'&&(mnV==='rec'||mnV==='redit')&&mnR===r.id)){if(used.has(r.id)){delete r.tmp;ch=1}continue}m.my.splice(k,1);ch=1}if(ch)save0()}
+{const _r=render;render=function(){try{hvGc()}catch(e){}return _r.apply(this,arguments)}}
+const hvKeep=(r,q)=>{if(r&&r.tmp){delete r.tmp;save0();if(!q)toast('⭐ Păstrată la Rețetele mele')}};
+{const _o=ckmOpen;ckmOpen=function(r){hvKeep(r&&mnGet(r.id),1);return _o.apply(this,arguments)}}
+{const _p=rcPlan;rcPlan=function(){hvKeep(mnGet(mnR),1);return _p.apply(this,arguments)}}
+
+/* ---------- clicuri ---------- */
+function hvLs(r){const m=MN(),own=hvOwn(r),f=czF(r);let k=0;r.ing.filter(i=>!mnHas(i.n)&&!own(i)).forEach(i=>{const kk=mnN(i.n);delete m.shopHide[kk];if(!m.shopX.some(x=>mnN(x.n)===kk)){m.shopX.push({id:id(),n:i.n,q:scQ(i.q,f),r:i.r,src:r.n});k++}});hvKeep(r,1);save();toast('🛒 '+k+(k===1?' produs':' produse')+' pe listă')}
+window.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#hvac button,.hv-sg button');if(b&&document.activeElement&&document.activeElement.id==='hvq')e.preventDefault()},true);
+window.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const mr=t.closest('[data-mnrec]');if(mr){HV.from=mr.dataset.hvr?mr.dataset.mnrec:null;return}
+ if(t.closest('[data-fz="ret"]')){HV.res=0;return}
+ const k=t.closest('[data-ckrec],[data-mncook],[data-czgo]');if(k){try{hvKeep(mnGet(mnR),1)}catch(_){}return}
+ const cz=t.closest('[data-czls]');if(cz){const r=mnGet(cz.dataset.czls);if(r&&r.tmp)hvKeep(r,1);if(r&&HV.from===r.id&&hvS().ch.length){e.stopImmediatePropagation();e.preventDefault();hvLs(r)}return}
+ const ms=t.closest('[data-mesave]');if(ms){if(mnEd&&mnEd.tmp)delete mnEd.tmp;return}
+ const tk=t.closest('[data-hvtok]');if(tk&&!t.closest('button')){const q=document.getElementById('hvq');if(q)q.focus();return}
+ const b=t.closest('[data-hvx],[data-hvadd],[data-hvt],[data-hvgo],[data-hvclr],[data-hvback],[data-hvgen],[data-hvkeep],[data-hvls],[data-hvmic],[data-hvopen]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const d=b.dataset,S=hvS(),inBox=!!document.getElementById('hvbox');
+ if(d.hvx!=null){S.ch.splice(+d.hvx,1);save0();if(inBox)hvRefresh(1);else{if(!S.ch.length)HV.res=0;render()}return}
+ if(d.hvadd!=null){hvAdd(d.hvadd);save0();if(inBox){hvRefresh();const q=document.getElementById('hvq');if(q&&document.activeElement!==q&&b.closest('#hvac'))q.focus()}else render();return}
+ if(d.hvt){S[d.hvt]=S[d.hvt]?0:1;save0();if(inBox)hvRefresh(1);else render();return}
+ if('hvgo'in d){hvFlush();hvShow();return}
+ if('hvclr'in d){S.ch=[];save0();hvRefresh();return}
+ if('hvback'in d){HV.res=0;render();scrollTo(0,0);return}
+ if('hvopen'in d){hvOpen(null,0);return}
+ if('hvgen'in d){const G=hvGen(S.ch);if(!G)return;const m=MN();let r=m.my.find(x=>x.gen&&mnN(x.n)===mnN(G.n));if(!r){m.my.push(G);r=G}save0();mnR=r.id;mnBack='ret';HV.from=r.id;mnV='rec';render();scrollTo(0,0);return}
+ if('hvkeep'in d){hvKeep(mnGet(mnR));render();return}
+ if(d.hvls){const r=mnGet(d.hvls);if(r)hvLs(r);return}
+ if('hvmic'in d){hvMic(b);return}},true);
+document.addEventListener('input',e=>{if(e.target.id!=='hvq')return;const q=e.target,v=q.value;
+ if(/[,;\n]/.test(v)){const P=v.split(/[,;\n]/),last=P.pop();P.forEach(p=>{if(p.trim())hvSeg(p).forEach(hvAdd)});save0();q.value=last.replace(/^\s+/,'');hvRefresh(1);return}
+ if(e.data&&e.data.length>3&&/\s/.test(e.data.trim())){const s=hvSeg(v);if(s.length>=2){s.forEach(hvAdd);save0();q.value='';hvRefresh(1);return}}
+ const a=document.getElementById('hvac');if(a)a.innerHTML=hvAc(v)});
+document.addEventListener('keydown',e=>{if(e.target.id!=='hvq')return;const q=e.target;
+ if(e.key==='Enter'){e.preventDefault();if(q.value.trim()){hvAddText(q.value);q.value='';hvRefresh()}else if(hvS().ch.length){q.blur();hvShow()}return}
+ if(e.key==='Backspace'&&!q.value){const S=hvS();if(S.ch.length){S.ch.pop();save0();hvRefresh(1)}}});
+function hvMic(b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Folosește 🎤 de pe tastatură');return}if(b.classList.contains('on'))return;
+ let rec;try{rec=new SR()}catch(e){toast('Folosește 🎤 de pe tastatură');return}rec.lang='ro-RO';rec.interimResults=false;rec.maxAlternatives=1;b.classList.add('on');
+ rec.onresult=e=>{const t=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';if(t){hvAddText(t);hvRefresh()}};
+ rec.onerror=e=>{toast(e&&e.error==='not-allowed'?'Microfonul nu e permis aici — folosește 🎤 de pe tastatură':'Nu te-am auzit. Mai încearcă sau scrie.')};
+ rec.onend=()=>{const x=document.querySelector('[data-hvmic]');if(x)x.classList.remove('on')};try{rec.start()}catch(e){b.classList.remove('on');toast('Folosește 🎤 de pe tastatură')}}
+
+/* ---------- intrări: Azi, Toate, stoc ---------- */
+fzIdeasV=(_f=>function(d){if(fzIdea)return _f.apply(this,arguments);return`<div class="hv-azi"><button class="btn s w fzidb" data-fzidea="1">💡 Propune-mi ce să gătesc</button><button class="btn s w hv-azb" data-hvopen>🥕 Am niște ingrediente — ce gătesc?</button></div>`})(fzIdeasV);
+{const _g=window.AGENDA_GO;window.AGENDA_GO=k=>{if(k==='cook'){_g('recipes');setTimeout(()=>{HV.res=0;render();scrollTo(0,0)},200);return}if(typeof k==='string'&&k.startsWith('cook:')){_g('recipes');setTimeout(()=>hvOpen(k.slice(5).split(','),1),200);return}return _g(k)}}
 
 /* ===== src/main.js ===== */
 /* Tensiunea Mea · evenimente, formulare, export, pornire */
