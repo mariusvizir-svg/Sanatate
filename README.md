@@ -463,3 +463,12 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Mod gătit: un pas pe ecran, scris mare, ingredientele pasului, minutar la fiecare pas (mai multe deodată, pauză, ＋1 min), sunet și vibrație, ecranul rămâne aprins. La final: „Am gătit-o · scad din stoc”, stele și notiță care apare data viitoare.
 - Rețete după cum gătești: Tigaie, Cuptor, Fiert, Înăbușit, Grătar, Air fryer, Abur, Fără gătit — și în fiecare bucătărie.
 - Rețetele tale: fiecare pas cu metodă, foc / temperatură, minute, „gata când” și sfat; „Copiază și modifică” păstrează pașii detaliați.
+
+## V7.38.0
+- Acasă în stilul BT Pay: sus inițiala ta, „Bună, Marius” și ＋ rotund (în locul butonului plutitor).
+- Card mare cu banii disponibili (≈ lei/zi, cât ai cheltuit, inel cu procentul), soldurile Card / Numerar și 5 butoane rotunde: Cheltuială · Pastile / Am luat · Tensiune · Masă · ＋250 ml apă.
+- „Cel mai important acum” pe plăci mari (3 pe rând), cu cifra mare; le alegi tu din „✎ alege”. Banii nu se mai repetă în plăci.
+- „De rezolvat”: alertele (cheltuieli fără detalii, sold negativ, pastile întârziate, ce expiră, lista de cumpărături, mâncarea gătită) pe carduri care se derulează.
+- Bara de jos: Acasă · Buget · Sănătate · Toate. Ecranul nou „Toate”: 12 plăci mari (Tensiune, Pastile, Programări, Mâncare, Stoc, Rețete, Cumpărături, Buget, Bonuri, Dosar, Rapoarte, Setări) cu buline pentru ce cere atenție, „Mai multe” (Analize, Activitate, Meniu, Economii, Datorii, Urgență) și „Obiectivele tale”.
+- Setările se deschid din placa ⚙️ Setări, cu „‹ Toate” pentru întoarcere.
+- Merge cu toate stilurile, culorile și modul întunecat.
