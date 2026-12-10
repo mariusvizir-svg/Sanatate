@@ -356,3 +356,16 @@ dialog,.sheet,.lnsh,.rsb{background-color:var(--bg,#fff)!important;background-im
  .dst2 b{font-size:13px!important;white-space:normal!important;overflow-wrap:normal}
  .dst2 .hbt{padding:8px 7px!important}
 }
+
+/* V7.40.0: Buget în design nou — conturi pe carduri albe */
+.bacx{background:var(--card,#fff)!important;color:var(--tx)!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.08)!important;padding:12px 13px!important;gap:3px!important}
+.bacx small{display:flex;align-items:center;gap:8px;color:var(--tx);opacity:1!important;font-size:13px!important;font-weight:800!important}
+.bacx b{color:var(--tx);font-size:22px!important;margin-top:4px}.bacx.neg b{color:#dc2626}.bacx span{color:var(--mu);opacity:1!important}
+.bacx .bed{background:color-mix(in srgb,var(--tx) 6%,var(--card,#fff))!important;border:0!important;color:var(--mu)!important;top:10px!important}
+.bacic{font-style:normal;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+.bacic.cd{background:#dbeafe;color:#2563eb;--amc:#2563eb}.bacic.cs{background:#dcfce7;color:#16a34a;--amc:#16a34a}.bacx.neg .bacic.cs{background:#fee2e2;color:#dc2626;--amc:#dc2626}
+.bacic .ami{font-size:18px}html[data-ico=bubble] .bacic{background:var(--amc)!important}html[data-ico=bubble] .bacic .ami{background:none;color:#fff;padding:0}
+html[data-m=dark] .bacx{box-shadow:none!important;background:color-mix(in srgb,#fff 6%,var(--card,#161a22))!important}
+html[data-m=dark] .bacic.cd{background:#1e3a8a55}html[data-m=dark] .bacic.cs{background:#14532d55}
+.bacx small{padding-right:54px}
+.bacx small{padding-right:34px}.bacx .bed{font-size:0!important;width:28px;height:28px;padding:0!important;display:grid;place-items:center;border-radius:50%!important}.bacx .bed::before{content:"✎";font-size:14px}

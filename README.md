@@ -481,3 +481,10 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Rețeta deschisă din listă arată „✓ ai scris că ai”, iar „Pune pe listă ce lipsește” pune doar ce chiar lipsește.
 - Intrări noi: Azi → „🥕 Am niște ingrediente — ce gătesc?”, Toate → placa lată „🥕 Ce gătesc din ce am?”, Stoc → la orice produs „🍳 Ce gătesc cu …?”.
 - ＋ plutitor nu mai acoperă butoanele de jos pe paginile de rețete.
+
+## V7.40.0
+- Design mai modern pe Acasă, Sănătate și Buget: același fel de antet peste tot, cu ＋ rotund sus (nu mai plutește peste cifre), carduri albe cu umbră fină, culoarea doar unde contează.
+- Acasă: clopoțel cu numărul de lucruri de rezolvat, „Disponibil luna asta” cu bară de progres și „⚠ strâns / ✓ în grafic”, plăci 2 pe rând (prima lată), „De rezolvat” pe carduri albe cu dungă colorată, texte pe două rânduri în loc de „…”.
+- Sănătate: scorul cu inel, tensiunea pe 7 zile cu linie netedă, carduri albe cu iconiță colorată. Buget: Card și Numerar pe carduri albe, negativul în roșu.
+- Setări → 🎨 Aspect, nou: previzualizare pe loc a ecranului Acasă; 6 teme gata făcute (Liniștit, Clasic, Noapte, Mare și clar, Bancă, Natură); mod 🌅 Seara (întunecat automat de la 20:00 la 7:00); scrisul (Standard, Rotunjit, Elegant, Lizibil — fonturile iPhone-ului, merg fără internet); spațiere; colțuri (rotunde, medii, drepte); iconițe (emoji 3D, contur, bule colorate); bara de jos (plutitoare, clasică, cu ＋ la mijloc); aranjare Acasă (plăci, listă, compact); fundal (simplu, degrade, pastel, aurora); culori pe secțiuni (Buget verde, Sănătate roșu, Pastile mov, Mâncare portocaliu); contrast mai puternic; animații pornit/oprit.
+- Cele 15 stiluri de dinainte sunt în „🧩 Stiluri avansate”. „Mărimea butoanelor” (dublură) a dispărut; backup-ul are cardul lui, „💾 Backup”. „↺ Revino la aspectul standard” anulează tot.

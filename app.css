@@ -883,3 +883,27 @@ html[data-m=dark] .hv-sc.ok{color:#4ade80}html[data-m=dark] .hv-sc.o{color:#fb92
 body:has(.hv-rl) .fab{display:none}
 .ias-cook{grid-column:1/-1}.ias-g .ias-cook{width:100%}
 html[data-m=dark] .hv-gen button{color:color-mix(in srgb,var(--ac) 50%,#000)}
+
+/* V7.40.0: Sănătate în design nou */
+.shh.s40{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:14px;align-items:center;background:var(--card,#fff);color:var(--tx);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.07);padding:14px}
+.shh.s40-bad{background:linear-gradient(135deg,color-mix(in srgb,#e11d48 9%,var(--card,#fff)),color-mix(in srgb,#e11d48 15%,var(--card,#fff)))}
+.shh.s40-mid{background:linear-gradient(135deg,color-mix(in srgb,#d97706 8%,var(--card,#fff)),color-mix(in srgb,#d97706 14%,var(--card,#fff)))}
+.shh.s40-ok{background:linear-gradient(135deg,color-mix(in srgb,#16a34a 8%,var(--card,#fff)),color-mix(in srgb,#16a34a 13%,var(--card,#fff)))}
+.shh.s40 .lkrw{grid-row:1/4;width:76px;height:76px}.lkring{width:100%;height:100%;display:block}
+.shh.s40 small{opacity:1;color:var(--mu);font-weight:700}.shh.s40 h2{color:var(--tx);font-size:20px;margin:2px 0 8px;letter-spacing:-.02em}
+.shh.s40 h2 em{display:block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.shh.s40 .shc{grid-column:2;margin:0;padding:0}.shh.s40 .shc button{background:var(--card,#fff);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.shw .tile.s1,.shw .tile.s2,.shw .tile.s3,.shw .tile.s4{background:var(--card,#fff);color:var(--tx);box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.07)}
+.shw .s1{grid-column:1/-1!important;min-height:0!important}.shw .s4{grid-column:1/-1!important;min-height:0!important}
+.shw .tile>small{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;opacity:1;color:var(--tx)}
+.shw .tile>small>i{font-style:normal;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--c40,#7c3aed) 13%,var(--card,#fff));color:var(--c40,#7c3aed)}
+.shw .tile>small>i .ami{font-size:19px;--amc:var(--c40)}html[data-ico=bubble] .shw .tile>small>i{background:var(--c40)}html[data-ico=bubble] .shw .tile>small>i .ami{background:none;color:#fff;padding:0}
+.shw .s1{--c40:#e11d48}.shw .s2{--c40:#7c3aed}.shw .s3{--c40:#0284c7}.shw .s4{--c40:#ea580c}
+.shw .tile b{color:var(--tx);font-size:28px;margin-top:8px}.shw .tile>span{color:var(--mu);opacity:1;font-weight:600}
+.shw .s1 .lkspk{display:block;width:100%;height:54px;margin-top:6px}
+.shw .shr{background:conic-gradient(var(--c40) var(--p),color-mix(in srgb,var(--c40) 15%,transparent) 0)}.shw .shr b{background:var(--card,#fff);color:var(--tx)}
+.shq button,.shq .tile{box-shadow:0 1px 3px rgba(15,23,42,.06);border-color:transparent}
+.shq i .ami{font-size:22px;--amc:var(--ac)}html[data-ico=bubble] .shq i .ami{font-size:22px}
+html[data-m=dark] .shh.s40,html[data-m=dark] .shw .tile.s1,html[data-m=dark] .shw .tile.s2,html[data-m=dark] .shw .tile.s3,html[data-m=dark] .shw .tile.s4{box-shadow:none}
+.shw .shr b{font-size:11px!important;margin:0!important;letter-spacing:0!important}
+.shh.s40 .shc{flex-wrap:wrap;overflow:visible}.shh.s40 .shc button{white-space:normal;max-width:100%;text-align:left;line-height:1.3}
