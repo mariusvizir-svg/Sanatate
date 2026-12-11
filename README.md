@@ -488,3 +488,8 @@ Formă iPhone (liste grupate, titluri mari, butoane capsulă, bară pilulă) –
 - Sănătate: scorul cu inel, tensiunea pe 7 zile cu linie netedă, carduri albe cu iconiță colorată. Buget: Card și Numerar pe carduri albe, negativul în roșu.
 - Setări → 🎨 Aspect, nou: previzualizare pe loc a ecranului Acasă; 6 teme gata făcute (Liniștit, Clasic, Noapte, Mare și clar, Bancă, Natură); mod 🌅 Seara (întunecat automat de la 20:00 la 7:00); scrisul (Standard, Rotunjit, Elegant, Lizibil — fonturile iPhone-ului, merg fără internet); spațiere; colțuri (rotunde, medii, drepte); iconițe (emoji 3D, contur, bule colorate); bara de jos (plutitoare, clasică, cu ＋ la mijloc); aranjare Acasă (plăci, listă, compact); fundal (simplu, degrade, pastel, aurora); culori pe secțiuni (Buget verde, Sănătate roșu, Pastile mov, Mâncare portocaliu); contrast mai puternic; animații pornit/oprit.
 - Cele 15 stiluri de dinainte sunt în „🧩 Stiluri avansate”. „Mărimea butoanelor” (dublură) a dispărut; backup-ul are cardul lui, „💾 Backup”. „↺ Revino la aspectul standard” anulează tot.
+
+## V7.41.0
+- Iconiță nouă: „Portofel cu inimă” — portofel alb cu o bancnotă verde și o inimă la închizătoare, pe mov spre roz.
+- Pe Android iconița se potrivește și în forme rotunde (variantă „maskable”), iar ecranul de pornire și bara de sus folosesc culorile noului design.
+- Pe iPhone iconița veche rămâne până ștergi aplicația de pe ecranul principal și o adaugi din nou (Safari → Partajează → Adaugă pe ecranul principal). Datele nu se pierd.
